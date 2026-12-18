@@ -3,7 +3,8 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ExternalLink, Search, Github, Globe, Code2, FileCode } from "lucide-react";
+import { ExternalLink, Search, Globe, Code2, FileCode } from "lucide-react";
+import { Github } from "@/components/Icons";
 import { projects, contact } from "@/lib/portfolio";
 
 export default function ProjectsPage() {
