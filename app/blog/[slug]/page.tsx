@@ -73,14 +73,14 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative overflow-hidden bg-[#0d0d0d] px-4 pb-14 pt-32 md:px-12 md:pb-20 md:pt-40 xl:px-20">
+      <section className="relative overflow-hidden bg-[#0d0d0d] px-4 pb-14 pt-12 md:px-12 md:pb-20 md:pt-16 xl:px-20">
         <Image src={post.cover} alt="" fill className="object-cover opacity-30" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative mx-auto max-w-3xl">
-          <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#00d4ff] hover:underline">
+          <Link href="/blog" className="mb-8 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#2f9be8] hover:underline">
             <ArrowLeft size={15} /> All articles
           </Link>
-          <div className="mb-4 text-xs font-black uppercase tracking-widest text-[#00d4ff]">{post.category}</div>
+          <div className="mb-4 text-xs font-black uppercase tracking-widest text-[#2f9be8]">{post.category}</div>
           <h1 className="mb-6 text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
             {post.title}
           </h1>
@@ -93,7 +93,7 @@ export default async function BlogPostPage({
       </section>
 
       <article className="mx-auto max-w-3xl px-4 py-14 md:py-20">
-        <p className="mb-10 border-l-4 border-[#00d4ff] bg-[#f7f9fc] p-6 text-base font-medium leading-relaxed text-[#242424] dark:bg-[#1a1a1a] dark:text-gray-200 md:text-lg">
+        <p className="mb-10 border-l-4 border-[#0067b8] bg-[#f7f9fc] p-6 text-base font-medium leading-relaxed text-[#242424] dark:bg-[#1a1a1a] dark:text-gray-200 md:text-lg">
           {post.description}
         </p>
         {post.body?.map((section) => (
@@ -135,7 +135,7 @@ export default async function BlogPostPage({
                 <Link
                   key={other.slug}
                   href={`/blog/${other.slug}`}
-                  className="group border border-gray-200 p-6 transition-colors hover:border-[#00d4ff] dark:border-gray-800"
+                  className="group border border-gray-200 p-6 transition-colors hover:border-[#0067b8] dark:border-gray-800"
                 >
                   <div className="mb-2 text-[11px] font-black uppercase tracking-widest text-[#0067b8]">{other.category}</div>
                   <h3 className="mb-3 font-bold leading-snug group-hover:text-[#0067b8]">{other.title}</h3>

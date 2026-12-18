@@ -13,21 +13,21 @@ export const portfolioServices = [
     price: "$99", unit: "starting at",
   },
   {
-    icon: Smartphone, color: "#e10098", title: "Mobile App Development",
+    icon: Smartphone, color: "#0067b8", title: "Mobile App Development",
     desc: "Clean React Native mobile apps for business, booking, records and customer service — one codebase, professional UI.",
     points: ["React Native apps", "API & database integration", "Play Store ready structure"],
     brands: ["React Native", "TypeScript", "Node.js", "MongoDB"],
     price: "$199", unit: "starting at",
   },
   {
-    icon: Bot, color: "#5c2d91", title: "AI Chatbot & Automation",
+    icon: Bot, color: "#0067b8", title: "AI Chatbot & Automation",
     desc: "Urdu, Roman Urdu and English AI assistants trained on your real data — fees, admissions, slips, FAQs and support.",
     points: ["Website AI chatbot", "Smart Q&A & search", "Automation workflows"],
     brands: ["OpenAI", "Next.js", "Node.js", "MongoDB"],
     price: "$79", unit: "starting at",
   },
   {
-    icon: LayoutDashboard, color: "#107c10", title: "MERN Full Stack Systems",
+    icon: LayoutDashboard, color: "#0067b8", title: "MERN Full Stack Systems",
     desc: "Complete systems with login, roles, records, reports and secure APIs for schools, clinics, shops and offices.",
     points: ["MongoDB, Express, React, Node", "REST APIs & authentication", "Reports & record management"],
     brands: ["MongoDB", "Express", "React", "Node.js"],
@@ -41,7 +41,7 @@ export const portfolioServices = [
     price: "$5", unit: "per hour, starting at",
   },
   {
-    icon: Workflow, color: "#d83b01", title: "Maintenance & Support",
+    icon: Workflow, color: "#0067b8", title: "Maintenance & Support",
     desc: "Website updates, bug fixing, speed optimization, content changes and long-term technical support after launch.",
     points: ["Bug fixing & updates", "Speed & mobile optimization", "GitHub & Vercel deployment"],
     brands: ["GitHub", "Vercel", "Git", "VS Code"],
@@ -49,7 +49,7 @@ export const portfolioServices = [
   },
 ];
 
-export function ServicesSection() {
+export function ServicesSection({ limit }: { limit?: number } = {}) {
   return (
     <section className="relative overflow-hidden py-20 md:py-24 bg-[#f7f9fc] dark:bg-[#0d1117] border-t border-gray-200 dark:border-gray-800">
       <Image src="/section-bg/services" alt="" fill className="object-cover opacity-40 dark:opacity-15" sizes="100vw" />
@@ -69,7 +69,7 @@ export function ServicesSection() {
           </Link>
         </div>
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-          {portfolioServices.map((s) => (
+          {(limit ? portfolioServices.slice(0, limit) : portfolioServices).map((s) => (
             <article key={s.title} className="bg-white dark:bg-[#161b22] border border-gray-200 dark:border-gray-800 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
               <div className="flex items-start justify-between gap-4 mb-6">
                 <div className="w-14 h-14 flex items-center justify-center shrink-0" style={{ background: s.color + "18", color: s.color }}>

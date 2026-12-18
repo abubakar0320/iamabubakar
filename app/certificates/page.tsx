@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 export default function CertificatesPage() {
   return (
     <div className="bg-white dark:bg-[#111] min-h-screen text-[#242424] dark:text-white font-sans">
-      <section className="relative overflow-hidden bg-[#0d0d0d] py-20 md:py-28 px-4 md:px-12 xl:px-20">
+      <section className="relative overflow-hidden bg-[#0d0d0d] pt-12 pb-20 md:pt-16 md:pb-28 px-4 md:px-12 xl:px-20">
         <Image src="/section-bg/certificates" alt="" fill className="object-cover opacity-35" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative max-w-[1600px] mx-auto">
-          <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest mb-4">Verified Credentials</div>
+          <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest mb-4">Verified Credentials</div>
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-white mb-5">
-            My <span className="bg-gradient-to-r from-[#e10098] to-[#00d4ff] bg-clip-text text-transparent">Certificates</span>
+            My <span className="bg-[#0067b8] bg-clip-text text-transparent">Certificates</span>
           </h1>
           <p className="text-sm md:text-lg text-gray-300 leading-relaxed mb-9 max-w-2xl">
             {certificates.length} certificates in project management, AI, Docker, networking, Java and cybersecurity.
@@ -38,7 +38,7 @@ export default function CertificatesPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] py-7 px-4 md:px-12 xl:px-20 text-white">
+      <section className="bg-[#0b2a4a] py-7 px-4 md:px-12 xl:px-20 text-white">
         <div className="max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             [`${certificates.length}`, "Certificates"],
@@ -56,13 +56,13 @@ export default function CertificatesPage() {
 
       <CertificationsSection />
 
-      <section className="py-20 px-4 md:px-12 xl:px-20 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-center text-white">
+      <section className="py-20 px-4 md:px-12 xl:px-20 bg-[#0b2a4a] text-center text-white">
         <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight mb-4">Skills Backed by Live Work</h2>
         <p className="text-sm md:text-base text-pink-100 max-w-xl mx-auto font-medium mb-8">
           Certificates are only half the proof. See the live Jamia AI platform, EstateHub, ScopeFlow AI and more.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/projects" className="inline-flex items-center gap-2 bg-white text-[#5c2d91] font-black text-xs uppercase tracking-widest px-8 py-3.5">
+          <Link href="/projects" className="inline-flex items-center gap-2 bg-white text-[#0b2a4a] font-black text-xs uppercase tracking-widest px-8 py-3.5">
             View Projects <ArrowRight size={15} />
           </Link>
           <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 border border-white/50 font-black text-xs uppercase tracking-widest pl-2.5 pr-8 py-2.5">

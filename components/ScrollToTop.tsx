@@ -10,7 +10,7 @@ export function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
+      if (window.scrollY > 900) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -35,14 +35,14 @@ export function ScrollToTop() {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
-          className="fixed bottom-24 right-6 z-40 sm:right-7"
+          className="fixed bottom-[4.5rem] right-4 z-40 sm:right-5"
         >
           <Button
             onClick={scrollToTop}
             size="sm"
-            className="w-12 h-12 rounded-full p-0 shadow-2xl bg-blue-600 hover:bg-blue-700 text-white"
+            className="w-10 h-10 rounded-full p-0 shadow-lg bg-[#0b2a4a] hover:bg-[#0067b8] text-white"
           >
-            <ChevronUp size={24} />
+            <ChevronUp size={20} />
           </Button>
         </motion.div>
       )}

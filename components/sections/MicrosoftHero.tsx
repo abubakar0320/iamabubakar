@@ -7,7 +7,7 @@ import { contact } from "@/lib/portfolio";
 
 export function MicrosoftHero({ data }: any) {
   return (
-    <section className="relative flex w-full items-center overflow-hidden bg-[#eef3f8] pb-14 pt-28 dark:bg-[#0d1117] md:min-h-[640px] md:pb-20 md:pt-32">
+    <section className="relative flex w-full items-center overflow-hidden bg-[#eef3f8] pb-14 pt-10 dark:bg-[#0d1117] md:min-h-[640px] md:pb-20 md:pt-14">
       {/* Background photo, kept subtle so the text stays readable */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -84,10 +84,10 @@ export function MicrosoftHero({ data }: any) {
         </div>
 
         {/* Profile photo */}
-        <div className="hidden shrink-0 md:block">
+        <div className="shrink-0">
           <div className="relative">
             <div className="absolute -inset-4 rounded-full bg-[#0067b8]/10" aria-hidden="true" />
-            <div className="relative h-72 w-72 overflow-hidden rounded-full bg-white shadow-[0_24px_60px_rgba(11,42,74,0.22)] ring-4 ring-white dark:ring-[#161b22] lg:h-80 lg:w-80">
+            <div className="relative h-44 w-44 overflow-hidden sm:h-56 sm:w-56 md:h-72 md:w-72 rounded-full bg-white shadow-[0_24px_60px_rgba(11,42,74,0.22)] ring-4 ring-white dark:ring-[#161b22] lg:h-80 lg:w-80">
               <Image
                 src="/Abubakar Siddiue.jpg"
                 alt="Abu Bakar Siddique"

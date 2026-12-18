@@ -15,7 +15,7 @@ export function MicrosoftQuickLinks() {
     <div className="grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-y-8 gap-x-4 md:gap-16 mt-12 py-8">
       {links.map((link) => (
         <Link key={link.name} href={link.href} className="flex flex-col items-center group text-[#242424] dark:text-white">
-          <div className="w-8 h-8 md:w-10 md:h-10 mb-3 text-[#00d4ff] dark:text-[#4da3ff] transition-transform duration-300 group-hover:-translate-y-1">
+          <div className="w-8 h-8 md:w-10 md:h-10 mb-3 text-[#2f9be8] dark:text-[#4da3ff] transition-transform duration-300 group-hover:-translate-y-1">
             <link.icon className="w-full h-full" strokeWidth={1.5} />
           </div>
           <span className="text-sm md:text-base font-semibold group-hover:underline underline-offset-4 decoration-2 text-center">{link.name}</span>

@@ -42,7 +42,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
 
 export function StatsSection() {
   return (
-    <section className="py-20 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff]">
+    <section className="py-20 bg-[#0b2a4a]">
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {stats.map((stat, i) => (

@@ -32,7 +32,7 @@ export function Hero({ data, cvUrl }: HeroProps) {
           transition={{ duration: 0.5 }}
         >
           <div className="flex justify-center mb-8">
-            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] shadow-2xl">
+            <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-[#0b2a4a] shadow-2xl">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#0d0d0d] relative">
                 <Image 
                   src="/Abubakar Siddiue.jpg" 

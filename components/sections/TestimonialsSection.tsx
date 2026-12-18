@@ -59,7 +59,7 @@ export function TestimonialsSection() {
           <div className="space-y-4">
             <div className="text-xs font-black uppercase tracking-widest text-[#0067b8]">Proof of Work</div>
             <h2 className="text-3xl font-semibold uppercase tracking-tight text-[#242424] dark:text-white md:text-5xl">
-              Trusted Work, <span className="text-[#00d4ff]">Live Proof</span>
+              Trusted Work, <span className="text-[#2f9be8]">Live Proof</span>
             </h2>
             <p className="max-w-2xl text-sm font-medium text-[#505050] dark:text-gray-400 md:text-lg">
               No invented reviews. Every card below is live work you can open and check yourself
@@ -77,7 +77,7 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group flex flex-col gap-4 border border-gray-200 bg-white p-6 shadow-[0_10px_30px_rgba(11,42,74,0.06)] transition-all hover:-translate-y-0.5 hover:border-[#00d4ff] dark:border-gray-800 dark:bg-[#1a1a1a]"
+              className="group flex flex-col gap-4 border border-gray-200 bg-white p-6 shadow-[0_10px_30px_rgba(11,42,74,0.06)] transition-all hover:-translate-y-0.5 hover:border-[#0067b8] dark:border-gray-800 dark:bg-[#1a1a1a]"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf3fb] text-[#0067b8] dark:bg-white/10">
                 <item.icon size={24} />
