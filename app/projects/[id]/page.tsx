@@ -13,9 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((item) => item.id === id);
-  if (!project) return { title: "Project | Abu Bakar Siddique" };
+  if (!project) return { title: "Project" };
   return {
-    title: `${project.title} | Abu Bakar Siddique`,
+    title: project.title,
+    alternates: { canonical: `/projects/${project.id}` },
     description: project.description,
   };
 }

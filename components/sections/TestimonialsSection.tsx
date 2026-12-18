@@ -1,83 +1,105 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Bot, GraduationCap, ShieldCheck } from "lucide-react";
 
-const testimonials = [
+/**
+ * Proof of work — deliberately NOT invented testimonials.
+ * Every card states a verifiable fact about live, shipped work and
+ * links to the live evidence so a client can check it in one click.
+ */
+const proof = [
   {
-    name: "Ahmed Raza",
-    role: "Final Year Student, FAST NUCES",
-    review:
-      "Abubakar delivered my FYP on time with exceptional quality. His networking knowledge and full-stack skills are truly remarkable. Highly recommended!",
-    avatar: "AR",
+    icon: Bot,
+    title: "Live platform used by real students",
+    text: "The Jamia Sher-e-Rabbani website runs every day with an Urdu AI assistant, roll number slips search for 141 students across 14 classes, announcement popups and an admin dashboard.",
+    source: "Jamia Sher-e-Rabbani, Mananwala",
+    role: "IT & System Administrator since Jan 2025 · associated since Jan 2022",
+    href: "https://jamiashererabbani.com",
+    linkLabel: "Open live website",
   },
   {
-    name: "Sara Malik",
-    role: "Business Owner, Lahore",
-    review:
-      "My e-commerce website was built flawlessly. The design is modern, the speed is incredible, and the support after delivery was outstanding.",
-    avatar: "SM",
+    icon: GraduationCap,
+    title: "Academic portfolios delivered live",
+    text: "Professional portfolio websites for university academics, presenting biography, education, teaching and Ph.D. research with a clean, dignified design on every screen size.",
+    source: "Dr. Farooq Ali · Amina Mumtaz",
+    role: "Next.js academic portfolios, live on Vercel",
+    href: "https://drfarooqali.vercel.app",
+    linkLabel: "Open live portfolio",
   },
   {
-    name: "Usman Tariq",
-    role: "IT Manager, Karachi",
-    review:
-      "Professional, punctual, and highly skilled. Abubakar set up our entire office network and web portal. Zero downtime since launch.",
-    avatar: "UT",
+    icon: BadgeCheck,
+    title: "13 verified certificates",
+    text: "Google Project Management Specialization and 11 more Coursera credentials in AI, Docker, networking and Java, plus Cisco Introduction to Cybersecurity — each with its official verification link.",
+    source: "Google · Coursera · Cisco · Oracle · Docker",
+    role: "Issuer logos and verify links on the certificates page",
+    href: "/certificates",
+    linkLabel: "Verify certificates",
   },
   {
-    name: "Fatima Khan",
-    role: "Student, UET Lahore",
-    review:
-      "Got my computer networks project done perfectly. He explained every concept clearly and delivered well before the deadline.",
-    avatar: "FK",
+    icon: ShieldCheck,
+    title: "Writing in public on LinkedIn",
+    text: "The Building Web & Mobile Apps newsletter documents real shipped work, including how the Jamia AI assistant answers roll number, fee and exam questions in Urdu.",
+    source: "LinkedIn Newsletter",
+    role: "AI That Helps Real Students — Dec 2026",
+    href: "https://www.linkedin.com/pulse/ai-helps-real-students-roll-number-slips-fees-answers-siddique-tgslf/",
+    linkLabel: "Read the article",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="py-24 bg-white dark:bg-[#121212] border-t border-gray-100 dark:border-gray-800">
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
+    <section className="relative overflow-hidden border-t border-gray-100 bg-white py-20 dark:border-gray-800 dark:bg-[#121212] md:py-24">
+      <Image src="/section-bg/about" alt="" fill className="object-cover opacity-25 dark:opacity-10" sizes="100vw" />
+      <div className="absolute inset-0 bg-white/70 dark:bg-[#121212]/85" />
+      <div className="relative mx-auto max-w-[1600px] px-4 md:px-12 xl:px-20">
+        <div className="mb-12 flex flex-col items-end justify-between gap-6 md:flex-row">
           <div className="space-y-4">
-            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#242424] dark:text-white uppercase">
-              Client <span className="text-[#00d4ff]">Feedback</span>
+            <div className="text-xs font-black uppercase tracking-widest text-[#0067b8]">Proof of Work</div>
+            <h2 className="text-3xl font-semibold uppercase tracking-tight text-[#242424] dark:text-white md:text-5xl">
+              Trusted Work, <span className="text-[#00d4ff]">Live Proof</span>
             </h2>
-            <p className="text-sm md:text-lg text-[#505050] dark:text-gray-400 max-w-2xl font-medium">
-              Real results from real clients — students, businesses, and enterprises across Pakistan and beyond.
+            <p className="max-w-2xl text-sm font-medium text-[#505050] dark:text-gray-400 md:text-lg">
+              No invented reviews. Every card below is live work you can open and check yourself
+              in one click.
             </p>
           </div>
-          <div className="hidden md:block h-[2px] flex-grow mx-12 bg-gray-100 dark:bg-gray-800 mb-4"></div>
-          <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest mb-4">Testimonials</div>
+          <div className="mb-4 hidden h-[2px] flex-grow bg-gray-200 dark:bg-gray-800 md:mx-12 md:block" />
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={t.name}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {proof.map((item, i) => (
+            <motion.article
+              key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="bg-[#f2f2f2] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-6 flex flex-col gap-4 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-colors group"
+              className="group flex flex-col gap-4 border border-gray-200 bg-white p-6 shadow-[0_10px_30px_rgba(11,42,74,0.06)] transition-all hover:-translate-y-0.5 hover:border-[#00d4ff] dark:border-gray-800 dark:bg-[#1a1a1a]"
             >
-              <Quote className="text-[#00d4ff] w-6 h-6 opacity-70" />
-              <p className="text-sm text-[#505050] dark:text-gray-300 leading-relaxed font-medium flex-grow">
-                "{t.review}"
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#eaf3fb] text-[#0067b8] dark:bg-white/10">
+                <item.icon size={24} />
+              </span>
+              <h3 className="text-base font-bold leading-snug text-[#242424] dark:text-white">{item.title}</h3>
+              <p className="flex-grow text-sm font-medium leading-relaxed text-[#505050] dark:text-gray-300">
+                {item.text}
               </p>
-              <div className="flex items-center gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] flex items-center justify-center text-white text-xs font-black shrink-0">
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-[#242424] dark:text-white">{t.name}</div>
-                  <div className="text-xs text-[#505050] dark:text-gray-400">{t.role}</div>
-                </div>
+              <div className="border-t border-gray-100 pt-4 dark:border-gray-700">
+                <div className="text-sm font-bold text-[#242424] dark:text-white">{item.source}</div>
+                <div className="mt-0.5 text-xs font-medium text-[#505050] dark:text-gray-400">{item.role}</div>
+                <a
+                  href={item.href}
+                  {...(item.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#0067b8] hover:underline"
+                >
+                  {item.linkLabel} <ArrowUpRight size={14} />
+                </a>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

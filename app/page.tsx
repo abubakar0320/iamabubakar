@@ -10,6 +10,7 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { Timeline } from "@/components/sections/Timeline";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { LanguagesSection } from "@/components/sections/LanguagesSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { BrandIcon } from "@/components/BrandIcons";
 import { projects, article, contact } from "@/lib/portfolio";
 import { ArrowRight, Bot, FileSearch, Megaphone } from "lucide-react";
@@ -110,10 +111,14 @@ export default function Home() {
             <a href={article.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0077B5] hover:underline">
               <BrandIcon name="LinkedIn" size={16} /> Read the article <ArrowRight size={15} />
             </a>
+            <Link href="/blog" className="ml-6 inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0067b8] hover:underline">
+              All blog articles <ArrowRight size={15} />
+            </Link>
           </div>
         </section>
         </div>
       </div>
+      <TestimonialsSection />
       <Timeline />
       <CertificationsSection />
       <LanguagesSection />

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
@@ -46,6 +46,14 @@ export function MicrosoftHero({ data }: any) {
             >
               View My Work <ArrowRight size={16} />
             </Link>
+            <a
+              href="/resume"
+              download="Abu-Bakar-Siddique-Resume.pdf"
+              aria-label="Download CV of Abu Bakar Siddique (PDF)"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-[#0067b8] hover:text-[#0067b8] dark:border-white/20 dark:bg-transparent dark:text-white"
+            >
+              <Download size={16} /> Download CV
+            </a>
             <a
               href={contact.whatsapp}
               target="_blank"

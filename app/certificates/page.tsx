@@ -7,7 +7,8 @@ import { BrandIcon } from "@/components/BrandIcons";
 import { certificates, contact } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
-  title: "Certificates | Abu Bakar Siddique",
+  title: "Certificates",
+  alternates: { canonical: "/certificates" },
   description:
     "13 verified certificates: Google Project Management Specialization and 11 more Coursera credentials, plus Cisco Introduction to Cybersecurity.",
 };
