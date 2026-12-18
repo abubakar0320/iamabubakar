@@ -53,19 +53,22 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-[72px] items-center justify-between gap-4">
-          {/* Logo + name */}
-          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Abu Bakar Siddique — home">
-            <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-[#0b2a4a] text-[15px] font-bold tracking-tight text-white shadow-sm transition-transform duration-300 group-hover:scale-[1.04]">
-              AB
-              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#2fbf71] ring-2 ring-white dark:ring-[#0d1117]" aria-hidden="true" />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white sm:text-base">
-                Abu Bakar Siddique
-              </span>
-              <span className="text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
+          {/* Logo: red script (option 1) + role line */}
+          <Link href="/" className="group flex shrink-0 flex-col justify-center gap-0.5 py-1" aria-label="Abu Bakar Siddique — home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo"
+              alt="Abubakar"
+              width={640}
+              height={260}
+              className="h-9 w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:h-10"
+            />
+            <span className="flex items-center gap-1.5 pl-0.5">
+              <span className="h-3 w-[3px] shrink-0 bg-[#d92323]" aria-hidden="true" />
+              <span className="text-[8.5px] font-bold uppercase tracking-[0.32em] text-[#0b2a4a] dark:text-white sm:text-[9.5px]">
                 Full Stack Developer
               </span>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2fbf71]" aria-hidden="true" />
             </span>
           </Link>
 
