@@ -32,7 +32,10 @@ export default function Home() {
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20"><MicrosoftQuickLinks /></div>
 
       {/* Latest live work first: the Jamia platform */}
-      <section className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 mt-8 md:mt-14">
+      <section className="relative overflow-hidden mt-8 md:mt-14 py-10 md:py-14">
+        <Image src="/section-bg/jamia" alt="" fill className="object-cover opacity-45 dark:opacity-20" sizes="100vw" />
+        <div className="absolute inset-0 bg-white/55 dark:bg-[#111]/75" />
+        <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         <div className="grid lg:grid-cols-2 border border-gray-200 dark:border-gray-800 overflow-hidden bg-white dark:bg-[#1a1a1a] shadow-[0_16px_48px_rgba(0,0,0,0.08)]">
           <div className="relative aspect-video lg:aspect-auto lg:min-h-[460px] bg-[#f7f9fc]">
             <Image src="/project-cover/jamia" alt="Jamia Sher-e-Rabbani official website and AI assistant" fill className="object-contain" sizes="(max-width:1024px) 100vw, 50vw" priority />
@@ -77,11 +80,15 @@ export default function Home() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       <ServicesSection />
       <TechStack skills={[]} />
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
+      <div className="relative overflow-hidden">
+        <Image src="/section-bg/projects" alt="" fill className="object-cover opacity-35 dark:opacity-15" sizes="100vw" />
+        <div className="absolute inset-0 bg-white/65 dark:bg-[#111]/80" />
+        <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 pb-4">
         <div className="mt-16 md:mt-24">
           <MicrosoftCardGrid title="Featured Projects" items={featured.map((p) => ({
             title: p.title,
@@ -105,11 +112,15 @@ export default function Home() {
             </a>
           </div>
         </section>
+        </div>
       </div>
       <Timeline />
       <CertificationsSection />
       <LanguagesSection />
-      <section className="py-20 px-4 md:px-12 xl:px-20 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-center text-white">
+      <section className="relative overflow-hidden py-20 px-4 md:px-12 xl:px-20 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-center text-white">
+        <Image src="/section-bg/contact" alt="" fill className="object-cover opacity-25" sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#e10098]/75 via-[#5c2d91]/75 to-[#00d4ff]/75" />
+        <div className="relative">
         <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight mb-4">Have a Project in Mind?</h2>
         <p className="text-sm md:text-base text-pink-100 max-w-xl mx-auto font-medium mb-8">Websites, mobile apps, dashboards and AI assistants — built professionally and delivered live.</p>
         <div className="flex flex-wrap justify-center gap-4">
@@ -118,6 +129,7 @@ export default function Home() {
             <span className="bg-white w-7 h-7 flex items-center justify-center"><BrandIcon name="WhatsApp" size={18} /></span>
             WhatsApp {contact.phoneDisplay}
           </a>
+        </div>
         </div>
       </section>
     </div>

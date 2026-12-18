@@ -16,8 +16,10 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0d0d0d] text-gray-400 font-sans border-t border-[#1a1a1a]">
-      <div className="bg-[#111] border-b border-[#1a1a1a]">
+    <footer className="relative overflow-hidden bg-[#0d0d0d] text-gray-400 font-sans border-t border-[#1a1a1a]">
+      <Image src="/section-bg/footer" alt="" fill className="object-cover opacity-30" sizes="100vw" />
+      <div className="absolute inset-0 bg-[#0d0d0d]/80" />
+      <div className="relative bg-[#111]/80 border-b border-[#1a1a1a]">
         <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-[#e10098]/20 flex items-center justify-center text-[#e10098]"><MessageSquare size={20} /></div>
@@ -31,7 +33,7 @@ export function Footer() {
           </Link>
         </div>
       </div>
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-16 grid grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-16 grid grid-cols-2 lg:grid-cols-5 gap-10">
         <div className="col-span-2">
           <Link href="/" className="flex items-center gap-3 mb-6 w-fit">
             <Image src="/Logo.png" alt="Abubakar Logo" width={48} height={48} className="w-12 h-12 object-contain" />
@@ -71,7 +73,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-8 border-t border-[#222] flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
+      <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-8 border-t border-[#222] flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
         <span className="flex items-center gap-2"><Globe size={14} /> Global / Remote</span>
         <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-[#107c10]" /> © Abu Bakar Siddique {new Date().getFullYear()}</span>
       </div>

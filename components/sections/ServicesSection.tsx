@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Bot, Globe, Smartphone, Workflow, FileSpreadsheet, LayoutDashboard } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
@@ -50,8 +51,10 @@ export const portfolioServices = [
 
 export function ServicesSection() {
   return (
-    <section className="py-20 md:py-24 bg-[#f7f9fc] dark:bg-[#0d1117] border-t border-gray-200 dark:border-gray-800">
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
+    <section className="relative overflow-hidden py-20 md:py-24 bg-[#f7f9fc] dark:bg-[#0d1117] border-t border-gray-200 dark:border-gray-800">
+      <Image src="/section-bg/services" alt="" fill className="object-cover opacity-40 dark:opacity-15" sizes="100vw" />
+      <div className="absolute inset-0 bg-[#f7f9fc]/70 dark:bg-[#0d1117]/85" />
+      <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <div className="text-xs font-black uppercase tracking-widest text-[#0078d4] mb-3">Services</div>

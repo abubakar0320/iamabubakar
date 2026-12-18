@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { BadgeCheck, ExternalLink } from "lucide-react";
 import { certificates } from "@/lib/portfolio";
@@ -18,8 +19,10 @@ function issuerBrands(cert: (typeof certificates)[number]): string[] {
 
 export function CertificationsSection() {
   return (
-    <section className="py-24 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
+    <section className="relative overflow-hidden py-24 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
+      <Image src="/section-bg/certificates" alt="" fill className="object-cover opacity-40 dark:opacity-15" sizes="100vw" />
+      <div className="absolute inset-0 bg-[#f2f2f2]/70 dark:bg-[#0d0d0d]/85" />
+      <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         <div className="mb-14 space-y-3">
           <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">Verified Credentials</div>
           <h2 className="text-3xl md:text-5xl font-semibold tracking-tight uppercase">Certifi<span className="text-[#00d4ff]">cations</span></h2>
