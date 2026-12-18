@@ -18,12 +18,12 @@ export function MicrosoftCardGrid({ title, items }: { title?: string, items: Car
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-8">
         {items.map((item, idx) => (
           <div key={idx} className="flex flex-col group bg-white dark:bg-[#1a1a1a] shadow-[0_2px_4px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.1)] dark:shadow-none dark:border dark:border-[#333] h-full transition-all">
-            <div className="w-full aspect-[4/3] sm:aspect-video md:h-48 overflow-hidden relative">
+            <div className="w-full aspect-video overflow-hidden relative">
               <Image 
                 src={item.image} 
                 alt={item.title} 
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="object-contain bg-[#f7f9fc] transition-transform duration-500 group-hover:scale-[1.02]" 
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
             </div>

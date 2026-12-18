@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BrandIcon } from "@/components/BrandIcons";
 
 const defaultCategories = [
   {
@@ -26,6 +27,7 @@ const defaultCategories = [
       { name: "Node.js", level: 90 },
       { name: "Express.js", level: 88 },
       { name: "PHP", level: 80 },
+      { name: "TypeScript", level: 92 },
       { name: "REST APIs", level: 92 },
     ],
   },
@@ -74,7 +76,7 @@ const defaultCategories = [
 
 const defaultAllTags = [
   "React.js", "Next.js", "JavaScript", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS",
-  "Node.js", "Express.js", "PHP", "REST APIs",
+  "Node.js", "Express.js", "TypeScript", "PHP", "REST APIs",
   "MongoDB", "MySQL",
   "Git", "GitHub", "Vercel", "VS Code", "Postman",
   "Google Search Console", "Google Analytics", "Technical SEO",
@@ -179,7 +181,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
                     className="group bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-3 sm:p-5 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-all"
                   >
                     <div className="flex justify-between items-center mb-3">
-                      <span className="text-[10px] sm:text-sm font-bold text-[#242424] dark:text-white line-clamp-1 pr-1">{skill.name}</span>
+                      <span className="flex items-center gap-3 text-[10px] sm:text-sm font-bold text-[#242424] dark:text-white pr-1"><span className="w-11 h-11 shrink-0 bg-white flex items-center justify-center border border-gray-200 shadow-sm"><BrandIcon name={skill.name} size={26} /></span>{skill.name}</span>
                       <span
                         className="text-[10px] sm:text-xs font-black tabular-nums"
                         style={{ color: current.color }}
@@ -208,9 +210,9 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
           {finalTags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1.5 text-xs font-bold uppercase tracking-widest border border-gray-200 dark:border-gray-700 text-[#505050] dark:text-gray-400 hover:border-[#00d4ff] hover:text-[#00d4ff] dark:hover:border-[#00d4ff] dark:hover:text-[#4da3ff] transition-colors cursor-default"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-[#505050] dark:text-gray-300 hover:border-[#00d4ff] transition-colors cursor-default"
             >
-              {tag}
+              <BrandIcon name={tag} size={18} />{tag}
             </span>
           ))}
         </div>

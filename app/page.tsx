@@ -5,6 +5,7 @@ import { MicrosoftHero } from "@/components/sections/MicrosoftHero";
 import { MicrosoftQuickLinks } from "@/components/sections/MicrosoftQuickLinks";
 import { MicrosoftCardGrid } from "@/components/sections/MicrosoftCardGrid";
 import { TechStack } from "@/components/sections/TechStack";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { Timeline } from "@/components/sections/Timeline";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { LanguagesSection } from "@/components/sections/LanguagesSection";
@@ -27,6 +28,7 @@ export default function Home() {
         heroDescription: "BSIT student and Full Stack Developer. I built jamiashererabbani.com with an Urdu AI chatbot, roll number slips search and announcement system, plus EstateHub, ScopeFlow AI, DigitalBanao and academic portfolios.",
       }} />
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20"><MicrosoftQuickLinks /></div>
+      <ServicesSection />
       <TechStack skills={[]} />
       <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
         <div className="mt-16 md:mt-24">
