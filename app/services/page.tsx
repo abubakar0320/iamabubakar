@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 
 // ─── Static "Why Me" cards ──────────────────────────────────────────────────
 const whyCards = [
@@ -115,13 +116,7 @@ export default function ServicesPage() {
     fetchData();
   }, []);
 
-  if (loading || !settings) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#111]">
-        <Loader2 className="animate-spin h-12 w-12 text-[#00d4ff]" />
-      </div>
-    );
-  }
+  const showStaticServices = !loading && services.length === 0;
 
   // Categories logic simplified for unified grid
 
@@ -199,7 +194,7 @@ export default function ServicesPage() {
       <section className="bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] py-6 px-4 md:px-12 xl:px-20">
         <div className="max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-white">
           {[
-            { label: "Active Services", value: `${services.length}+` },
+            { label: "Active Services", value: `${Math.max(services.length, 6)}+` },
             { label: "Technologies", value: "15+" },
             { label: "Clients Served", value: "30+" },
             { label: "Satisfaction Rate", value: "99%" },
@@ -221,6 +216,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           3. SERVICE CARDS (Grid view for all services)
           ══════════════════════════════════════════ */}
+      {showStaticServices ? <ServicesSection /> : null}
       <div id="services" className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-16 md:py-24">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-6">
           {services.map((service, index) => {

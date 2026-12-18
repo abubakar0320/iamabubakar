@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink, Search, Globe, Code2, FileCode } from "lucide-react";
-import { Github } from "@/components/Icons";
+import { BrandIcon } from "@/components/BrandIcons";
 import { projects, contact } from "@/lib/portfolio";
 
 export default function ProjectsPage() {
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
             Live, real-world work — the Jamia AI platform with roll number slips search, EstateHub MERN, ScopeFlow AI, DigitalBanao and academic portfolios.
           </p>
           <a href={contact.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white font-black text-xs uppercase tracking-widest px-7 py-3.5">
-            <Github size={16} /> github.com/abubakar0320
+            <span className="bg-white w-7 h-7 flex items-center justify-center"><BrandIcon name="GitHub" size={18}/></span> github.com/abubakar0320
           </a>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
             { icon: FileCode, value: `${projects.length}`, label: "Featured Projects" },
             { icon: Globe, value: `${projects.filter((p) => p.live).length}`, label: "Live Deployments" },
             { icon: Code2, value: "20", label: "Public GitHub Repos" },
-            { icon: Github, value: "454", label: "Contributions / Year" },
+            { icon: () => <BrandIcon name="GitHub" size={28} />, value: "454", label: "Contributions / Year" },
           ].map((s) => (
             <div key={s.label} className="flex items-center gap-4"><s.icon size={28} className="opacity-80" /><div><div className="text-2xl md:text-3xl font-black">{s.value}</div><div className="text-[10px] font-bold uppercase tracking-widest text-pink-100">{s.label}</div></div></div>
           ))}
@@ -64,18 +64,18 @@ export default function ProjectsPage() {
             {filtered.map((p, i) => (
               <motion.article key={p.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 3) * 0.07 }}
                 className="group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#e10098] transition-colors overflow-hidden flex flex-col">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={p.image} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width:1024px) 100vw, 33vw" />
+                <div className="relative aspect-video overflow-hidden">
+                  <Image src={p.image} alt={p.title} fill className="object-contain bg-[#f7f9fc] group-hover:scale-[1.02] transition-transform duration-500" sizes="(max-width:1024px) 100vw, 33vw" />
                   <span className="absolute top-3 left-3 px-2.5 py-1 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-[10px] font-black uppercase tracking-widest">{p.category}</span>
                   <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#107c10] text-white text-[10px] font-black uppercase tracking-widest">Live</span>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h2 className="text-lg font-bold leading-snug mb-2 group-hover:text-[#e10098] transition-colors">{p.title}</h2>
                   <p className="text-sm text-[#505050] dark:text-gray-400 leading-relaxed mb-5 flex-1">{p.description}</p>
-                  <div className="flex flex-wrap gap-1.5 mb-5">{p.tech.map((t) => <span key={t} className="text-[9px] font-black uppercase tracking-widest px-2 py-1 border border-gray-200 dark:border-gray-700 text-gray-500">{t}</span>)}</div>
+                  <div className="flex flex-wrap gap-1.5 mb-5">{p.tech.map((t) => <span key={t} className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-2 py-1.5 border border-gray-200 dark:border-gray-700 bg-white text-gray-600"><BrandIcon name={t} size={14}/>{t}</span>)}</div>
                   <div className="flex items-center gap-5 pt-4 border-t border-gray-100 dark:border-gray-800">
                     <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#00a8cc] hover:text-[#e10098]"><ExternalLink size={13} /> Live Site</a>
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-[#00d4ff]"><Github size={13} /> Code</a>
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-[#00d4ff]"><BrandIcon name="GitHub" size={15} /> Code</a>
                   </div>
                 </div>
               </motion.article>

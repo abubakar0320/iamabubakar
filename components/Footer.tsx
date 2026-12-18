@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, MessageSquare, ArrowRight, Globe, ShieldCheck } from "lucide-react";
-import { Github, Linkedin } from "@/components/Icons";
+import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
 const socials = [
@@ -45,7 +45,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap gap-2">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="text-[10px] font-black uppercase tracking-widest border border-[#333] px-3 py-2 hover:border-[#00d4ff] hover:text-[#00d4ff] transition-colors">{s.label}</a>
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest border border-[#333] px-3 py-2 hover:border-[#00d4ff] hover:text-white transition-colors"><span className="bg-white w-7 h-7 flex items-center justify-center"><BrandIcon name={s.label} size={17}/></span>{s.label}</a>
             ))}
           </div>
         </div>
@@ -63,10 +63,10 @@ export function Footer() {
           <h3 className="text-white text-[10px] font-black uppercase tracking-[0.15em]">Contact</h3>
           <ul className="space-y-4 text-xs">
             <li><a href={`mailto:${contact.email}`} className="flex gap-3 hover:text-white"><Mail size={16} className="text-[#00d4ff]" />{contact.email}</a></li>
-            <li><a href={`tel:${contact.phone}`} className="flex gap-3 hover:text-white"><Phone size={16} className="text-[#00d15e]" />{contact.phoneDisplay} · WhatsApp</a></li>
+            <li><a href={`tel:${contact.phone}`} className="flex gap-3 hover:text-white"><BrandIcon name="WhatsApp" size={18} />{contact.phoneDisplay} · WhatsApp</a></li>
             <li className="flex gap-3"><MapPin size={16} className="text-[#e10098]" />{contact.location}</li>
-            <li><a href={contact.github} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white"><Github size={16} />github.com/abubakar0320</a></li>
-            <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white"><Linkedin size={16} />linkedin.com/in/abubakar0320</a></li>
+            <li><a href={contact.github} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white"><span className="bg-white w-6 h-6 flex items-center justify-center"><BrandIcon name="GitHub" size={16}/></span>github.com/abubakar0320</a></li>
+            <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white"><span className="bg-white w-6 h-6 flex items-center justify-center"><BrandIcon name="LinkedIn" size={16}/></span>linkedin.com/in/abubakar0320</a></li>
           </ul>
         </div>
       </div>
