@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abu Bakar Siddique — Developer Portfolio
+
+Personal portfolio website of **Abu Bakar Siddique**, a Full Stack Developer from Pakistan, presenting projects, services, skills and experience.
+
+**Live:** https://iamabubakar.site/
+
+## Tech Stack
+
+- **Framework:** Next.js 16, React 19, TypeScript
+- **Styling:** Tailwind CSS 4, Framer Motion, Lucide icons
+- **Backend:** Next.js API routes, NextAuth, Mongoose / MongoDB
+- **Media & Email:** Cloudinary, Resend
+- **Other:** PWA support, Vercel Speed Insights, Recharts
+
+## Features
+
+- Project and service showcase with dynamic content
+- Admin-managed content backed by MongoDB models
+- Authentication with NextAuth
+- Image uploads through Cloudinary
+- Contact email delivery through Resend
+- Dark / light theme support
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+Environment variables for the database, authentication, Cloudinary and email services are required for the full feature set and are not included in this repository.
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Abu Bakar Siddique** — Full Stack Developer (Freelance) and IT & System Administrator at Jamia Sher-e-Rabbani, Mananwala, Pakistan.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@abubakar0320](https://github.com/abubakar0320)
+- LinkedIn: [linkedin.com/in/abubakar0320](https://www.linkedin.com/in/abubakar0320)
+- Portfolio: [iamabubakar.site](https://iamabubakar.site/)
