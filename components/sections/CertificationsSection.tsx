@@ -3,6 +3,18 @@ import React from "react";
 import { motion } from "framer-motion";
 import { BadgeCheck, ExternalLink } from "lucide-react";
 import { certificates } from "@/lib/portfolio";
+import { BrandIcon } from "@/components/BrandIcons";
+
+/** Issuer brand shown as the main logo, platform brand shown beside it. */
+function issuerBrands(cert: (typeof certificates)[number]): string[] {
+  if (cert.badge === "GOOGLE") return ["Google", "Coursera"];
+  if (cert.badge === "DOCKER") return ["Docker", "Coursera"];
+  if (cert.badge === "CCNA") return ["Cisco", "Coursera"];
+  if (cert.badge === "ORACLE") return ["Oracle", "Coursera"];
+  if (cert.badge === "CISCO") return ["Cisco"];
+  // Vanderbilt University ChatGPT certificate, delivered through Coursera.
+  return ["OpenAI", "Coursera"];
+}
 
 export function CertificationsSection() {
   return (
@@ -14,16 +26,34 @@ export function CertificationsSection() {
           <p className="text-sm md:text-base text-[#505050] dark:text-gray-400 max-w-2xl font-medium">
             12 Coursera credentials including the Google Project Management Specialization, plus Cisco Introduction to Cybersecurity. Every Coursera certificate below links to its verification page.
           </p>
+          <div className="flex flex-wrap gap-3 pt-3">
+            {["Google", "Coursera", "Docker", "Cisco", "Oracle", "OpenAI"].map((name) => (
+              <span key={name} className="inline-flex items-center gap-2.5 bg-white border border-gray-200 shadow-sm px-3.5 py-2 text-[11px] font-black uppercase tracking-widest text-gray-700">
+                <BrandIcon name={name} size={22} />{name}
+              </span>
+            ))}
+          </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {certificates.map((cert, i) => (
-            <motion.div key={cert.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 6) * 0.06 }}
-              className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] transition-colors overflow-hidden flex flex-col">
+            <motion.article key={cert.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 6) * 0.06 }}
+              className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all overflow-hidden flex flex-col">
               <div className="h-1.5" style={{ backgroundColor: cert.color }} />
               <div className="p-5 sm:p-6 flex flex-col flex-1">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-white" style={{ backgroundColor: cert.color }}>{cert.badge}</span>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-gray-500">{cert.date}</span>
+                <div className="flex items-start justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-2">
+                    {issuerBrands(cert).map((name, brandIndex) => (
+                      <span
+                        key={name}
+                        title={name}
+                        className={`bg-white border border-gray-200 shadow-sm flex items-center justify-center ${brandIndex === 0 ? "w-14 h-14" : "w-11 h-11 self-end"}`}
+                      >
+                        <BrandIcon name={name} size={brandIndex === 0 ? 34 : 26} />
+                      </span>
+                    ))}
+                    <span className="ml-1 px-2.5 py-1.5 text-[9px] font-black uppercase tracking-widest text-white" style={{ backgroundColor: cert.color }}>{cert.badge}</span>
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-gray-500 whitespace-nowrap pt-1">{cert.date}</span>
                 </div>
                 <h3 className="text-base sm:text-lg font-bold leading-snug mb-1">{cert.title}</h3>
                 <div className="text-[11px] font-black uppercase tracking-widest mb-4" style={{ color: cert.color }}>{cert.issuer}</div>
@@ -41,7 +71,7 @@ export function CertificationsSection() {
                   )}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

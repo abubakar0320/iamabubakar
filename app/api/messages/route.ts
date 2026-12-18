@@ -20,36 +20,93 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
-  try {
-    await connectToDatabase();
-    const body = await req.json();
-    const message = await Message.create(body);
-
-    // Send email notification via Resend
-    if (resend) {
-      try {
-        await resend.emails.send({
-          from: 'Portfolio <hello@iamabubakar.site>',
-          to: 'abubakr.bgnu@gmail.com',
-          subject: `New Message from ${body.name}`,
-          html: `
-            <h3>New Contact Form Submission</h3>
-            <p><strong>Name:</strong> ${body.name}</p>
-            <p><strong>Email:</strong> ${body.email}</p>
-            <p><strong>Subject:</strong> ${body.subject}</p>
-            <p><strong>Message:</strong></p>
-            <p>${body.message}</p>
-          `,
-        });
-      } catch (emailError) {
-        console.error("Email sending failed:", emailError);
-      }
-    }
-
-    return NextResponse.json(message, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
+function escapeHtml(value: unknown) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
+export async function POST(req: Request) {
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid message data." }, { status: 400 });
+  }
+
+  const name = String(body?.name || "").trim();
+  const email = String(body?.email || "").trim();
+  const subject = String(body?.subject || "General Inquiry").trim();
+  const messageText = String(body?.message || "").trim();
+
+  if (!name || !email || !messageText || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json(
+      { error: "Please add your name, a valid email and your message." },
+      { status: 400 }
+    );
+  }
+
+  const payload = { name, email, subject, message: messageText };
+
+  // Save and email are independent: one failing must not lose the message
+  // if the other succeeds. Email stays optional until RESEND_API_KEY is set.
+  let savedMessage: any = null;
+  let saveError: unknown = null;
+  try {
+    await connectToDatabase();
+    savedMessage = await Message.create(payload);
+  } catch (error) {
+    saveError = error;
+    console.error("Contact message could not be saved:", error);
+  }
+
+  let emailSent = false;
+  let emailError: unknown = null;
+  if (resend) {
+    try {
+      const result = await resend.emails.send({
+        from: process.env.RESEND_FROM_EMAIL || "Portfolio <hello@iamabubakar.site>",
+        to: "abubakr.bgnu@gmail.com",
+        replyTo: email,
+        subject: `New portfolio message: ${subject}`,
+        html: `
+          <h3>New Contact Form Submission</h3>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+          <p><strong>Message:</strong></p>
+          <p>${escapeHtml(messageText).replaceAll("\n", "<br />")}</p>
+        `,
+      });
+      if ((result as any)?.error) throw new Error((result as any).error.message || "Email failed");
+      emailSent = true;
+    } catch (error) {
+      emailError = error;
+      console.error("Contact email notification failed:", error);
+    }
+  }
+
+  if (savedMessage || emailSent) {
+    return NextResponse.json(
+      {
+        ok: true,
+        saved: Boolean(savedMessage),
+        emailNotification: emailSent,
+        message: savedMessage,
+      },
+      { status: 201 }
+    );
+  }
+
+  console.error("Contact message failed on both save and email.", { saveError, emailError });
+  return NextResponse.json(
+    {
+      error:
+        "Message could not be saved right now. Please WhatsApp +92 309 7354874 or email abubakr.bgnu@gmail.com.",
+    },
+    { status: 503 }
+  );
+}

@@ -241,6 +241,108 @@ export const certificates = [
   },
 ];
 
+export type ProjectDetail = {
+  problem: string;
+  solution: string;
+  highlights: string[];
+  outcome: string;
+};
+
+export const projectDetails: Record<string, ProjectDetail> = {
+  jamia: {
+    problem:
+      "Students and parents needed admissions, fee, exam and roll number information quickly, mostly in Urdu, while the Jamia office handled the same questions again and again by phone and in person.",
+    solution:
+      "A live institutional platform with an admin dashboard, fee structures, news and announcement popups, a certificate-style roll number slips search for 141 students across 14 classes, and an AI assistant that understands Urdu, Roman Urdu, English, misspellings and follow-up questions.",
+    highlights: [
+      "AI chatbot answers fees, admissions, location and exam rules in the student's own language",
+      "Roll number search by Urdu name or roll number, with the official Jamia stamp design",
+      "Instant announcement popup slider that adapts to mobile and desktop",
+      "Admin dashboard so Jamia staff can manage fees, news and content without code",
+    ],
+    outcome:
+      "Live at jamiashererabbani.com and used by real students every day, with the Wafaq ul Madaris Al Islamiya Al Rizviya slips ready to go live the moment the board issues them.",
+  },
+  estatehub: {
+    problem:
+      "Property buyers need to browse, search and compare listings in one place, while owners need a structured way to present properties with photos and details.",
+    solution:
+      "A full-stack MERN real estate platform with property listings, search and filtering, user flows and a clean frontend/backend separation built on React, Node.js, Express and MongoDB.",
+    highlights: [
+      "Property listing and detail experience with search",
+      "REST API backend with MongoDB data models",
+      "Responsive React interface for mobile and desktop buyers",
+      "Deployed live with a custom domain",
+    ],
+    outcome: "Live at estatehub.site as a complete MERN product, from database to deployed frontend.",
+  },
+  scopeflow: {
+    problem:
+      "Teams lose time turning scattered requirements into clear, structured project scope that everyone can follow.",
+    solution:
+      "An AI-focused workflow product built with React, TypeScript, Vite, Supabase and Tailwind CSS, designed around intelligent scoping and a modern dashboard experience.",
+    highlights: [
+      "AI-assisted workflow and dashboard interface",
+      "Supabase backend with typed React frontend",
+      "Fast Vite build and clean component structure",
+      "Professional product presentation with live demo",
+    ],
+    outcome: "Live demo deployed on Vercel, showing AI product thinking beyond a basic CRUD app.",
+  },
+  digitalbanao: {
+    problem:
+      "Small businesses need one clear place to understand web, mobile and AI services, see proof of work and start a conversation without technical jargon.",
+    solution:
+      "A service-led brand website for DigitalBanao presenting web development, mobile apps and AI automation with a professional design and clear calls to action.",
+    highlights: [
+      "Services presented in simple, client-friendly language",
+      "Next.js and TypeScript with fast, responsive pages",
+      "Brand identity built around real delivered projects",
+      "LinkedIn company presence connected to the website",
+    ],
+    outcome: "Live brand site that supports client outreach on LinkedIn and social media.",
+  },
+  drfarooqali: {
+    problem:
+      "An academic profile with biography, education and Ph.D. research needs a dignified, easy-to-read presentation instead of a plain document.",
+    solution:
+      "A Next.js academic portfolio with structured sections for biography, education and research, designed for clarity on every screen size.",
+    highlights: [
+      "Clean academic layout with strong typography",
+      "Biography, education and research sections",
+      "Fast static delivery on Vercel",
+      "Mobile-friendly reading experience",
+    ],
+    outcome: "Live academic portfolio that presents a research career professionally online.",
+  },
+  amina: {
+    problem:
+      "A university lecturer needs a professional online profile covering teaching, qualifications and research that students and institutions can trust at a glance.",
+    solution:
+      "A Next.js lecturer portfolio focused on clear profile, teaching and research presentation with a polished, modern design.",
+    highlights: [
+      "Lecturer profile with teaching and research focus",
+      "Professional visual identity and layout",
+      "Responsive design for students on mobile",
+      "Deployed live on Vercel",
+    ],
+    outcome: "Live portfolio giving a lecturer a credible, shareable academic presence.",
+  },
+  portfolio: {
+    problem:
+      "Clients and employers judge a developer by proof: live projects, verified certificates, clear services with starting prices and an easy way to make contact.",
+    solution:
+      "This portfolio itself: Next.js, TypeScript and MongoDB with projects, project detail pages, 13 verified certificates, services, an admin area and a contact form that saves messages and emails notifications when configured.",
+    highlights: [
+      "Seven live projects with detail pages and original brand icons",
+      "Certificates page with issuer logos and verification links",
+      "Services with clear starting prices",
+      "WhatsApp-first contact with the official number everywhere",
+    ],
+    outcome: "Live at iamabubakar.site, updated continuously as new work ships.",
+  },
+};
+
 export const article = {
   title: "AI That Helps Real Students: Roll Number Slips, Fees and Answers in Urdu",
   description:

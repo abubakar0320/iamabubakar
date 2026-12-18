@@ -6,13 +6,16 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronRight, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { BrandIcon } from "@/components/BrandIcons";
+import { contact } from "@/lib/portfolio";
 
 const navLinks = [
-  { name: "Home",     href: "/" },
-  { name: "Projects", href: "/projects" },
-  { name: "Services", href: "/services" },
-  { name: "About",    href: "/about" },
-  { name: "Contact",  href: "/contact" },
+  { name: "Home",         href: "/" },
+  { name: "Projects",     href: "/projects" },
+  { name: "Services",     href: "/services" },
+  { name: "Certificates", href: "/certificates" },
+  { name: "About",        href: "/about" },
+  { name: "Contact",      href: "/contact" },
 ];
 
 export function Navbar() {
@@ -73,7 +76,7 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "relative px-4 py-2 text-[12px] font-black uppercase tracking-widest transition-colors",
+                    "relative px-2.5 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black uppercase tracking-widest transition-colors whitespace-nowrap",
                     isActive
                       ? "text-transparent bg-gradient-to-r from-[#e10098] to-[#00d4ff] bg-clip-text"
                       : "text-[#505050] dark:text-gray-400 hover:text-[#e10098] dark:hover:text-[#00d4ff]"
@@ -101,12 +104,16 @@ export function Navbar() {
                 <Download size={13} /> CV
               </a>
             )}
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-[11px] font-black uppercase tracking-widest px-5 py-2.5 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all"
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Hire me on WhatsApp ${contact.phoneDisplay}`}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-[11px] font-black uppercase tracking-widest pl-2 pr-5 py-2 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all whitespace-nowrap"
             >
+              <span className="bg-white w-7 h-7 flex items-center justify-center shrink-0"><BrandIcon name="WhatsApp" size={18} /></span>
               Hire Me <ChevronRight size={13} />
-            </Link>
+            </a>
           </div>
 
           {/* ── Mobile Hamburger ────────────────────── */}
@@ -155,10 +162,12 @@ export function Navbar() {
                 <Download size={14} /> Download CV
               </a>
             )}
-            <Link href="/contact"
-              className="mx-4 flex items-center justify-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-xs font-black uppercase tracking-widest py-3 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all">
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer"
+              aria-label={`Hire me on WhatsApp ${contact.phoneDisplay}`}
+              className="mx-4 flex items-center justify-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-xs font-black uppercase tracking-widest py-2.5 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all">
+              <span className="bg-white w-7 h-7 flex items-center justify-center shrink-0"><BrandIcon name="WhatsApp" size={18} /></span>
               Hire Me <ChevronRight size={13} />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

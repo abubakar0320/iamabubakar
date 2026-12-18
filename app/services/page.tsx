@@ -16,12 +16,12 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 
 // ─── Static "Why Me" cards ──────────────────────────────────────────────────
 const whyCards = [
-  { icon: Clock,         title: "On-Time Delivery",     desc: "Every project delivered before deadline, always." },
-  { icon: ShieldCheck,   title: "Quality Guaranteed",   desc: "Clean, scalable code with thorough QA testing." },
-  { icon: MessageSquare, title: "24/7 Communication",   desc: "Quick responses and transparent progress updates." },
-  { icon: Zap,           title: "Fast Performance",     desc: "Optimized builds with sub-second load times." },
-  { icon: Globe,         title: "Global Reach",         desc: "Serving clients in Pakistan and internationally." },
-  { icon: Star,          title: "5-Star Rated",         desc: "Consistent top ratings on freelance platforms." },
+  { icon: Clock,         title: "Clear Timeline",       desc: "Scope, price and delivery date confirmed before work starts." },
+  { icon: ShieldCheck,   title: "Live-Tested Quality",  desc: "Every feature checked live before it is called done." },
+  { icon: MessageSquare, title: "Simple Communication", desc: "Direct WhatsApp updates in simple language, no jargon." },
+  { icon: Zap,           title: "Fast Performance",     desc: "Optimized images and builds so pages open quickly on mobile." },
+  { icon: Globe,         title: "Remote Worldwide",     desc: "Based in Pakistan, working with clients anywhere in the world." },
+  { icon: Star,          title: "Real Live Proof",      desc: "Seven live projects and 13 verified certificates you can open yourself." },
 ];
 
 // ─── Service category icon map ───────────────────────────────────────────────
@@ -120,10 +120,43 @@ export default function ServicesPage() {
 
   // Categories logic simplified for unified grid
 
-  const dbWhyCards = settings?.servicesPage?.whyCards || whyCards;
-  const dbProcessSteps = settings?.servicesPage?.processSteps || processSteps;
-  const dbPricingPlans = settings?.servicesPage?.pricingPlans || [];
-  const dbFaqs = settings?.servicesPage?.faqs || [];
+  const dbWhyCards = settings?.servicesPage?.whyCards?.length ? settings.servicesPage.whyCards : whyCards;
+  const dbProcessSteps = settings?.servicesPage?.processSteps?.length ? settings.servicesPage.processSteps : processSteps;
+  const dbPricingPlans = settings?.servicesPage?.pricingPlans?.length ? settings.servicesPage.pricingPlans : [
+    {
+      name: "Starter Website", price: "$250+", cta: "Start Starter",
+      description: "A professional business or portfolio website, live and ready to share.",
+      features: ["Up to 5 pages", "Mobile responsive design", "Contact & WhatsApp buttons", "Basic SEO setup", "Deployment included"],
+    },
+    {
+      name: "Business System", price: "$499+", cta: "Start Business", recommended: true,
+      description: "Website with admin dashboard, database and the records your business runs on.",
+      features: ["Admin dashboard & login", "Database & records", "Search & reports", "Forms & notifications", "Training & support"],
+    },
+    {
+      name: "AI / Mobile Product", price: "$799+", cta: "Start Product",
+      description: "AI chatbot, automation or a React Native mobile app built around your real workflow.",
+      features: ["AI assistant or mobile app", "Trained on your real data", "API & database integration", "Testing on real devices", "Launch support"],
+    },
+  ];
+  const dbFaqs = settings?.servicesPage?.faqs?.length ? settings.servicesPage.faqs : [
+    {
+      question: "How much will my project cost?",
+      answer: "Starting prices are shown on every service card. Your final quote depends on pages, features and timeline, and is confirmed in writing before work starts. No hidden costs.",
+    },
+    {
+      question: "How do we start?",
+      answer: "Message me on WhatsApp at +92 309 7354874 with what you need. I will ask a few simple questions, then share a clear plan, price and timeline.",
+    },
+    {
+      question: "Can you build in Urdu as well?",
+      answer: "Yes. The live Jamia platform works in Urdu, Roman Urdu and English, including an AI chatbot that understands misspellings and follow-up questions.",
+    },
+    {
+      question: "Do you provide support after launch?",
+      answer: "Yes, maintenance and support starts at $50 per month, covering updates, bug fixing, speed and content changes.",
+    },
+  ];
 
   const getDisplayPrice = (basePrice: string) => {
     const numMatch = basePrice.match(/[\d.]+/);
@@ -194,10 +227,10 @@ export default function ServicesPage() {
       <section className="bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] py-6 px-4 md:px-12 xl:px-20">
         <div className="max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-white">
           {[
-            { label: "Active Services", value: `${Math.max(services.length, 6)}+` },
-            { label: "Technologies", value: "15+" },
-            { label: "Clients Served", value: "30+" },
-            { label: "Satisfaction Rate", value: "99%" },
+            { label: "Core Services", value: "6" },
+            { label: "Live Projects", value: "7" },
+            { label: "Certificates", value: "13" },
+            { label: "GitHub Contributions / Year", value: "454" },
           ].map((s, i) => (
             <motion.div
               key={s.label}
@@ -216,7 +249,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           3. SERVICE CARDS (Grid view for all services)
           ══════════════════════════════════════════ */}
-      {showStaticServices ? <ServicesSection /> : null}
+      <ServicesSection />
       <div id="services" className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-16 md:py-24">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-6">
           {services.map((service, index) => {
@@ -332,7 +365,9 @@ export default function ServicesPage() {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {dbWhyCards.map((card: any, i: number) => {
-              const IconComp = (LucideIcons as any)[card.icon || "Star"] || LucideIcons.Star;
+              const IconComp = typeof card.icon === "string"
+                ? (LucideIcons as any)[card.icon] || LucideIcons.Star
+                : card.icon || LucideIcons.Star;
               return (
               <motion.div
                 key={card.title}

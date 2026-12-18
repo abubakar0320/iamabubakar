@@ -64,16 +64,17 @@ export default function ProjectsPage() {
             {filtered.map((p, i) => (
               <motion.article key={p.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 3) * 0.07 }}
                 className="group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#e10098] transition-colors overflow-hidden flex flex-col">
-                <div className="relative aspect-video overflow-hidden">
+                <Link href={`/projects/${p.id}`} className="relative block aspect-video overflow-hidden" aria-label={`View ${p.title} details`}>
                   <Image src={p.image} alt={p.title} fill className="object-contain bg-[#f7f9fc] group-hover:scale-[1.02] transition-transform duration-500" sizes="(max-width:1024px) 100vw, 33vw" />
                   <span className="absolute top-3 left-3 px-2.5 py-1 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-[10px] font-black uppercase tracking-widest">{p.category}</span>
                   <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#107c10] text-white text-[10px] font-black uppercase tracking-widest">Live</span>
-                </div>
+                </Link>
                 <div className="p-6 flex flex-col flex-1">
-                  <h2 className="text-lg font-bold leading-snug mb-2 group-hover:text-[#e10098] transition-colors">{p.title}</h2>
+                  <h2 className="text-lg font-bold leading-snug mb-2 group-hover:text-[#e10098] transition-colors"><Link href={`/projects/${p.id}`}>{p.title}</Link></h2>
                   <p className="text-sm text-[#505050] dark:text-gray-400 leading-relaxed mb-5 flex-1">{p.description}</p>
                   <div className="flex flex-wrap gap-1.5 mb-5">{p.tech.map((t) => <span key={t} className="inline-flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest px-2 py-1.5 border border-gray-200 dark:border-gray-700 bg-white text-gray-600"><BrandIcon name={t} size={14}/>{t}</span>)}</div>
-                  <div className="flex items-center gap-5 pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
+                    <Link href={`/projects/${p.id}`} className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#e10098] hover:underline">Details</Link>
                     <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#00a8cc] hover:text-[#e10098]"><ExternalLink size={13} /> Live Site</a>
                     <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-[#00d4ff]"><BrandIcon name="GitHub" size={15} /> Code</a>
                   </div>
