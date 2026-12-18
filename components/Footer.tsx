@@ -58,6 +58,8 @@ export function Footer() {
             <li><Link href="/projects" className="hover:text-white">Projects</Link></li>
             <li><Link href="/services" className="hover:text-white">Services</Link></li>
             <li><Link href="/certificates" className="hover:text-white">Certificates</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Blog &amp; Articles</Link></li>
+            <li><a href="/resume" download="Abu-Bakar-Siddique-Resume.pdf" className="hover:text-white">Download CV (PDF)</a></li>
             <li><Link href="/about" className="hover:text-white">About</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
           </ul>

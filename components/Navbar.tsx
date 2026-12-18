@@ -13,6 +13,7 @@ const navLinks = [
   { name: "Projects", href: "/projects" },
   { name: "Services", href: "/services" },
   { name: "Certificates", href: "/certificates" },
+  { name: "Blog", href: "/blog" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -20,7 +21,6 @@ const navLinks = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [cvUrl, setCvUrl] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -28,13 +28,6 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((d) => setCvUrl(d?.contact?.cvUrl || null))
-      .catch(() => {});
   }, []);
 
   useEffect(() => { setIsOpen(false); }, [pathname]);
@@ -93,16 +86,14 @@ export function Navbar() {
 
           {/* Desktop actions */}
           <div className="hidden items-center gap-2 lg:flex">
-            {cvUrl && (
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
-              >
-                <Download size={15} /> CV
-              </a>
-            )}
+            <a
+              href="/resume"
+              download="Abu-Bakar-Siddique-Resume.pdf"
+              aria-label="Download CV of Abu Bakar Siddique (PDF)"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-[#0067b8] hover:text-[#0067b8] dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/10"
+            >
+              <Download size={15} /> Download CV
+            </a>
             <a
               href={contact.whatsapp}
               target="_blank"
@@ -153,16 +144,14 @@ export function Navbar() {
             </Link>
           ))}
           <div className="flex flex-col gap-2 pt-3">
-            {cvUrl && (
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
-              >
-                <Download size={16} /> Download CV
-              </a>
-            )}
+            <a
+              href="/resume"
+              download="Abu-Bakar-Siddique-Resume.pdf"
+              aria-label="Download CV of Abu Bakar Siddique (PDF)"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-4 py-3 text-[15px] font-semibold text-slate-800 transition-colors hover:border-[#0067b8] hover:text-[#0067b8] dark:border-white/20 dark:text-white"
+            >
+              <Download size={16} /> Download CV (PDF)
+            </a>
             <a
               href={contact.whatsapp}
               target="_blank"

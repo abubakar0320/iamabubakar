@@ -349,3 +349,109 @@ export const article = {
     "LinkedIn newsletter article in Building Web & Mobile Apps about building a practical AI assistant for Jamia students — roll number slips, fees and answers in Urdu.",
   url: "https://www.linkedin.com/pulse/ai-helps-real-students-roll-number-slips-fees-answers-siddique-tgslf/",
 };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  dateLabel: string;
+  category: string;
+  readMinutes: number;
+  externalUrl?: string;
+  source?: string;
+  cover: string;
+  body?: { heading: string; paragraphs: string[] }[];
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "ai-that-helps-real-students",
+    title: "AI That Helps Real Students: Roll Number Slips, Fees and Answers in Urdu",
+    description:
+      "How the Jamia Sher-e-Rabbani AI assistant answers roll number, fee and exam questions in Urdu, Roman Urdu and English for real students every day.",
+    date: "2026-12-18",
+    dateLabel: "18 Dec 2026",
+    category: "AI Chatbot",
+    readMinutes: 5,
+    externalUrl:
+      "https://www.linkedin.com/pulse/ai-helps-real-students-roll-number-slips-fees-answers-siddique-tgslf/",
+    source: "LinkedIn Newsletter · Building Web & Mobile Apps",
+    cover: "/project-cover/jamia",
+  },
+  {
+    slug: "building-urdu-ai-chatbot-for-jamia",
+    title: "Building an Urdu AI Chatbot That Understands the Question First",
+    description:
+      "Lessons from training the Jamia Assistant: understand the question before answering, handle misspellings and follow-ups, and never guess a fee or a date.",
+    date: "2026-12-19",
+    dateLabel: "19 Dec 2026",
+    category: "AI / Next.js",
+    readMinutes: 6,
+    cover: "/section-bg/jamia",
+    body: [
+      {
+        heading: "The problem was not technology, it was language",
+        paragraphs: [
+          "Students of Jamia Sher-e-Rabbani ask questions the way they speak: in Urdu script, in Roman Urdu, in English, and often with misspellings. A chatbot that only understands clean English is useless for them. The first version answered basic questions, but a simple location question once got a sorry, and a fee question for all classes once repeated a single class. That is when the real work started.",
+          "The rule I set was simple: understand the question first, then answer only what was asked, in the same language the student used. If the answer is not known, say sorry plainly instead of giving a wrong or unrelated answer.",
+        ],
+      },
+      {
+        heading: "Fees come from the dashboard, never from guessing",
+        paragraphs: [
+          "Fee answers are read from the Jamia admin dashboard fee structures, so the bot always quotes the same numbers the office uses. When a student asks for one class, only that class is shown. When they ask for all classes, in Roman Urdu or Urdu script, all 17 classes are listed. Monthly or exam fees that are not in the dashboard are honestly reported as not available instead of invented.",
+        ],
+      },
+      {
+        heading: "Roll number slips: trained before they are issued",
+        paragraphs: [
+          "The Wafaq ul Madaris Al Islamiya Al Rizviya gazette for 2027 lists 141 Jamia students across 14 classes. The bot was trained on those records before the slips were issued, so it can already find a student by Urdu name or roll number, explain that slips are coming soon, and answer exam questions like mobile restrictions, winter clothing and free stay for distant students. The moment slips are issued, the same chat can hand over the download link.",
+        ],
+      },
+      {
+        heading: "What I would tell another developer",
+        paragraphs: [
+          "Test off-script. Misspelled questions, follow-up questions and questions asked in the wrong order are where chatbots break. Every fix on this bot came from a real failed question, not from a feature list. A small assistant that answers ten real questions correctly is worth more than a big one that guesses.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "from-basic-portfolio-to-proof-of-work",
+    title: "From a Basic Portfolio to Proof of Work: Projects, Certificates and Prices",
+    description:
+      "How I rebuilt my own portfolio around live proof: seven live projects with detail pages, 13 verified certificates with issuer logos, clear starting prices and one-tap WhatsApp contact.",
+    date: "2026-12-19",
+    dateLabel: "19 Dec 2026",
+    category: "Portfolio / Freelance",
+    readMinutes: 5,
+    cover: "/project-cover/portfolio",
+    body: [
+      {
+        heading: "Clients judge proof, not claims",
+        paragraphs: [
+          "A portfolio that says full stack developer means little. A portfolio that opens seven live websites, shows 13 certificates with verification links, and puts a starting price next to every service answers the client's real questions before the first message. That is the standard I rebuilt iamabubakar.site to.",
+        ],
+      },
+      {
+        heading: "Every project gets its own story",
+        paragraphs: [
+          "Each project now has a detail page with the problem, the solution, key features and the outcome, plus live and GitHub links. The Jamia platform leads the homepage because it is the strongest proof: a live institutional website with an Urdu AI assistant, roll number slips search for 141 students and an announcement system used every day.",
+        ],
+      },
+      {
+        heading: "Original icons and honest numbers",
+        paragraphs: [
+          "Technology and certificate cards use the original brand icons of React, Next.js, Google, Coursera, Docker, Cisco and the rest, because initials in a coloured box look unfinished. Unverified claims like 30+ clients were removed and replaced with real numbers: 7 live projects, 13 certificates, 3 languages in the AI bot.",
+        ],
+      },
+      {
+        heading: "Make contact effortless",
+        paragraphs: [
+          "The official WhatsApp number is one tap away on every page, the CV downloads in one click, and services start from clear prices: websites from $99, mobile apps from $199 and AI chatbots from $79. A good portfolio does not decorate a developer. It removes every reason for a client to hesitate.",
+        ],
+      },
+    ],
+  },
+];

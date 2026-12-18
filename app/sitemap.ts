@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { projects } from "@/lib/portfolio";
+import { projects, blogPosts } from "@/lib/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXTAUTH_URL || "https://iamabubakar.site";
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/services",
     "/certificates",
+    "/blog",
     "/about",
     "/contact",
     "/privacy",
@@ -31,5 +32,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const blogRoutes = blogPosts
+    .filter((post) => !post.externalUrl)
+    .map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
+
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
 }
