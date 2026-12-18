@@ -1,73 +1,98 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
 export function MicrosoftHero({ data }: any) {
   return (
-    <section className="relative w-full min-h-[450px] md:h-[600px] bg-[#f2f2f2] dark:bg-[#1a1a1a] overflow-hidden flex items-center py-12 md:py-0">
-      {/* Background Image Optimized */}
+    <section className="relative flex w-full items-center overflow-hidden bg-[#eef3f8] pb-14 pt-28 dark:bg-[#0d1117] md:min-h-[640px] md:pb-20 md:pt-32">
+      {/* Background photo, kept subtle so the text stays readable */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/hero-bg.jpg"
-          alt="Full-Stack Developer Workspace"
+          src="/section-bg/hero"
+          alt=""
           fill
           priority
-          className="object-cover"
+          className="object-cover opacity-60 dark:opacity-30"
           sizes="100vw"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f4f8fc] via-[#f4f8fc]/85 to-[#f4f8fc]/25 dark:from-[#0d1117] dark:via-[#0d1117]/85 dark:to-[#0d1117]/30" />
       </div>
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/30 dark:bg-black/55 z-10"></div>
-      
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 w-full relative z-20 flex flex-col md:flex-row items-center justify-between gap-12">
-        {/* Left Card */}
-        <div className="bg-white/95 dark:bg-[#242424]/95 p-6 md:p-12 shadow-sm max-w-lg w-full md:w-auto flex-shrink-0">
-          <span className="inline-block py-1 px-3 bg-[#ffb900] text-black text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest">
-            {data?.tagline || "Available Now"}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-12 px-4 sm:px-6 md:flex-row lg:px-10">
+        {/* Intro card */}
+        <div className="w-full max-w-xl rounded-2xl bg-white p-7 shadow-[0_18px_50px_rgba(11,42,74,0.12)] dark:bg-[#161b22] sm:p-10">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#e7f6ee] px-3 py-1.5 text-xs font-semibold text-[#0e753d] dark:bg-white/10 dark:text-[#4ade80]">
+            <span className="h-2 w-2 rounded-full bg-[#2fbf71]" aria-hidden="true" />
+            Available for new projects
           </span>
-          <h1 className="text-2xl md:text-4xl font-semibold mb-4 leading-tight text-[#242424] dark:text-white">
-            {data?.title || "Building Digital Masterpieces"}
-          </h1>
-          <p className="text-sm md:text-base text-[#505050] dark:text-gray-300 mb-6 leading-relaxed">
-            {data?.heroDescription || "Professional Full-Stack Developer specializing in enterprise solutions."}
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0067b8]">
+            {data?.tagline || "Full Stack · React Native · AI"}
           </p>
-          <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
+          <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-slate-900 dark:text-white md:text-[2.6rem] md:leading-[1.15]">
+            {data?.title || "Building Web, Mobile & AI Products"}
+          </h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 md:text-base">
+            {data?.heroDescription ||
+              "Professional Full-Stack Developer specializing in modern web, mobile and AI solutions."}
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-white font-semibold py-2.5 px-6 hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc] transition-colors w-full sm:w-auto"
-              aria-label="Hire Abubakar for your next project"
+              href="/projects"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0067b8] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#005da6]"
             >
-              Hire Me
+              View My Work <ArrowRight size={16} />
             </Link>
             <a
               href={contact.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 border border-gray-300 dark:border-gray-600 text-[#242424] dark:text-white font-semibold py-2 pl-2.5 pr-6 hover:border-[#25D366] transition-colors w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white py-2.5 pl-3 pr-6 text-sm font-semibold text-slate-800 transition-colors hover:border-[#128c4a] hover:text-[#0e753d] dark:border-white/20 dark:bg-transparent dark:text-white"
               aria-label={`Chat on WhatsApp ${contact.phoneDisplay}`}
             >
-              <span className="bg-white w-7 h-7 flex items-center justify-center border border-gray-200"><BrandIcon name="WhatsApp" size={18} /></span>
+              <BrandIcon name="WhatsApp" size={20} />
               WhatsApp
             </a>
           </div>
+
+          <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-100 pt-6 dark:border-white/10">
+            {[
+              { value: "7", label: "Live projects" },
+              { value: "13", label: "Certificates" },
+              { value: "3", label: "Languages in AI bot" },
+            ].map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="text-xl font-bold text-slate-900 dark:text-white">{s.value}</dd>
+                <dd className="mt-0.5 text-xs font-medium leading-snug text-slate-500 dark:text-slate-400">
+                  {s.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Right Profile Picture */}
-        <div className="hidden md:flex justify-center md:justify-end w-full">
-           <div className="relative w-64 h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full p-1.5 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] shadow-2xl hover:scale-105 transition-transform duration-700">
-             <div className="w-full h-full rounded-full overflow-hidden relative bg-[#111]">
-               <Image 
-                 src="/Abubakar Siddiue.jpg" 
-                 alt="Abu Bakar Siddique" 
-                 fill 
-                 className="object-cover" 
-                 priority 
-               />
-             </div>
-           </div>
+        {/* Profile photo */}
+        <div className="hidden shrink-0 md:block">
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-full bg-[#0067b8]/10" aria-hidden="true" />
+            <div className="relative h-72 w-72 overflow-hidden rounded-full bg-white shadow-[0_24px_60px_rgba(11,42,74,0.22)] ring-4 ring-white dark:ring-[#161b22] lg:h-80 lg:w-80">
+              <Image
+                src="/Abubakar Siddiue.jpg"
+                alt="Abu Bakar Siddique"
+                fill
+                className="object-cover"
+                priority
+                sizes="320px"
+              />
+            </div>
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-lg dark:bg-[#161b22] dark:text-white">
+              Abu Bakar Siddique
+            </div>
+          </div>
         </div>
       </div>
     </section>

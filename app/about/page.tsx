@@ -37,7 +37,7 @@ export default function AboutPage() {
   return (
     <div className="bg-white dark:bg-[#111] min-h-screen text-[#242424] dark:text-white font-sans">
       <section className="relative overflow-hidden bg-[#0d0d0d] py-20 md:py-28 px-4 md:px-12 xl:px-20">
-        <Image src="/hero-bg.jpg" alt="About" fill className="object-cover opacity-25" sizes="100vw" priority />
+        <Image src="/section-bg/about" alt="" fill className="object-cover opacity-40" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative max-w-[1600px] mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
