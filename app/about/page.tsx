@@ -9,12 +9,12 @@ import { Timeline } from "@/components/sections/Timeline";
 import { article, contact } from "@/lib/portfolio";
 
 const facts = [
-  { icon: MapPin, label: "Location", value: contact.location },
+  { icon: MapPin, label: "Location", value: contact.location, href: "" },
   { icon: Phone, label: "Phone / WhatsApp", value: contact.phoneDisplay, href: `tel:${contact.phone}` },
   { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
   { icon: Globe, label: "Website", value: "iamabubakar.site", href: "https://iamabubakar.site" },
-  { icon: BookOpen, label: "University", value: "Baba Guru Nanak University" },
-  { icon: Award, label: "CGPA", value: "3.46 / 4.00" },
+  { icon: BookOpen, label: "University", value: "Baba Guru Nanak University", href: "" },
+  { icon: Award, label: "CGPA", value: "3.46 / 4.00", href: "" },
 ];
 
 const skills = [
