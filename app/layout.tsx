@@ -161,7 +161,7 @@ const personJsonLd = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#00d4ff",
+  themeColor: "#0067b8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -215,7 +215,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ConditionalNavbar />
-      <main className="flex-grow">
+      <main className="flex-grow pt-[72px]">
         {children}
       </main>
       <ConditionalFooter />

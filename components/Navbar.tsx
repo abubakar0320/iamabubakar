@@ -31,6 +31,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => { setIsOpen(false); }, [pathname]);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("portfolio-menu", { detail: isOpen }));
+  }, [isOpen]);
 
   const isActive = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(href));

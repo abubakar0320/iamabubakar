@@ -8,7 +8,7 @@ const defaultCategories = [
   {
     id: "frontend",
     label: "Frontend",
-    color: "#e10098",
+    color: "#0067b8",
     skills: [
       { name: "React.js", level: 95 },
       { name: "Next.js", level: 90 },
@@ -22,7 +22,7 @@ const defaultCategories = [
   {
     id: "backend",
     label: "Backend",
-    color: "#00d4ff",
+    color: "#2f9be8",
     skills: [
       { name: "Node.js", level: 90 },
       { name: "Express.js", level: 88 },
@@ -34,7 +34,7 @@ const defaultCategories = [
   {
     id: "database",
     label: "Database",
-    color: "#5c2d91",
+    color: "#0b2a4a",
     skills: [
       { name: "MongoDB", level: 88 },
       { name: "MySQL", level: 85 },
@@ -43,7 +43,7 @@ const defaultCategories = [
   {
     id: "tools",
     label: "Tools",
-    color: "#e10098",
+    color: "#0067b8",
     skills: [
       { name: "Git", level: 92 },
       { name: "GitHub", level: 95 },
@@ -55,7 +55,7 @@ const defaultCategories = [
   {
     id: "seo",
     label: "SEO & Analytics",
-    color: "#00d4ff",
+    color: "#2f9be8",
     skills: [
       { name: "Google Search Console", level: 85 },
       { name: "Google Analytics", level: 80 },
@@ -65,7 +65,7 @@ const defaultCategories = [
   {
     id: "design",
     label: "Design",
-    color: "#5c2d91",
+    color: "#0b2a4a",
     skills: [
       { name: "Adobe Photoshop", level: 80 },
       { name: "Canva", level: 90 },
@@ -99,7 +99,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
       dynamicTags.push(s.name);
     });
 
-    const colors = ["#e10098", "#00d4ff", "#5c2d91", "#5c2d91", "#004b50"];
+    const colors = ["#0067b8", "#2f9be8", "#0b2a4a", "#0b2a4a", "#004b50"];
     let i = 0;
     for (const [catName, catSkills] of Object.entries(cats)) {
       dynamicCategories.push({
@@ -129,9 +129,9 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
         {/* Header */}
         <div className="flex flex-col md:flex-row items-end justify-between mb-14 gap-6">
           <div className="space-y-3">
-            <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">Expertise</div>
+            <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">Expertise</div>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#242424] dark:text-white uppercase">
-              Skills &amp; <span className="text-[#00d4ff]">Arsenal</span>
+              Skills &amp; <span className="text-[#2f9be8]">Arsenal</span>
             </h2>
             <p className="text-sm md:text-base text-[#505050] dark:text-gray-400 max-w-xl font-medium">
               Full-stack MERN developer with strong command over modern web technologies, tools, and soft skills.
@@ -148,7 +148,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
                 onClick={() => setActive(cat.id)}
                 className={`relative flex items-center gap-3 px-5 py-3.5 text-sm font-bold uppercase tracking-widest transition-all whitespace-nowrap text-left group
                   ${active === cat.id
-                    ? "bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#242424] dark:text-white border-l-2 border-[#00d4ff]"
+                    ? "bg-[#f2f2f2] dark:bg-[#1a1a1a] text-[#242424] dark:text-white border-l-2 border-[#0067b8]"
                     : "text-[#505050] dark:text-gray-500 hover:text-[#242424] dark:hover:text-white hover:bg-[#f9f9f9] dark:hover:bg-[#1a1a1a] border-l-2 border-transparent"
                   }`}
               >
@@ -178,7 +178,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.06 }}
-                    className="group bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-3 sm:p-5 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-all"
+                    className="group bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-3 sm:p-5 hover:border-[#0067b8] dark:hover:border-[#0067b8] transition-all"
                   >
                     <div className="flex justify-between items-center mb-3">
                       <span className="flex items-center gap-3 text-[10px] sm:text-sm font-bold text-[#242424] dark:text-white pr-1"><span className="w-11 h-11 shrink-0 bg-white flex items-center justify-center border border-gray-200 shadow-sm"><BrandIcon name={skill.name} size={26} /></span>{skill.name}</span>
@@ -210,7 +210,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
           {finalTags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-[#505050] dark:text-gray-300 hover:border-[#00d4ff] transition-colors cursor-default"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-widest border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] text-[#505050] dark:text-gray-300 hover:border-[#0067b8] transition-colors cursor-default"
             >
               <BrandIcon name={tag} size={18} />{tag}
             </span>

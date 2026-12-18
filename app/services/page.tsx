@@ -26,10 +26,10 @@ const whyCards = [
 
 // ─── Service category icon map ───────────────────────────────────────────────
 const categoryMeta: Record<string, { icon: React.ElementType; color: string }> = {
-  "WEB DEVELOPMENT SERVICES":   { icon: Code2,         color: "#e10098" },
-  "DEPLOYMENT & HOSTING SERVICES": { icon: Server,     color: "#00d4ff" },
-  "SEO & ANALYTICS SERVICES":   { icon: Search,        color: "#5c2d91" },
-  "EMAIL & CONTACT SERVICES":   { icon: Mail,          color: "#5c2d91" },
+  "WEB DEVELOPMENT SERVICES":   { icon: Code2,         color: "#0067b8" },
+  "DEPLOYMENT & HOSTING SERVICES": { icon: Server,     color: "#2f9be8" },
+  "SEO & ANALYTICS SERVICES":   { icon: Search,        color: "#0b2a4a" },
+  "EMAIL & CONTACT SERVICES":   { icon: Mail,          color: "#0b2a4a" },
   "AI SERVICES":                { icon: Brain,         color: "#0078d4" },
   "NETWORKING SERVICES":        { icon: Network,       color: "#004b50" },
   "GRAPHICS & VIDEO SERVICES":  { icon: Palette,       color: "#881798" },
@@ -177,7 +177,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           1. HERO BANNER
           ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#0d0d0d] py-20 md:py-32 px-4 md:px-12 xl:px-20">
+      <section className="relative overflow-hidden bg-[#0d0d0d] pt-12 pb-20 md:pt-16 md:pb-32 px-4 md:px-12 xl:px-20">
         <div className="absolute inset-0 z-0">
           <Image
             src="/section-bg/services"
@@ -196,9 +196,9 @@ export default function ServicesPage() {
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest mb-4">What I Offer</div>
+            <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest mb-4">What I Offer</div>
             <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-white mb-6 leading-tight">
-              My <span className="text-[#00d4ff]">Services</span>
+              My <span className="text-[#2f9be8]">Services</span>
             </h1>
             <p className="text-sm md:text-lg text-gray-300 leading-relaxed mb-8 max-w-xl">
               Providing professional web development, deployment, database solutions, SEO setup, and digital design services to help businesses grow online.
@@ -206,13 +206,13 @@ export default function ServicesPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-white font-bold px-6 py-3 hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc] transition-colors text-sm uppercase tracking-widest"
+                className="inline-flex items-center gap-2 bg-[#0b2a4a] text-white font-bold px-6 py-3 hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc] transition-colors text-sm uppercase tracking-widest"
               >
                 Get a Free Quote <ChevronRight size={16} />
               </Link>
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 border border-white/30 text-white font-bold px-6 py-3 hover:border-[#00d4ff] hover:text-[#00d4ff] transition-colors text-sm uppercase tracking-widest"
+                className="inline-flex items-center gap-2 border border-white/30 text-white font-bold px-6 py-3 hover:border-[#0067b8] hover:text-[#2f9be8] transition-colors text-sm uppercase tracking-widest"
               >
                 Browse Services
               </a>
@@ -224,7 +224,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           2. STATS BAR
           ══════════════════════════════════════════ */}
-      <section className="bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] py-6 px-4 md:px-12 xl:px-20">
+      <section className="bg-[#0b2a4a] py-6 px-4 md:px-12 xl:px-20">
         <div className="max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 text-white">
           {[
             { label: "Core Services", value: "6" },
@@ -254,7 +254,7 @@ export default function ServicesPage() {
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-6">
           {services.map((service, index) => {
             const IconComponent = (LucideIcons as any)[service.icon || "Globe"] || LucideIcons.Globe;
-            const accentColor = "#e10098";
+            const accentColor = "#0067b8";
             
             return (
               <motion.div
@@ -263,7 +263,7 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="flex flex-col group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-all overflow-hidden h-full"
+                className="flex flex-col group bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#0067b8] dark:hover:border-[#0067b8] transition-all overflow-hidden h-full"
               >
                 {/* Image */}
                 <div className="relative aspect-[4/3] sm:h-44 overflow-hidden">
@@ -289,7 +289,7 @@ export default function ServicesPage() {
 
                 {/* Content */}
                 <div className="p-3 sm:p-6 flex flex-col flex-1">
-                  <h3 className="text-[10px] sm:text-base font-bold mb-1.5 sm:mb-2 text-[#242424] dark:text-white leading-snug group-hover:text-[#00d4ff] transition-colors uppercase tracking-tight line-clamp-2">
+                  <h3 className="text-[10px] sm:text-base font-bold mb-1.5 sm:mb-2 text-[#242424] dark:text-white leading-snug group-hover:text-[#2f9be8] transition-colors uppercase tracking-tight line-clamp-2">
                     {service.title}
                   </h3>
                   <p className="text-[9px] sm:text-xs text-[#505050] dark:text-gray-400 mb-3 sm:mb-5 leading-relaxed font-medium flex-1 line-clamp-3 sm:line-clamp-none">
@@ -316,9 +316,9 @@ export default function ServicesPage() {
       <section className="py-20 md:py-24 px-4 md:px-12 xl:px-20 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
         <div className="max-w-[1600px] mx-auto">
           <div className="mb-14 space-y-3">
-            <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">Workflow</div>
+            <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">Workflow</div>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight uppercase text-[#242424] dark:text-white">
-              How It <span className="text-[#00d4ff]">Works</span>
+              How It <span className="text-[#2f9be8]">Works</span>
             </h2>
             <p className="text-sm text-[#505050] dark:text-gray-400 max-w-xl font-medium">
               A structured, transparent process from first contact to final delivery.
@@ -332,15 +332,15 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="relative bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-4 sm:p-8 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-colors group"
+                className="relative bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-4 sm:p-8 hover:border-[#0067b8] dark:hover:border-[#0067b8] transition-colors group"
               >
                 <div className="absolute top-2 sm:top-4 right-3 sm:right-5 text-3xl sm:text-6xl font-black text-gray-100 dark:text-gray-800 select-none leading-none">
                   {step.step}
                 </div>
-                <div className="w-6 h-6 sm:w-10 sm:h-10 mb-3 sm:mb-5 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] flex items-center justify-center text-white text-[10px] sm:text-sm font-black">
+                <div className="w-6 h-6 sm:w-10 sm:h-10 mb-3 sm:mb-5 bg-[#0b2a4a] flex items-center justify-center text-white text-[10px] sm:text-sm font-black">
                   {step.step}
                 </div>
-                <h3 className="text-[10px] sm:text-base font-black uppercase tracking-tight text-[#242424] dark:text-white mb-1.5 sm:mb-2 group-hover:text-[#00d4ff] transition-colors line-clamp-1">
+                <h3 className="text-[10px] sm:text-base font-black uppercase tracking-tight text-[#242424] dark:text-white mb-1.5 sm:mb-2 group-hover:text-[#2f9be8] transition-colors line-clamp-1">
                   {step.title}
                 </h3>
                 <p className="text-[8px] sm:text-xs text-[#505050] dark:text-gray-400 leading-relaxed font-medium line-clamp-3 sm:line-clamp-none">
@@ -358,9 +358,9 @@ export default function ServicesPage() {
       <section className="py-20 md:py-24 px-4 md:px-12 xl:px-20 bg-white dark:bg-[#111] border-t border-gray-100 dark:border-gray-800">
         <div className="max-w-[1600px] mx-auto">
           <div className="mb-14 space-y-3">
-            <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">Advantages</div>
+            <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">Advantages</div>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight uppercase text-[#242424] dark:text-white">
-              Why Choose <span className="text-[#00d4ff]">Me?</span>
+              Why Choose <span className="text-[#2f9be8]">Me?</span>
             </h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
@@ -375,13 +375,13 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="flex flex-col sm:flex-row items-start gap-3 sm:gap-5 p-3 sm:p-6 bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] dark:hover:border-[#00d4ff] transition-colors group"
+                className="flex flex-col sm:flex-row items-start gap-3 sm:gap-5 p-3 sm:p-6 bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#0067b8] dark:hover:border-[#0067b8] transition-colors group"
               >
-                <div className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 bg-white dark:bg-[#252525] border border-gray-200 dark:border-gray-700 flex items-center justify-center text-[#00d4ff] group-hover:bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] group-hover:text-white transition-colors">
+                <div className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 bg-white dark:bg-[#252525] border border-gray-200 dark:border-gray-700 flex items-center justify-center text-[#2f9be8] group-hover:bg-[#0b2a4a] group-hover:text-white transition-colors">
                   <IconComp className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <h3 className="text-[10px] sm:text-sm font-black uppercase tracking-tight text-[#242424] dark:text-white mb-1 group-hover:text-[#00d4ff] transition-colors line-clamp-2">
+                  <h3 className="text-[10px] sm:text-sm font-black uppercase tracking-tight text-[#242424] dark:text-white mb-1 group-hover:text-[#2f9be8] transition-colors line-clamp-2">
                     {card.title}
                   </h3>
                   <p className="text-[9px] sm:text-xs text-[#505050] dark:text-gray-400 leading-relaxed font-medium line-clamp-3 sm:line-clamp-none">
@@ -400,9 +400,9 @@ export default function ServicesPage() {
       <section className="py-20 md:py-24 px-4 md:px-12 xl:px-20 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
         <div className="max-w-[1600px] mx-auto">
           <div className="mb-14 space-y-3">
-            <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">Transparent Pricing</div>
+            <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">Transparent Pricing</div>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight uppercase text-[#242424] dark:text-white">
-              Investment <span className="text-[#00d4ff]">Plans</span>
+              Investment <span className="text-[#2f9be8]">Plans</span>
             </h2>
             <p className="text-sm text-[#505050] dark:text-gray-400 max-w-xl font-medium">
               Clear, upfront pricing with no hidden costs. All plans include free consultation.
@@ -419,8 +419,8 @@ export default function ServicesPage() {
                 className={cn(
                   "relative flex flex-col border overflow-hidden transition-all",
                   plan.recommended
-                    ? "bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-white border-[#00d4ff] shadow-2xl shadow-fuchsia-500/20 scale-[1.02]"
-                    : "bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] dark:hover:border-[#00d4ff]"
+                    ? "bg-[#0b2a4a] text-white border-[#0067b8] shadow-2xl shadow-fuchsia-500/20 scale-[1.02]"
+                    : "bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-gray-800 hover:border-[#0067b8] dark:hover:border-[#0067b8]"
                 )}
               >
                 {plan.recommended && (
@@ -442,7 +442,7 @@ export default function ServicesPage() {
                   <div className="space-y-1.5 sm:space-y-3 mb-5 sm:mb-10 flex-1">
                     {plan.features?.map((f: string) => (
                       <div key={f} className="flex items-center gap-1.5 sm:gap-3 text-[7px] sm:text-xs font-bold uppercase tracking-tight line-clamp-1">
-                        <Check className={cn("w-2.5 h-2.5 sm:w-[13px] sm:h-[13px] shrink-0", plan.recommended ? "text-white" : "text-[#00d4ff]")} />
+                        <Check className={cn("w-2.5 h-2.5 sm:w-[13px] sm:h-[13px] shrink-0", plan.recommended ? "text-white" : "text-[#2f9be8]")} />
                         {f}
                       </div>
                     ))}
@@ -452,8 +452,8 @@ export default function ServicesPage() {
                     className={cn(
                       "w-full mt-auto flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-3.5 font-black uppercase tracking-widest text-[8px] sm:text-xs transition-colors text-center",
                       plan.recommended
-                        ? "bg-white text-[#00d4ff] hover:bg-gray-100"
-                        : "bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-white hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc]"
+                        ? "bg-white text-[#2f9be8] hover:bg-gray-100"
+                        : "bg-[#0b2a4a] text-white hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc]"
                     )}
                   >
                     {plan.cta} <ChevronRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
@@ -474,16 +474,16 @@ export default function ServicesPage() {
             {/* Left sticky */}
             <div className="lg:w-[360px] shrink-0">
               <div className="lg:sticky lg:top-28 space-y-5">
-                <div className="text-xs font-black uppercase text-[#00d4ff] tracking-widest">FAQ</div>
+                <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">FAQ</div>
                 <h2 className="text-3xl md:text-4xl font-semibold tracking-tight uppercase text-[#242424] dark:text-white">
-                  Common <span className="text-[#00d4ff]">Questions</span>
+                  Common <span className="text-[#2f9be8]">Questions</span>
                 </h2>
                 <p className="text-sm text-[#505050] dark:text-gray-400 leading-relaxed font-medium">
                   Everything you need to know before getting started. Still have questions?
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#00d4ff] hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#2f9be8] hover:underline underline-offset-4"
                 >
                   Ask directly →
                 </Link>
@@ -499,11 +499,11 @@ export default function ServicesPage() {
                   >
                     <span className={cn(
                       "text-sm font-semibold transition-colors",
-                      openFaq === index ? "text-[#00d4ff]" : "text-[#242424] dark:text-white group-hover:text-[#00d4ff]"
+                      openFaq === index ? "text-[#2f9be8]" : "text-[#242424] dark:text-white group-hover:text-[#2f9be8]"
                     )}>
                       {faq.question}
                     </span>
-                    <span className="shrink-0 w-7 h-7 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-[#505050] dark:text-gray-400 group-hover:border-[#00d4ff] group-hover:text-[#00d4ff] transition-colors">
+                    <span className="shrink-0 w-7 h-7 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-[#505050] dark:text-gray-400 group-hover:border-[#0067b8] group-hover:text-[#2f9be8] transition-colors">
                       {openFaq === index ? <Minus size={13} /> : <Plus size={13} />}
                     </span>
                   </button>
@@ -533,7 +533,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           9. CONTACT CTA BANNER
           ══════════════════════════════════════════ */}
-      <section className="py-20 px-4 md:px-12 xl:px-20 bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff]">
+      <section className="py-20 px-4 md:px-12 xl:px-20 bg-[#0b2a4a]">
         <div className="max-w-[1600px] mx-auto text-center text-white space-y-6">
           <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight">
             Ready to Get Started?
@@ -545,7 +545,7 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-white text-[#00d4ff] font-black px-8 py-3.5 hover:bg-[#f2f2f2] transition-colors uppercase tracking-widest text-sm"
+              className="inline-flex items-center gap-2 bg-white text-[#2f9be8] font-black px-8 py-3.5 hover:bg-[#f2f2f2] transition-colors uppercase tracking-widest text-sm"
             >
               Contact Me Now <ChevronRight size={16} />
             </Link>

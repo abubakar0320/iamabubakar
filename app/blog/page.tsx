@@ -23,13 +23,13 @@ export default function BlogPage() {
   const [featured, ...rest] = blogPosts;
   return (
     <div className="min-h-screen bg-white font-sans text-[#242424] dark:bg-[#111] dark:text-white">
-      <section className="relative overflow-hidden bg-[#0d0d0d] px-4 py-20 md:px-12 md:py-28 xl:px-20">
+      <section className="relative overflow-hidden bg-[#0d0d0d] px-4 pt-12 pb-20 md:px-12 md:pt-16 md:pb-28 xl:px-20">
         <Image src="/section-bg/projects" alt="" fill className="object-cover opacity-35" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative mx-auto max-w-[1600px]">
-          <div className="mb-4 text-xs font-black uppercase tracking-widest text-[#00d4ff]">Writing · AI · Web · Mobile</div>
+          <div className="mb-4 text-xs font-black uppercase tracking-widest text-[#2f9be8]">Writing · AI · Web · Mobile</div>
           <h1 className="mb-5 text-4xl font-semibold tracking-tight text-white md:text-6xl">
-            Blog &amp; <span className="bg-gradient-to-r from-[#e10098] to-[#00d4ff] bg-clip-text text-transparent">Articles</span>
+            Blog &amp; <span className="bg-[#0067b8] bg-clip-text text-transparent">Articles</span>
           </h1>
           <p className="max-w-2xl text-sm font-medium leading-relaxed text-gray-300 md:text-lg">
             Practical writing from real shipped work — Urdu AI assistants, Next.js products and
@@ -76,7 +76,7 @@ export default function BlogPage() {
           {rest.map((post) => (
             <article
               key={post.slug}
-              className="group flex flex-col overflow-hidden border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-[#00d4ff] hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] dark:border-gray-800 dark:bg-[#1a1a1a]"
+              className="group flex flex-col overflow-hidden border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-[#0067b8] hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] dark:border-gray-800 dark:bg-[#1a1a1a]"
             >
               <Link href={`/blog/${post.slug}`} className="relative block aspect-video overflow-hidden bg-[#f7f9fc]">
                 <Image src={post.cover} alt={post.title} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" sizes="(max-width:768px) 100vw, 50vw" />

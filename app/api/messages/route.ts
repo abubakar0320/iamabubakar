@@ -40,7 +40,10 @@ export async function POST(req: Request) {
   const name = String(body?.name || "").trim();
   const email = String(body?.email || "").trim();
   const subject = String(body?.subject || "General Inquiry").trim();
-  const messageText = String(body?.message || "").trim();
+  const budget = String(body?.budget || "").trim();
+  const timeline = String(body?.timeline || "").trim();
+  const extras = [budget && `Budget: ${budget}`, timeline && `Timeline: ${timeline}`].filter(Boolean).join(" · ");
+  const messageText = [String(body?.message || "").trim(), extras].filter(Boolean).join("\n\n");
 
   if (!name || !email || !messageText || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
