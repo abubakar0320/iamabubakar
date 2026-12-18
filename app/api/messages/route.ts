@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     const message = await Message.create(body);
 
     // Send email notification via Resend
-    if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_your_api_key_here') {
+    if (resend) {
       try {
         await resend.emails.send({
           from: 'Portfolio <hello@iamabubakar.site>',
