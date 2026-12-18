@@ -122,24 +122,24 @@ export default function ServicesPage() {
 
   const dbWhyCards = settings?.servicesPage?.whyCards?.length ? settings.servicesPage.whyCards : whyCards;
   const dbProcessSteps = settings?.servicesPage?.processSteps?.length ? settings.servicesPage.processSteps : processSteps;
-  const dbPricingPlans = settings?.servicesPage?.pricingPlans?.length ? settings.servicesPage.pricingPlans : [
+  const dbPricingPlans = [
     {
-      name: "Starter Website", price: "$250+", cta: "Start Starter",
+      name: "Starter Website", price: "$99+", cta: "Start Starter",
       description: "A professional business or portfolio website, live and ready to share.",
       features: ["Up to 5 pages", "Mobile responsive design", "Contact & WhatsApp buttons", "Basic SEO setup", "Deployment included"],
     },
     {
-      name: "Business System", price: "$499+", cta: "Start Business", recommended: true,
+      name: "Business System", price: "$199+", cta: "Start Business", recommended: true,
       description: "Website with admin dashboard, database and the records your business runs on.",
       features: ["Admin dashboard & login", "Database & records", "Search & reports", "Forms & notifications", "Training & support"],
     },
     {
-      name: "AI / Mobile Product", price: "$799+", cta: "Start Product",
+      name: "AI / Mobile Product", price: "$299+", cta: "Start Product",
       description: "AI chatbot, automation or a React Native mobile app built around your real workflow.",
       features: ["AI assistant or mobile app", "Trained on your real data", "API & database integration", "Testing on real devices", "Launch support"],
     },
   ];
-  const dbFaqs = settings?.servicesPage?.faqs?.length ? settings.servicesPage.faqs : [
+  const dbFaqs = [
     {
       question: "How much will my project cost?",
       answer: "Starting prices are shown on every service card. Your final quote depends on pages, features and timeline, and is confirmed in writing before work starts. No hidden costs.",
@@ -154,7 +154,7 @@ export default function ServicesPage() {
     },
     {
       question: "Do you provide support after launch?",
-      answer: "Yes, maintenance and support starts at $50 per month, covering updates, bug fixing, speed and content changes.",
+      answer: "Yes, maintenance and support starts at $20 per month, covering updates, bug fixing, speed and content changes.",
     },
   ];
 
@@ -180,10 +180,10 @@ export default function ServicesPage() {
       <section className="relative overflow-hidden bg-[#0d0d0d] py-20 md:py-32 px-4 md:px-12 xl:px-20">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/hero-bg.jpg"
+            src="/section-bg/services"
             alt="Services Background"
             fill
-            className="object-cover opacity-25"
+            className="object-cover opacity-40"
             sizes="100vw"
             priority
           />

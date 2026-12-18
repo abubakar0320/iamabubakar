@@ -9,42 +9,42 @@ export const portfolioServices = [
     desc: "Business websites, institutional platforms, e-commerce and dashboards — fast, responsive and live with admin control.",
     points: ["Next.js & React websites", "Admin dashboard & database", "SEO, hosting & deployment"],
     brands: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    price: "$250", unit: "starting at",
+    price: "$99", unit: "starting at",
   },
   {
     icon: Smartphone, color: "#e10098", title: "Mobile App Development",
     desc: "Clean React Native mobile apps for business, booking, records and customer service — one codebase, professional UI.",
     points: ["React Native apps", "API & database integration", "Play Store ready structure"],
     brands: ["React Native", "TypeScript", "Node.js", "MongoDB"],
-    price: "$400", unit: "starting at",
+    price: "$199", unit: "starting at",
   },
   {
     icon: Bot, color: "#5c2d91", title: "AI Chatbot & Automation",
     desc: "Urdu, Roman Urdu and English AI assistants trained on your real data — fees, admissions, slips, FAQs and support.",
     points: ["Website AI chatbot", "Smart Q&A & search", "Automation workflows"],
     brands: ["OpenAI", "Next.js", "Node.js", "MongoDB"],
-    price: "$150", unit: "starting at",
+    price: "$79", unit: "starting at",
   },
   {
     icon: LayoutDashboard, color: "#107c10", title: "MERN Full Stack Systems",
     desc: "Complete systems with login, roles, records, reports and secure APIs for schools, clinics, shops and offices.",
     points: ["MongoDB, Express, React, Node", "REST APIs & authentication", "Reports & record management"],
     brands: ["MongoDB", "Express", "React", "Node.js"],
-    price: "$350", unit: "starting at",
+    price: "$149", unit: "starting at",
   },
   {
     icon: FileSpreadsheet, color: "#217346", title: "Word, Excel & PowerPoint",
     desc: "Professional documents, Excel sheets, data entry, formatting and presentations for office and remote work.",
     points: ["MS Word documents & CVs", "Excel data, formulas & reports", "PowerPoint presentations"],
     brands: ["Word", "Excel", "PowerPoint", "Microsoft"],
-    price: "$10", unit: "per hour, starting at",
+    price: "$5", unit: "per hour, starting at",
   },
   {
     icon: Workflow, color: "#d83b01", title: "Maintenance & Support",
     desc: "Website updates, bug fixing, speed optimization, content changes and long-term technical support after launch.",
     points: ["Bug fixing & updates", "Speed & mobile optimization", "GitHub & Vercel deployment"],
     brands: ["GitHub", "Vercel", "Git", "VS Code"],
-    price: "$50", unit: "per month, starting at",
+    price: "$20", unit: "per month, starting at",
   },
 ];
 
@@ -57,7 +57,7 @@ export function ServicesSection() {
             <div className="text-xs font-black uppercase tracking-widest text-[#0078d4] mb-3">Services</div>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight uppercase">What I <span className="text-[#0078d4]">Build</span></h2>
             <p className="mt-4 text-sm md:text-base text-[#505050] dark:text-gray-400 max-w-2xl font-medium">
-              Professional web, mobile, AI and office services — with real live projects, clear starting prices and clean Microsoft-style presentation.
+              Professional web, mobile, AI and office services — with real live projects, affordable starting prices and clean Microsoft-style presentation.
               Final quote depends on your exact requirements, confirmed before work starts.
             </p>
           </div>

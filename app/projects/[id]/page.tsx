@@ -30,7 +30,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="bg-white dark:bg-[#111] min-h-screen text-[#242424] dark:text-white font-sans">
       <section className="relative overflow-hidden bg-[#0d0d0d] py-16 md:py-24 px-4 md:px-12 xl:px-20">
-        <Image src="/hero-bg.jpg" alt="" fill className="object-cover opacity-20" sizes="100vw" priority />
+        <Image src="/section-bg/hero" alt="" fill className="object-cover opacity-35" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative max-w-[1600px] mx-auto">
           <Link href="/projects" className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-[#00d4ff] hover:underline mb-8">

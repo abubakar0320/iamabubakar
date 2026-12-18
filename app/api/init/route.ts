@@ -98,7 +98,7 @@ export async function GET() {
         pricingPlans: [
           {
             name: "Basic",
-            price: "$100",
+            price: "$49",
             description: "Perfect for personal sites or small landing pages.",
             features: ["5 Pages", "Responsive Design", "Basic SEO", "1 Month Support"],
             cta: "Get Started",
@@ -106,7 +106,7 @@ export async function GET() {
           },
           {
             name: "Standard",
-            price: "$250",
+            price: "$99",
             description: "Ideal for growing businesses and professional portfolios.",
             features: ["10 Pages", "Advanced SEO", "Content Management", "3 Months Support", "API Integration"],
             cta: "Choose Plan",
@@ -114,7 +114,7 @@ export async function GET() {
           },
           {
             name: "Premium",
-            price: "$450+",
+            price: "$199+",
             description: "Full-scale custom applications and e-commerce.",
             features: ["Unlimited Pages", "Full Custom Features", "Premium Support", "Priority Updates", "Custom Integration"],
             cta: "Contact Me",

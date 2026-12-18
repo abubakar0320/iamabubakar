@@ -3,35 +3,33 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronRight, Download } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
 const navLinks = [
-  { name: "Home",         href: "/" },
-  { name: "Projects",     href: "/projects" },
-  { name: "Services",     href: "/services" },
+  { name: "Home", href: "/" },
+  { name: "Projects", href: "/projects" },
+  { name: "Services", href: "/services" },
   { name: "Certificates", href: "/certificates" },
-  { name: "About",        href: "/about" },
-  { name: "Contact",      href: "/contact" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
-  const [isOpen,    setIsOpen]    = useState(false);
-  const [scrolled,  setScrolled]  = useState(false);
-  const [cvUrl,     setCvUrl]     = useState<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [cvUrl, setCvUrl] = useState<string | null>(null);
   const pathname = usePathname();
 
-  // Scroll shadow
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Fetch CV url from settings
   useEffect(() => {
     fetch("/api/settings")
       .then((r) => r.json())
@@ -39,69 +37,67 @@ export function Navbar() {
       .catch(() => {});
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => { setIsOpen(false); }, [pathname]);
 
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(href));
+
   return (
-    <nav
+    <header
       className={cn(
-        "w-full fixed top-0 left-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 z-50 w-full bg-white/95 backdrop-blur-md transition-shadow duration-300 dark:bg-[#0d1117]/95",
         scrolled
-          ? "bg-white/95 dark:bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#00d4ff]/20 shadow-[0_4px_30px_rgba(0,212,255,0.05)]"
-          : "bg-white dark:bg-[#0d0d0d] border-b border-gray-200 dark:border-gray-800"
+          ? "shadow-[0_1px_0_rgba(15,23,42,0.08),0_10px_30px_rgba(15,23,42,0.07)]"
+          : "shadow-[0_1px_0_rgba(15,23,42,0.08)]"
       )}
     >
-      <div className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20">
-        <div className="flex items-center justify-between h-16">
-
-          {/* ── Logo ───────────────────────────────── */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0" aria-label="Abubakar Home">
-            <Image src="/Logo.png" alt="Abubakar Logo" width={40} height={40} className="w-10 h-10 object-contain transition-transform group-hover:scale-105" priority />
-            <div className="flex flex-col leading-none">
-              <span className="text-[#242424] dark:text-white font-black tracking-tight text-[0.95rem] uppercase leading-none">
-                Abu Bakar
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="flex h-[72px] items-center justify-between gap-4">
+          {/* Logo + name */}
+          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Abu Bakar Siddique — home">
+            <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-[#0b2a4a] text-[15px] font-bold tracking-tight text-white shadow-sm transition-transform duration-300 group-hover:scale-[1.04]">
+              AB
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#2fbf71] ring-2 ring-white dark:ring-[#0d1117]" aria-hidden="true" />
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white sm:text-base">
+                Abu Bakar Siddique
               </span>
-              <span className="bg-gradient-to-r from-[#e10098] to-[#00d4ff] bg-clip-text text-transparent text-[9px] font-black uppercase tracking-[0.2em] leading-none mt-0.5">
-                MERN Developer
+              <span className="text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
+                Full Stack Developer
               </span>
-            </div>
+            </span>
           </Link>
 
-          {/* ── Desktop Nav Links ───────────────────── */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "relative px-2.5 xl:px-4 py-2 text-[11px] xl:text-[12px] font-black uppercase tracking-widest transition-colors whitespace-nowrap",
-                    isActive
-                      ? "text-transparent bg-gradient-to-r from-[#e10098] to-[#00d4ff] bg-clip-text"
-                      : "text-[#505050] dark:text-gray-400 hover:text-[#e10098] dark:hover:text-[#00d4ff]"
-                  )}
-                >
-                  {link.name}
-                  {/* Active indicator */}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-gradient-to-r from-[#e10098] to-[#00d4ff]" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
+          {/* Desktop nav */}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors xl:px-4",
+                  isActive(link.href)
+                    ? "bg-[#eaf3fb] text-[#0067b8] dark:bg-white/10 dark:text-[#6cb8f5]"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
 
-          {/* ── Desktop Right Actions ───────────────── */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-2 lg:flex">
             {cvUrl && (
               <a
                 href={cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#505050] dark:text-gray-400 hover:text-[#00d4ff] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               >
-                <Download size={13} /> CV
+                <Download size={15} /> CV
               </a>
             )}
             <a
@@ -109,17 +105,19 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Hire me on WhatsApp ${contact.phoneDisplay}`}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-[11px] font-black uppercase tracking-widest pl-2 pr-5 py-2 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-[#128c4a] py-2.5 pl-3 pr-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0e753d]"
             >
-              <span className="bg-white w-7 h-7 flex items-center justify-center shrink-0"><BrandIcon name="WhatsApp" size={18} /></span>
-              Hire Me <ChevronRight size={13} />
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
+                <BrandIcon name="WhatsApp" size={16} />
+              </span>
+              Hire Me
             </a>
           </div>
 
-          {/* ── Mobile Hamburger ────────────────────── */}
+          {/* Mobile toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden flex items-center justify-center w-9 h-9 text-[#242424] dark:text-white hover:text-[#e10098] transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-800 transition-colors hover:bg-slate-100 dark:text-white dark:hover:bg-white/10 lg:hidden"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
@@ -128,49 +126,55 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* ── Mobile Dropdown ─────────────────────────── */}
+      {/* Mobile menu */}
       <div
         className={cn(
-          "md:hidden overflow-hidden transition-all duration-300 bg-white dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800",
-          isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          "overflow-hidden transition-[max-height,opacity] duration-300 lg:hidden",
+          isOpen ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0"
         )}
       >
-        <div className="max-w-[1600px] mx-auto px-4 py-4 space-y-1">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  "flex items-center justify-between px-4 py-3.5 text-xs font-black uppercase tracking-widest transition-colors",
-                  isActive
-                    ? "bg-[#00d4ff]/5 text-[#e10098] border-l-2 border-[#e10098]"
-                    : "text-[#505050] dark:text-gray-400 hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:text-[#00d4ff] border-l-2 border-transparent"
-                )}
-              >
-                {link.name}
-                <ChevronRight size={14} className="opacity-40" />
-              </Link>
-            );
-          })}
-
-          <div className="pt-3 pb-2 border-t border-gray-100 dark:border-gray-800 mt-2 flex flex-col gap-2">
+        <nav className="space-y-1 border-t border-slate-100 px-4 py-4 dark:border-white/10" aria-label="Mobile">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(
+                "block rounded-lg px-4 py-3 text-[15px] font-medium transition-colors",
+                isActive(link.href)
+                  ? "bg-[#eaf3fb] text-[#0067b8] dark:bg-white/10 dark:text-[#6cb8f5]"
+                  : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
+              )}
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="flex flex-col gap-2 pt-3">
             {cvUrl && (
-              <a href={cvUrl} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-3 text-xs font-black uppercase tracking-widest text-[#505050] dark:text-gray-400 hover:text-[#00d4ff]">
-                <Download size={14} /> Download CV
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
+              >
+                <Download size={16} /> Download CV
               </a>
             )}
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer"
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={`Hire me on WhatsApp ${contact.phoneDisplay}`}
-              className="mx-4 flex items-center justify-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white text-xs font-black uppercase tracking-widest py-2.5 hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all">
-              <span className="bg-white w-7 h-7 flex items-center justify-center shrink-0"><BrandIcon name="WhatsApp" size={18} /></span>
-              Hire Me <ChevronRight size={13} />
+              className="flex items-center justify-center gap-2 rounded-full bg-[#128c4a] py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#0e753d]"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
+                <BrandIcon name="WhatsApp" size={16} />
+              </span>
+              Hire Me on WhatsApp
             </a>
           </div>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }
