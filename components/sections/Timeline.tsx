@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase } from "lucide-react";
+import { BrandIcon } from "@/components/BrandIcons";
 import { experience } from "@/lib/portfolio";
 
 const items = [
@@ -38,7 +39,15 @@ export function Timeline(_props?: any) {
                 <h3 className="text-lg font-bold mb-1">{item.title}</h3>
                 <div className="text-xs font-black uppercase tracking-wider text-[#00a8cc] mb-3">{item.org}</div>
                 <p className="text-sm text-[#505050] dark:text-gray-400 leading-relaxed font-medium">{item.description}</p>
-                {item.tech.length > 0 && <div className="flex flex-wrap gap-1.5 mt-4">{item.tech.map((t) => <span key={t} className="text-[9px] font-bold uppercase tracking-widest px-2 py-1 border border-gray-200 dark:border-gray-700 text-gray-500">{t}</span>)}</div>}
+                {item.tech.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-4">
+                    {item.tech.map((t) => (
+                      <span key={t} className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest px-2 py-1.5 border border-gray-200 dark:border-gray-700 bg-white text-gray-600">
+                        <BrandIcon name={t} size={14} />{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

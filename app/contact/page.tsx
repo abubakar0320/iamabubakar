@@ -3,20 +3,24 @@ import React, { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle, Globe, Loader2, Mail, MapPin, MessageSquare, Phone, Send } from "lucide-react";
+import { CheckCircle, Globe, Loader2, Mail, MapPin, Send } from "lucide-react";
+import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
 const methods = [
-  { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, desc: "Best for project inquiries", color: "#00a8cc" },
-  { icon: Phone, label: "Phone / WhatsApp", value: contact.phoneDisplay, href: contact.whatsapp, desc: "Official number · WhatsApp available", color: "#107c10" },
-  { icon: MapPin, label: "Location", value: contact.location, href: "https://maps.google.com/?q=Mananwala+Sheikhupura+Pakistan", desc: "Available globally (remote)", color: "#e10098" },
-  { icon: Globe, label: "Website", value: "iamabubakar.site", href: "https://iamabubakar.site", desc: "Portfolio & live projects", color: "#5c2d91" },
+  { brand: "", icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, desc: "Best for project inquiries", color: "#00a8cc" },
+  { brand: "WhatsApp", icon: Mail, label: "Phone / WhatsApp", value: contact.phoneDisplay, href: contact.whatsapp, desc: "Official number · WhatsApp available", color: "#107c10" },
+  { brand: "", icon: MapPin, label: "Location", value: contact.location, href: "https://maps.google.com/?q=Mananwala+Sheikhupura+Pakistan", desc: "Available globally (remote)", color: "#e10098" },
+  { brand: "", icon: Globe, label: "Website", value: "iamabubakar.site", href: "https://iamabubakar.site", desc: "Portfolio & live projects", color: "#5c2d91" },
 ];
 
 const socials = [
-  ["GitHub", contact.github], ["LinkedIn", contact.linkedin],
-  ["Instagram · stark.07860", contact.instagram], ["Threads · mehmad_al_fatih.05", contact.threads],
-];
+  ["GitHub", "github.com/abubakar0320", contact.github],
+  ["LinkedIn", "linkedin.com/in/abubakar0320", contact.linkedin],
+  ["Instagram", "stark.07860", contact.instagram],
+  ["Threads", "mehmad_al_fatih.05", contact.threads],
+  ["WhatsApp", contact.phoneDisplay, contact.whatsapp],
+] as const;
 
 function Form() {
   const params = useSearchParams();
@@ -29,10 +33,11 @@ function Form() {
     e.preventDefault(); setLoading(true); setError("");
     try {
       const res = await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error("failed");
+      const result = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(result?.error || "failed");
       setSuccess(true); setData({ name: "", email: "", subject: "", message: "" });
     } catch {
-      setError("Message could not be sent right now. Please email or WhatsApp me directly.");
+      setError("Message could not be saved right now. Please email or WhatsApp me directly so your message reaches me today.");
     } finally { setLoading(false); }
   }
 
@@ -82,7 +87,10 @@ export default function ContactPage() {
           <p className="text-sm md:text-lg text-gray-300 mb-8 max-w-xl">Have a project in mind? Need a website, mobile app or AI assistant? Message me directly.</p>
           <div className="flex flex-wrap gap-3">
             <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 bg-gradient-to-r from-[#e10098] to-[#00d4ff] text-white font-black text-xs uppercase tracking-widest px-7 py-3.5"><Mail size={15} /> Email Me</a>
-            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/30 text-white font-black text-xs uppercase tracking-widest px-7 py-3.5 hover:border-[#00d15e]"><MessageSquare size={15} /> WhatsApp {contact.phoneDisplay}</a>
+            <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 border border-white/30 text-white font-black text-xs uppercase tracking-widest pl-2.5 pr-7 py-2.5 hover:border-[#25D366]">
+              <span className="bg-white w-7 h-7 flex items-center justify-center"><BrandIcon name="WhatsApp" size={18} /></span>
+              WhatsApp {contact.phoneDisplay}
+            </a>
           </div>
         </div>
       </section>
@@ -90,8 +98,12 @@ export default function ContactPage() {
       <section className="py-16 px-4 md:px-12 xl:px-20 bg-[#f2f2f2] dark:bg-[#0d0d0d]">
         <div className="max-w-[1600px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
           {methods.map((m) => (
-            <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] transition-colors p-5 sm:p-7">
-              <m.icon size={26} style={{ color: m.color }} className="mb-4" />
+            <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 hover:border-[#00d4ff] hover:-translate-y-0.5 transition-all p-5 sm:p-7">
+              {m.brand ? (
+                <span className="bg-white border border-gray-200 shadow-sm w-12 h-12 flex items-center justify-center mb-4"><BrandIcon name={m.brand} size={28} /></span>
+              ) : (
+                <m.icon size={26} style={{ color: m.color }} className="mb-4" />
+              )}
               <div className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">{m.label}</div>
               <div className="text-sm font-bold break-all" style={{ color: m.color }}>{m.value}</div>
               <div className="text-xs text-gray-500 font-medium mt-1">{m.desc}</div>
@@ -110,8 +122,16 @@ export default function ContactPage() {
             </div>
             <div className="bg-[#f7f7f7] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 p-7">
               <div className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">Social Profiles</div>
-              <div className="space-y-3">
-                {socials.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="block text-sm font-bold hover:text-[#e10098]">{label}</a>)}
+              <div className="space-y-2.5">
+                {socials.map(([label, handle, href]) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111] px-3 py-2.5 hover:border-[#00d4ff] transition-colors group">
+                    <span className="bg-white w-9 h-9 flex items-center justify-center border border-gray-200 shadow-sm shrink-0"><BrandIcon name={label} size={21} /></span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-black leading-tight group-hover:text-[#e10098]">{label}</span>
+                      <span className="block text-[11px] font-semibold text-gray-500 truncate">{handle}</span>
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
             <Link href="/projects" className="block text-center bg-[#242424] dark:bg-white text-white dark:text-black font-black text-xs uppercase tracking-widest py-3.5">View My Projects</Link>

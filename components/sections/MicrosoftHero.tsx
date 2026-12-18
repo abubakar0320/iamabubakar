@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { BrandIcon } from "@/components/BrandIcons";
+import { contact } from "@/lib/portfolio";
 
 export function MicrosoftHero({ data }: any) {
   return (
@@ -34,13 +35,23 @@ export function MicrosoftHero({ data }: any) {
             {data?.heroDescription || "Professional Full-Stack Developer specializing in enterprise solutions."}
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-6">
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="inline-flex items-center justify-center bg-gradient-to-r from-[#e10098] via-[#5c2d91] to-[#00d4ff] text-white font-semibold py-2.5 px-6 hover:bg-gradient-to-r from-[#c00082] via-[#4a2474] to-[#00b8cc] transition-colors w-full sm:w-auto"
               aria-label="Hire Abubakar for your next project"
             >
               Hire Me
             </Link>
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 border border-gray-300 dark:border-gray-600 text-[#242424] dark:text-white font-semibold py-2 pl-2.5 pr-6 hover:border-[#25D366] transition-colors w-full sm:w-auto"
+              aria-label={`Chat on WhatsApp ${contact.phoneDisplay}`}
+            >
+              <span className="bg-white w-7 h-7 flex items-center justify-center border border-gray-200"><BrandIcon name="WhatsApp" size={18} /></span>
+              WhatsApp
+            </a>
           </div>
         </div>
 
