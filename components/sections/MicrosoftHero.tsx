@@ -36,12 +36,12 @@ export function MicrosoftHero({ data }: any) {
               alt=""
               fill
               priority
-              className="object-cover object-[center_15%] opacity-50 sm:opacity-60"
+              className="object-cover object-[center_15%] opacity-70 sm:opacity-75"
               sizes="(max-width:640px) 72vw, (max-width:1024px) 58vw, 760px"
             />
           </div>
           {/* Soft gradient so text on top stays clear */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10 dark:from-[#161b22] dark:via-[#161b22]/85 dark:to-[#161b22]/10" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/0 dark:from-[#161b22] dark:via-[#161b22]/90 dark:to-[#161b22]/0" aria-hidden="true" />
 
           {/* Text on top of the transparent photo */}
           <div className="relative z-10 flex min-w-0 flex-col justify-center p-5 sm:p-10 lg:p-14 xl:p-16">
