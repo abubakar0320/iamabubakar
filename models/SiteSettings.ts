@@ -48,7 +48,7 @@ const SiteSettingsSchema = new Schema({
       phone: String,
       initials: String
     }],
-    profileImage: { type: String, default: '/profile.jpeg' }
+    profileImage: { type: String, default: '/profile-photo' }
   },
   contact: {
     email: { type: String, default: 'hello@iamabubakar.com' },

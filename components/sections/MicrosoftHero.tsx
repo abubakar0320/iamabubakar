@@ -89,10 +89,10 @@ export function MicrosoftHero({ data }: any) {
             <div className="absolute -inset-4 rounded-full bg-[#0067b8]/10" aria-hidden="true" />
             <div className="relative h-44 w-44 overflow-hidden sm:h-56 sm:w-56 md:h-72 md:w-72 rounded-full bg-white shadow-[0_24px_60px_rgba(11,42,74,0.22)] ring-4 ring-white dark:ring-[#161b22] lg:h-80 lg:w-80">
               <Image
-                src="/Abubakar Siddiue.jpg"
+                src="/profile-photo"
                 alt="Abu Bakar Siddique"
                 fill
-                className="object-cover"
+                className="object-cover object-[center_30%]"
                 priority
                 sizes="320px"
               />

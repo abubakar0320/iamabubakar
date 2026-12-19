@@ -66,7 +66,7 @@ export async function GET() {
           { name: "Prof. Hassan Iftikhar", role: "Assistant Professor", phone: "(+92) 308-0637587", initials: "HI" },
           { name: "Ms. Noor Fatima", role: "Lecturer", phone: "(+92) 305-4141975", initials: "NF" },
         ],
-        profileImage: "/profile.jpeg"
+        profileImage: "/profile-photo"
       },
       contact: {
         email: "hello@iamabubakar.com",
