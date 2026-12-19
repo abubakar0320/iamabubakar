@@ -28,9 +28,9 @@ export function MicrosoftHero({ data }: any) {
           including mobile. The photo uses object-contain in its frame, so
           the complete photo and face are visible with no crop.
         */}
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(116px,38%)] overflow-hidden rounded-[24px] bg-white shadow-[0_24px_70px_rgba(11,42,74,0.16)] ring-1 ring-slate-900/5 dark:bg-[#161b22] dark:ring-white/10 sm:grid-cols-[minmax(0,1fr)_minmax(220px,42%)] sm:rounded-[28px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)]">
+        <div className="grid grid-cols-[minmax(0,44%)_minmax(0,56%)] overflow-hidden rounded-[24px] bg-white shadow-[0_24px_70px_rgba(11,42,74,0.16)] ring-1 ring-slate-900/5 dark:bg-[#161b22] dark:ring-white/10 sm:grid-cols-[minmax(0,1fr)_minmax(220px,42%)] sm:rounded-[28px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)]">
           {/* Text side */}
-          <div className="order-1 flex min-w-0 flex-col justify-center p-5 sm:p-10 lg:p-14 xl:p-16">
+          <div className="order-1 flex min-w-0 flex-col justify-center p-4 sm:p-10 lg:p-14 xl:p-16">
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e7f6ee] px-2.5 py-1 text-[10px] font-semibold text-[#0e753d] dark:bg-white/10 dark:text-[#4ade80] sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
               <span className="h-2 w-2 rounded-full bg-[#2fbf71]" aria-hidden="true" />
               Available for new projects
@@ -39,10 +39,10 @@ export function MicrosoftHero({ data }: any) {
             <p className="mt-4 text-[10px] font-bold uppercase leading-relaxed tracking-[0.12em] text-[#0067b8] sm:mt-6 sm:text-xs sm:tracking-[0.16em]">
               {data?.tagline || "Full Stack · React Native · AI"}
             </p>
-            <h1 className="mt-2 max-w-2xl text-[25px] font-semibold leading-[1.12] tracking-tight text-slate-900 dark:text-white sm:mt-3 sm:text-5xl sm:leading-[1.08] xl:text-6xl">
+            <h1 className="mt-2 max-w-2xl text-[21px] font-semibold leading-[1.15] tracking-tight text-slate-900 dark:text-white sm:mt-3 sm:text-5xl sm:leading-[1.08] xl:text-6xl">
               {data?.title || "Building Web, Mobile & AI Products"}
             </h1>
-            <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-5 sm:text-[15px] md:text-base">
+            <p className="mt-3 max-w-xl text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-5 sm:text-[15px] md:text-base">
               {data?.heroDescription ||
                 "Professional Full-Stack Developer specializing in modern web, mobile and AI solutions."}
             </p>
@@ -94,8 +94,8 @@ export function MicrosoftHero({ data }: any) {
           {/* Photo beside the text at every width: a small proper-ratio
               frame on mobile, full-height panel on desktop. object-contain
               keeps the complete photo and face visible, no crop. */}
-          <div className="order-2 flex items-center justify-center p-3 sm:p-5 lg:p-0">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f7e8ef] ring-1 ring-slate-900/5 dark:ring-white/10 lg:aspect-auto lg:h-full lg:min-h-[640px] lg:rounded-none lg:ring-0">
+          <div className="order-2 flex min-w-0 flex-col items-stretch justify-center p-3 sm:p-5 lg:p-6">
+            <div className="relative aspect-[4/5] w-full shrink-0 sm:aspect-square overflow-hidden rounded-2xl bg-[#f7e8ef] ring-1 ring-slate-900/5 dark:ring-white/10">
               {/* Blurred extension fills any spare frame area */}
               <Image
                 src="/profile-photo"
@@ -113,14 +113,15 @@ export function MicrosoftHero({ data }: any) {
                 className="object-contain object-center"
                 sizes="(max-width:640px) 40vw, (max-width:1024px) 45vw, 720px"
               />
-              <div className="absolute bottom-2 left-2 right-2 rounded-xl bg-white/92 px-2.5 py-1.5 shadow-lg backdrop-blur dark:bg-[#161b22]/92 sm:bottom-6 sm:left-6 sm:right-auto sm:rounded-2xl sm:px-4 sm:py-3">
-                <p className="text-[10px] font-bold leading-tight text-slate-900 dark:text-white sm:text-sm">
-                  Abu Bakar Siddique
-                </p>
-                <p className="mt-0.5 text-[9px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">
-                  Full Stack Developer
-                </p>
-              </div>
+            </div>
+            {/* Name badge sits below the photo, never over the face */}
+            <div className="mt-2.5 rounded-xl bg-slate-50 px-2.5 py-2 text-center ring-1 ring-slate-900/5 dark:bg-white/5 dark:ring-white/10 sm:mt-4 sm:rounded-2xl sm:px-4 sm:py-3">
+              <p className="text-[10px] font-bold leading-tight text-slate-900 dark:text-white sm:text-sm">
+                Abu Bakar Siddique
+              </p>
+              <p className="mt-0.5 text-[9px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">
+                Full Stack Developer
+              </p>
             </div>
           </div>
         </div>
