@@ -61,7 +61,7 @@ export default function AboutPage() {
           </motion.div>
           <figure className="w-full max-w-md mx-auto">
             <div className="relative aspect-square overflow-hidden border-4 border-white/15 shadow-2xl bg-[#111]">
-              <Image src="/Abubakar Siddiue.jpg" alt="Abu Bakar Siddique" fill className="object-cover" sizes="(max-width:1024px) 90vw, 448px" priority />
+              <Image src="/profile-photo" alt="Abu Bakar Siddique" fill className="object-cover object-[center_30%]" sizes="(max-width:1024px) 90vw, 448px" priority />
             </div>
             <figcaption className="bg-white text-[#242424] px-5 py-4 flex items-center justify-between gap-4 shadow-xl">
               <span>

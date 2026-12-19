@@ -72,9 +72,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/profile.jpeg",
-        width: 1200,
-        height: 1200,
+        url: "/profile-photo",
+        width: 640,
+        height: 640,
         alt: "Abu Bakar Siddique, Full Stack Developer",
       },
     ],
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Abu Bakar Siddique | Full Stack Developer — Web, Mobile & AI",
     description: SITE_DESCRIPTION,
-    images: ["/profile.jpeg"],
+    images: ["/profile-photo"],
   },
   other: {
     "geo.region": "PK-PB",
@@ -100,7 +100,7 @@ const personJsonLd = {
       name: "Abu Bakar Siddique",
       alternateName: "Abubakar Siddique",
       url: SITE_URL,
-      image: `${SITE_URL}/profile.jpeg`,
+      image: `${SITE_URL}/profile-photo`,
       jobTitle: "Full Stack Developer",
       description: SITE_DESCRIPTION,
       email: "abubakr.bgnu@gmail.com",

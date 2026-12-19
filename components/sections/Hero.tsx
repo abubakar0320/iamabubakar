@@ -35,10 +35,10 @@ export function Hero({ data, cvUrl }: HeroProps) {
             <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-[#0b2a4a] shadow-2xl">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#0d0d0d] relative">
                 <Image 
-                  src="/Abubakar Siddiue.jpg" 
+                  src="/profile-photo" 
                   alt="Abu Bakar Siddique" 
                   fill 
-                  className="object-cover" 
+                  className="object-cover object-[center_30%]" 
                   priority 
                 />
               </div>
