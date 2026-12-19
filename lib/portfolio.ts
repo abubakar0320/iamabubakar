@@ -344,10 +344,10 @@ export const projectDetails: Record<string, ProjectDetail> = {
 };
 
 export const article = {
-  title: "AI That Helps Real Students: Roll Number Slips, Fees and Answers in Urdu",
+  title: "EvoGuard AI: A Defense That Learns From Every Attack",
   description:
-    "LinkedIn newsletter article in Building Web & Mobile Apps about building a practical AI assistant for Jamia students — roll number slips, fees and answers in Urdu.",
-  url: "https://www.linkedin.com/pulse/ai-helps-real-students-roll-number-slips-fees-answers-siddique-tgslf/",
+    "LinkedIn newsletter article in Building Web & Mobile Apps about my final year project EvoGuard AI by Abubakar Siddique — self-learning cyber defense and Urdu deepfake voice detection.",
+  url: "https://www.linkedin.com/pulse/evoguard-ai-defense-learns-from-every-attack-abubakar-siddique-ijuvf/",
 };
 
 export type BlogPost = {
@@ -365,6 +365,20 @@ export type BlogPost = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "evoguard-ai-defense-that-learns",
+    title: "EvoGuard AI: A Defense That Learns From Every Attack",
+    description:
+      "My final year project EvoGuard AI by Abubakar Siddique: a self-learning cyber defense that watches behaviour, blocks Urdu deepfake voice fraud, alerts in Urdu and learns from every verified attack.",
+    date: "2026-12-19",
+    dateLabel: "19 Dec 2026",
+    category: "AI / Cyber Security",
+    readMinutes: 6,
+    externalUrl:
+      "https://www.linkedin.com/pulse/evoguard-ai-defense-learns-from-every-attack-abubakar-siddique-ijuvf/",
+    source: "LinkedIn Newsletter · Building Web & Mobile Apps",
+    cover: "/blog-cover/evoguard",
+  },
   {
     slug: "ai-that-helps-real-students",
     title: "AI That Helps Real Students: Roll Number Slips, Fees and Answers in Urdu",
