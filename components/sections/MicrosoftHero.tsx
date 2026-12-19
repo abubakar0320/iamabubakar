@@ -94,8 +94,8 @@ export function MicrosoftHero({ data }: any) {
           {/* Photo beside the text at every width: a small proper-ratio
               frame on mobile, full-height panel on desktop. object-contain
               keeps the complete photo and face visible, no crop. */}
-          <div className="order-2 flex items-center justify-center p-3 sm:p-5 lg:p-0">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#f7e8ef] ring-1 ring-slate-900/5 dark:ring-white/10 lg:aspect-auto lg:h-full lg:min-h-[640px] lg:rounded-none lg:ring-0">
+          <div className="order-2 flex min-w-0 flex-col items-stretch justify-center p-3 sm:p-5 lg:p-6">
+            <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-2xl bg-[#f7e8ef] ring-1 ring-slate-900/5 dark:ring-white/10">
               {/* Blurred extension fills any spare frame area */}
               <Image
                 src="/profile-photo"
@@ -113,14 +113,15 @@ export function MicrosoftHero({ data }: any) {
                 className="object-contain object-center"
                 sizes="(max-width:640px) 40vw, (max-width:1024px) 45vw, 720px"
               />
-              <div className="absolute bottom-2 left-2 right-2 rounded-xl bg-white/92 px-2.5 py-1.5 shadow-lg backdrop-blur dark:bg-[#161b22]/92 sm:bottom-6 sm:left-6 sm:right-auto sm:rounded-2xl sm:px-4 sm:py-3">
-                <p className="text-[10px] font-bold leading-tight text-slate-900 dark:text-white sm:text-sm">
-                  Abu Bakar Siddique
-                </p>
-                <p className="mt-0.5 text-[9px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">
-                  Full Stack Developer
-                </p>
-              </div>
+            </div>
+            {/* Name badge sits below the photo, never over the face */}
+            <div className="mt-2.5 rounded-xl bg-slate-50 px-2.5 py-2 text-center ring-1 ring-slate-900/5 dark:bg-white/5 dark:ring-white/10 sm:mt-4 sm:rounded-2xl sm:px-4 sm:py-3">
+              <p className="text-[10px] font-bold leading-tight text-slate-900 dark:text-white sm:text-sm">
+                Abu Bakar Siddique
+              </p>
+              <p className="mt-0.5 text-[9px] font-medium text-slate-500 dark:text-slate-400 sm:text-xs">
+                Full Stack Developer
+              </p>
             </div>
           </div>
         </div>
