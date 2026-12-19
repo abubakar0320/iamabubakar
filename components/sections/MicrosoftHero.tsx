@@ -74,16 +74,16 @@ export function MicrosoftHero({ data }: any) {
               </a>
             </div>
 
-            <dl className="mt-6 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 dark:border-white/10 sm:mt-9 sm:gap-4 sm:pt-6">
+            <dl className="mt-6 flex flex-col gap-2.5 border-t border-slate-100 pt-4 dark:border-white/10 sm:mt-9 sm:grid sm:grid-cols-3 sm:gap-4 sm:pt-6">
               {[
                 { value: "7", label: "Live projects" },
                 { value: "13", label: "Certificates" },
                 { value: "3", label: "Languages in AI bot" },
               ].map((s) => (
-                <div key={s.label}>
+                <div key={s.label} className="flex min-w-0 items-baseline gap-2 sm:block">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-lg font-bold text-slate-900 dark:text-white sm:text-2xl">{s.value}</dd>
-                  <dd className="mt-0.5 text-[10px] font-medium leading-snug text-slate-500 dark:text-slate-400 sm:text-xs">
+                  <dd className="shrink-0 text-lg font-bold leading-none text-slate-900 dark:text-white sm:text-2xl">{s.value}</dd>
+                  <dd className="min-w-0 break-words text-[10px] font-medium leading-snug text-slate-500 dark:text-slate-400 sm:mt-0.5 sm:text-xs">
                     {s.label}
                   </dd>
                 </div>
