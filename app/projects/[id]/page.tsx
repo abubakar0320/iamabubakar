@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <div className="text-xs font-black uppercase tracking-widest text-[#107c10] mb-3">Highlights</div>
               <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-6">Key Features</h2>
               <ul className="space-y-4">
-                {detail.highlights.map((highlight) => (
+                {detail.highlights?.map((highlight) => (
                   <li key={highlight} className="flex gap-3 text-sm md:text-base font-semibold leading-relaxed">
                     <CheckCircle2 size={20} className="text-[#107c10] shrink-0 mt-0.5" />{highlight}
                   </li>

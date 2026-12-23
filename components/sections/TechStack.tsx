@@ -1,10 +1,14 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BrandIcon } from "@/components/BrandIcons";
 
-const defaultCategories = [
+type TechSkill = { name: string; level: string | number };
+type TechCategory = { id: string; label: string; color: string; skills: TechSkill[] };
+
+const defaultCategories: TechCategory[] = [
   {
     id: "frontend",
     label: "Frontend",
@@ -83,19 +87,20 @@ const defaultAllTags = [
   "Adobe Photoshop", "Canva", "Motion Graphics",
 ];
 
-export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
+export function TechStack({ skills: dbSkills }: { skills?: EntityRecord[] }) {
   const [active, setActive] = useState("Frontend");
 
   // Format DB skills into categories
-  let dynamicCategories: any[] = [];
-  let dynamicTags: string[] = [];
+  const dynamicCategories: TechCategory[] = [];
+  const dynamicTags: string[] = [];
   
   if (dbSkills && dbSkills.length > 0) {
-    const cats: Record<string, any[]> = {};
+    const cats: Record<string, TechSkill[]> = {};
     dbSkills.forEach(s => {
+      if (typeof s.name !== "string") return;
       const cat = s.category || "Other";
       if (!cats[cat]) cats[cat] = [];
-      cats[cat].push({ name: s.name, level: s.level });
+      cats[cat].push({ name: s.name, level: s.level ?? 0 });
       dynamicTags.push(s.name);
     });
 
@@ -106,7 +111,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
         id: catName,
         label: catName,
         color: colors[i % colors.length],
-        skills: catSkills.sort((a, b) => b.level - a.level)
+        skills: catSkills.sort((a, b) => Number(b.level) - Number(a.level))
       });
       i++;
     }
@@ -172,7 +177,7 @@ export function TechStack({ skills: dbSkills }: { skills?: any[] }) {
                 transition={{ duration: 0.3 }}
                 className="grid grid-cols-2 gap-3 sm:gap-5"
               >
-                {current.skills.map((skill: any, i: number) => (
+                {current.skills?.map((skill, i: number) => (
                   <motion.div
                     key={skill.name}
                     initial={{ opacity: 0, y: 10 }}

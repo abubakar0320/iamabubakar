@@ -1,4 +1,6 @@
 "use client";
+import type { EntityRecord, SiteSettings } from "@/lib/types";
+import type { FypHighlight } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import { Save, Loader2, Home, Layout, Zap, TrendingUp, Sparkles, Info, Eye, ChevronRight, Plus, Trash2, Brain } from "lucide-react";
@@ -9,7 +11,11 @@ import { cn } from "@/lib/utils";
 export default function AdminHomePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [settings, setSettings] = useState<any>(null);
+  const [settings, setSettings] = useState<SiteSettings>({});
+
+  const updateSettings = <T extends object>(updates: T) => {
+    setSettings((current) => Object.assign({}, current, updates));
+  };
 
   useEffect(() => {
     fetch("/api/settings")
@@ -39,28 +45,28 @@ export default function AdminHomePage() {
     }
   };
 
-  const updateFypHighlight = (index: number, field: string, value: string) => {
-    const newList = [...settings.fypSection.highlights];
+  const updateFypHighlight = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...((settings.fypSection ?? {}).highlights ?? [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, fypSection: { ...settings.fypSection, highlights: newList } });
+    updateSettings({ ...settings, fypSection: { ...settings.fypSection, highlights: newList } });
   };
 
   const addFypHighlight = () => {
-    setSettings({
+    updateSettings({
       ...settings,
       fypSection: {
         ...settings.fypSection,
-        highlights: [...settings.fypSection.highlights, { icon: "Star", label: "New Highlight", desc: "Description here" }]
+        highlights: [...(settings.fypSection?.highlights ?? []), { icon: "Star", label: "New Highlight", desc: "Description here" }]
       }
     });
   };
 
   const removeFypHighlight = (index: number) => {
-    setSettings({
+    updateSettings({
       ...settings,
       fypSection: {
         ...settings.fypSection,
-        highlights: settings.fypSection.highlights.filter((_: any, i: number) => i !== index)
+        highlights: (settings.fypSection?.highlights ?? []).filter((_: FypHighlight, i: number) => i !== index)
       }
     });
   };
@@ -131,8 +137,8 @@ export default function AdminHomePage() {
                 <label className="text-xs font-bold text-[#242424] dark:text-white uppercase tracking-widest">Main Headline</label>
                 <input
                   type="text"
-                  value={settings.home.title}
-                  onChange={(e) => setSettings({...settings, home: {...settings.home, title: e.target.value}})}
+                  value={settings.home?.title}
+                  onChange={(e) => updateSettings({...settings, home: {...settings.home, title: e.target.value}})}
                   className="w-full px-5 py-4 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] focus:bg-white dark:focus:bg-[#1a1a1a] outline-none transition-all font-black text-xl tracking-tight"
                   placeholder="e.g. Architecting Digital Experiences"
                 />
@@ -141,8 +147,8 @@ export default function AdminHomePage() {
                 <label className="text-xs font-bold text-[#242424] dark:text-white uppercase tracking-widest">Sub-headline Tagline</label>
                 <input
                   type="text"
-                  value={settings.home.tagline}
-                  onChange={(e) => setSettings({...settings, home: {...settings.home, tagline: e.target.value}})}
+                  value={settings.home?.tagline}
+                  onChange={(e) => updateSettings({...settings, home: {...settings.home, tagline: e.target.value}})}
                   className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d4ff] focus:bg-white dark:focus:bg-[#1a1a1a] outline-none transition-all text-sm font-bold uppercase tracking-wider text-[#00d4ff]"
                   placeholder="e.g. FULL STACK ENGINEER"
                 />
@@ -151,8 +157,8 @@ export default function AdminHomePage() {
                 <label className="text-xs font-bold text-[#242424] dark:text-white uppercase tracking-widest">Executive Brief (Description)</label>
                 <textarea
                   rows={5}
-                  value={settings.home.heroDescription}
-                  onChange={(e) => setSettings({...settings, home: {...settings.home, heroDescription: e.target.value}})}
+                  value={settings.home?.heroDescription}
+                  onChange={(e) => updateSettings({...settings, home: {...settings.home, heroDescription: e.target.value}})}
                   className="w-full px-5 py-4 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] focus:bg-white dark:focus:bg-[#1a1a1a] outline-none transition-all text-[13px] font-medium leading-relaxed resize-none"
                   placeholder="Detailed description for the hero section..."
                 />
@@ -177,7 +183,7 @@ export default function AdminHomePage() {
                 <input
                   type="text"
                   value={settings.fypSection?.title || ""}
-                  onChange={(e) => setSettings({...settings, fypSection: {...settings.fypSection, title: e.target.value}})}
+                  onChange={(e) => updateSettings({...settings, fypSection: {...settings.fypSection, title: e.target.value}})}
                   className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all font-bold"
                 />
               </div>
@@ -186,7 +192,7 @@ export default function AdminHomePage() {
                 <textarea
                   rows={3}
                   value={settings.fypSection?.description || ""}
-                  onChange={(e) => setSettings({...settings, fypSection: {...settings.fypSection, description: e.target.value}})}
+                  onChange={(e) => updateSettings({...settings, fypSection: {...settings.fypSection, description: e.target.value}})}
                   className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all text-[13px] font-medium leading-relaxed resize-none"
                 />
               </div>
@@ -195,7 +201,7 @@ export default function AdminHomePage() {
                 <input
                   type="text"
                   value={(settings.fypSection?.techStack || []).join(", ")}
-                  onChange={(e) => setSettings({...settings, fypSection: {...settings.fypSection, techStack: e.target.value.split(",").map((s: string) => s.trim()).filter(Boolean)}})}
+                  onChange={(e) => updateSettings({...settings, fypSection: {...settings.fypSection, techStack: e.target.value.split(",").map((s: string) => s.trim()).filter(Boolean)}})}
                   className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all text-sm font-mono text-[#00d15e]"
                 />
               </div>
@@ -205,7 +211,7 @@ export default function AdminHomePage() {
                   <input
                     type="text"
                     value={settings.fypSection?.university?.name || ""}
-                    onChange={(e) => setSettings({...settings, fypSection: {...settings.fypSection, university: {...settings.fypSection.university, name: e.target.value}}})}
+                    onChange={(e) => updateSettings({...settings, fypSection: {...(settings.fypSection ?? {}), university: {...settings.fypSection?.university, name: e.target.value}}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all text-sm"
                   />
                 </div>
@@ -214,7 +220,7 @@ export default function AdminHomePage() {
                   <input
                     type="text"
                     value={settings.fypSection?.university?.location || ""}
-                    onChange={(e) => setSettings({...settings, fypSection: {...settings.fypSection, university: {...settings.fypSection.university, location: e.target.value}}})}
+                    onChange={(e) => updateSettings({...settings, fypSection: {...(settings.fypSection ?? {}), university: {...settings.fypSection?.university, location: e.target.value}}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all text-sm"
                   />
                 </div>
@@ -229,7 +235,7 @@ export default function AdminHomePage() {
                   </button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {(settings.fypSection?.highlights || []).map((h: any, idx: number) => (
+                  {(settings.fypSection?.highlights || []).map((h: FypHighlight, idx: number) => (
                     <div key={idx} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/card">
                       <div className="space-y-3">
                         <input type="text" value={h.icon} onChange={(e) => updateFypHighlight(idx, "icon", e.target.value)} placeholder="Icon (e.g. Brain)" className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs" />

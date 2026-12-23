@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+import type { EntityRecord, SiteSettings } from "@/lib/types";
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -9,8 +11,8 @@ import { pricingPlans, faqs } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 export default function ServicesPage() {
-  const [services, setServices] = useState<any[]>([]);
-  const [settings, setSettings] = useState<any>(null);
+  const [services, setServices] = useState<EntityRecord[]>([]);
+  const [settings, setSettings] = useState<SiteSettings>({});
   const [loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -88,7 +90,7 @@ export default function ServicesPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                 {categoryServices.map((service, index) => {
-                  const IconComponent = (LucideIcons as any)[service.icon || "Globe"] || LucideIcons.Globe;
+                  const IconComponent = (LucideIcons as unknown as Record<string, LucideIcon>)[service.icon || "Globe"] || LucideIcons.Globe;
                   
                   return (
                     <motion.div
@@ -120,7 +122,7 @@ export default function ServicesPage() {
                         </p>
                         
                         <div className="space-y-3 mt-auto pt-6 border-t border-gray-50 dark:border-gray-800/50">
-                          {service.features.map((feature: string) => (
+                          {(service.features ?? []).map((feature: string) => (
                             <div key={feature} className="flex items-center text-[0.65rem] md:text-[0.7rem] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest gap-2.5">
                               <div className="w-1.5 h-1.5 bg-[#0067b8] rounded-full shrink-0"></div>
                               <span>{feature}</span>

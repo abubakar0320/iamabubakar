@@ -1,3 +1,5 @@
+import type { EntityRecord } from "@/lib/types";
+import { getErrorMessage } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import Message from "@/models/Message";
@@ -15,8 +17,8 @@ export async function GET() {
     await connectToDatabase();
     const messages = await Message.find().sort({ createdAt: -1 });
     return NextResponse.json(messages);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
@@ -30,7 +32,7 @@ function escapeHtml(value: unknown) {
 }
 
 export async function POST(req: Request) {
-  let body: any;
+  let body: EntityRecord;
   try {
     body = await req.json();
   } catch {
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
 
   // Save and email are independent: one failing must not lose the message
   // if the other succeeds. Email stays optional until RESEND_API_KEY is set.
-  let savedMessage: any = null;
+  let savedMessage: EntityRecord | null = null;
   let saveError: unknown = null;
   try {
     await connectToDatabase();
@@ -84,7 +86,7 @@ export async function POST(req: Request) {
           <p>${escapeHtml(messageText).replaceAll("\n", "<br />")}</p>
         `,
       });
-      if ((result as any)?.error) throw new Error((result as any).error.message || "Email failed");
+      if (result.error) throw new Error(result.error.message || "Email failed");
       emailSent = true;
     } catch (error) {
       emailError = error;

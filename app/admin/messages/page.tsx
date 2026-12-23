@@ -1,6 +1,9 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
-import React, { useEffect, useState } from "react";
+
+
+  import React, { useEffect, useState } from "react";
 import { 
   MessageSquare, 
   Search, 
@@ -22,27 +25,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export default function AdminMessagesPage() {
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<EntityRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetchMessages();
+    let ignore = false;
+    fetch("/api/messages")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!ignore) setMessages(data);
+      })
+      .catch((err) => console.error(err))
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
-  const fetchMessages = async () => {
-    try {
-      const res = await fetch("/api/messages");
-      const data = await res.json();
-      setMessages(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const markAsRead = async (id: string) => {
+  const markAsRead = async (id: string | undefined) => {
     try {
       const res = await fetch(`/api/messages/${id}`, {
         method: "PATCH",
@@ -50,14 +53,14 @@ export default function AdminMessagesPage() {
         body: JSON.stringify({ status: "read" }),
       });
       if (res.ok) {
-        setMessages(messages.map(msg => msg._id === id ? { ...msg, status: "read" } : msg));
+        setMessages(messages.map(msg => msg._id === id ? Object.assign({}, msg, { status: "read" }) : msg));
       }
     } catch (err) {
       console.error(err);
     }
   };
 
-  const deleteMessage = async (id: string) => {
+  const deleteMessage = async (id: string | undefined) => {
     if (!confirm("Are you sure you want to purge this communication?")) return;
     try {
       const res = await fetch(`/api/messages/${id}`, { method: "DELETE" });
@@ -70,9 +73,9 @@ export default function AdminMessagesPage() {
   };
 
   const filteredMessages = messages.filter(msg => 
-    msg.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    msg.subject.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    msg.message.toLowerCase().includes(searchTerm.toLowerCase())
+    (msg.name ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (msg.subject ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (msg.message ?? "").toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (loading) {
@@ -202,7 +205,7 @@ export default function AdminMessagesPage() {
                           msg.status === "unread" ? "text-[#e10098]" : "text-gray-400"
                         )}>{msg.subject}</p>
                         <p className="text-[10px] text-gray-400 font-bold flex items-center gap-1.5 uppercase">
-                          <Clock size={10} /> {new Date(msg.createdAt).toLocaleDateString()}
+                          <Clock size={10} /> {msg.createdAt instanceof Date ? msg.createdAt.toLocaleDateString() : msg.createdAt ? new Date(msg.createdAt).toLocaleDateString() : ""}
                         </p>
                       </div>
                     </td>

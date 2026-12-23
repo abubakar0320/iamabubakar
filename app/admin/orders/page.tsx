@@ -1,6 +1,9 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
-import React, { useEffect, useState } from "react";
+
+
+  import React, { useEffect, useState } from "react";
 import { 
   ShoppingBag, 
   Search, 
@@ -21,28 +24,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<EntityRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
 
   useEffect(() => {
-    fetchOrders();
+    let ignore = false;
+    fetch("/api/orders")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!ignore) setOrders(data);
+      })
+      .catch((err) => console.error(err))
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
-  const fetchOrders = async () => {
-    try {
-      const res = await fetch("/api/orders");
-      const data = await res.json();
-      setOrders(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const updateStatus = async (id: string, status: string) => {
+  const updateStatus = async (id: string | undefined, status: string | undefined) => {
     try {
       const res = await fetch(`/api/orders/${id}`, {
         method: "PATCH",
@@ -50,14 +53,14 @@ export default function AdminOrdersPage() {
         body: JSON.stringify({ status })
       });
       if (res.ok) {
-        setOrders(orders.map(order => order._id === id ? { ...order, status } : order));
+        setOrders(orders.map(order => order._id === id ? Object.assign({}, order, { status }) : order));
       }
     } catch (err) {
       console.error(err);
     }
   };
 
-  const deleteOrder = async (id: string) => {
+  const deleteOrder = async (id: string | undefined) => {
     if (!confirm("Are you sure you want to delete this transaction record?")) return;
     try {
       const res = await fetch(`/api/orders/${id}`, { method: "DELETE" });
@@ -71,16 +74,16 @@ export default function AdminOrdersPage() {
 
   const filteredOrders = orders.filter(order => {
     const matchesSearch = 
-      order.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.customerEmail.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.transactionId.toLowerCase().includes(searchTerm.toLowerCase());
+      (order.customerName ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (order.customerEmail ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (order.transactionId ?? "").toLowerCase().includes(searchTerm.toLowerCase());
     
     const matchesFilter = filterStatus === "all" || (filterStatus === "verified" ? order.status === "verified" : order.status === filterStatus);
     
     return matchesSearch && matchesFilter;
   });
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string | undefined) => {
     switch (status) {
       case "verified":
         return <span className="px-3 py-1.5 bg-emerald-500/10 text-emerald-500 text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 w-fit border border-emerald-500/20"><CheckCircle size={10} /> Paid</span>;
@@ -130,7 +133,7 @@ export default function AdminOrdersPage() {
         {[
           { label: "Total Transactions", value: orders.length, icon: ShoppingBag, color: "#00d4ff", bg: "from-[#00d4ff]/10 to-transparent" },
           { label: "Pending Verification", value: orders.filter(o => o.status === 'pending').length, icon: Clock, color: "#f59e0b", bg: "from-[#f59e0b]/10 to-transparent" },
-          { label: "Verified Revenue", value: `$${orders.filter(o => o.status === 'verified').reduce((acc, o) => acc + parseFloat(o.planPrice.replace(/[^0-9.]/g, '') || "0"), 0).toLocaleString()}`, icon: CreditCard, color: "#00d15e", bg: "from-[#00d15e]/10 to-transparent" },
+          { label: "Verified Revenue", value: `$${orders.filter(o => o.status === 'verified').reduce((acc, o) => acc + parseFloat((o.planPrice ?? "").replace(/[^0-9.]/g, '') || "0"), 0).toLocaleString()}`, icon: CreditCard, color: "#00d15e", bg: "from-[#00d15e]/10 to-transparent" },
         ].map((stat, i) => (
           <motion.div key={stat.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
             <div className="relative bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-800 p-6 overflow-hidden group hover:border-transparent hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all duration-300 cursor-default h-full">

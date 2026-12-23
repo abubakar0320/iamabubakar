@@ -1,4 +1,5 @@
 "use client";
+import type { SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -9,7 +10,11 @@ import { cn } from "@/lib/utils";
 export default function GlobalSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [settings, setSettings] = useState<any>(null);
+  const [settings, setSettings] = useState<SiteSettings>({});
+
+  const updateSettings = <T extends object>(updates: T) => {
+    setSettings((current) => Object.assign({}, current, updates));
+  };
 
   useEffect(() => {
     fetch("/api/settings")
@@ -96,8 +101,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="email"
-                    value={settings.contact.email}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, email: e.target.value}})}
+                    value={settings.contact?.email}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, email: e.target.value}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d4ff] outline-none transition-all text-sm font-bold"
                   />
                 </div>
@@ -107,8 +112,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.phone}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, phone: e.target.value}})}
+                    value={settings.contact?.phone}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, phone: e.target.value}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none transition-all text-sm font-bold"
                   />
                 </div>
@@ -118,8 +123,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.location}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, location: e.target.value}})}
+                    value={settings.contact?.location}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, location: e.target.value}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#ff4d4d] outline-none transition-all text-sm font-bold"
                   />
                 </div>
@@ -147,8 +152,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.socialLinks.github}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact.socialLinks, github: e.target.value}}})}
+                    value={settings.contact?.socialLinks?.github}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact?.socialLinks, github: e.target.value}}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] outline-none transition-all text-xs font-mono"
                   />
                 </div>
@@ -158,8 +163,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.socialLinks.linkedin}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact.socialLinks, linkedin: e.target.value}}})}
+                    value={settings.contact?.socialLinks?.linkedin}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact?.socialLinks, linkedin: e.target.value}}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] outline-none transition-all text-xs font-mono"
                   />
                 </div>
@@ -169,8 +174,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.socialLinks.whatsapp}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact.socialLinks, whatsapp: e.target.value}}})}
+                    value={settings.contact?.socialLinks?.whatsapp}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, socialLinks: {...settings.contact?.socialLinks, whatsapp: e.target.value}}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] outline-none transition-all text-xs font-mono"
                   />
                 </div>
@@ -180,8 +185,8 @@ export default function GlobalSettingsPage() {
                   </label>
                   <input
                     type="text"
-                    value={settings.contact.cvUrl}
-                    onChange={(e) => setSettings({...settings, contact: {...settings.contact, cvUrl: e.target.value}})}
+                    value={settings.contact?.cvUrl}
+                    onChange={(e) => updateSettings({...settings, contact: {...settings.contact, cvUrl: e.target.value}})}
                     className="w-full px-5 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] outline-none transition-all text-xs font-mono text-[#00d4ff]"
                   />
                 </div>

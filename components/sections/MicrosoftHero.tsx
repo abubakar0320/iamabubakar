@@ -1,3 +1,4 @@
+import type { SectionRecord } from "@/lib/types";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,7 +6,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcons";
 import { contact } from "@/lib/portfolio";
 
-export function MicrosoftHero({ data }: any) {
+export function MicrosoftHero({ data }: { data?: SectionRecord }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#eef3f8] px-4 pb-10 pt-6 dark:bg-[#0d1117] sm:px-6 md:pb-14 md:pt-10 lg:px-10">
       {/* Soft section backdrop, kept light so the post-style hero stays the focus */}

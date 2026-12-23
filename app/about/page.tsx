@@ -50,7 +50,7 @@ export default function AboutPage() {
               roll number slips search and announcement system. Freelance developer since May 2024.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="inline-flex items-center gap-2 bg-[#0067b8] text-white font-black text-xs uppercase tracking-widest px-7 py-3.5">Let's Work Together <ChevronRight size={15} /></Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 bg-[#0067b8] text-white font-black text-xs uppercase tracking-widest px-7 py-3.5">Let&apos;s Work Together <ChevronRight size={15} /></Link>
               <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 border border-white/30 text-white font-black text-xs uppercase tracking-widest pl-2.5 pr-7 py-2.5 hover:border-[#0067b8]">
                 <span className="bg-white w-7 h-7 flex items-center justify-center"><BrandIcon name="LinkedIn" size={18} /></span>LinkedIn
               </a>
@@ -144,7 +144,7 @@ export default function AboutPage() {
       <Timeline />
       <CertificationsSection />
       <section className="py-20 px-4 text-center bg-[#0b2a4a] text-white">
-        <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight mb-4">Let's Work Together</h2>
+        <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight mb-4">Let&apos;s Work Together</h2>
         <p className="text-sm md:text-base text-pink-100 max-w-xl mx-auto font-medium mb-8">Available for freelance projects and remote full-stack roles worldwide.</p>
         <Link href="/contact" className="inline-block bg-white text-[#0b2a4a] font-black text-xs uppercase tracking-widest px-8 py-3.5">Contact Me</Link>
       </section>

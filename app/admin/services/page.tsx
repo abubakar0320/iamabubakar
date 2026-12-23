@@ -1,4 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -8,7 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export default function ServicesListPage() {
-  const [services, setServices] = useState<any[]>([]);
+  const [services, setServices] = useState<EntityRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -24,11 +26,9 @@ export default function ServicesListPage() {
     }
   };
 
-  useEffect(() => {
-    fetchServices();
-  }, []);
+  useEffect(() => { let ignore=false; fetch("/api/services").then(r=>r.json()).then(d=>{if(!ignore)setServices(d)}).catch(e=>console.error(e)).finally(()=>{if(!ignore)setLoading(false)}); return ()=>{ignore=true}; }, []);
 
-  const deleteService = async (id: string) => {
+  const deleteService = async (id: string | undefined) => {
     if (!confirm("Are you sure you want to retire this service module?")) return;
     try {
       const res = await fetch(`/api/services/${id}`, { method: "DELETE" });
@@ -41,12 +41,12 @@ export default function ServicesListPage() {
   };
 
   const filteredServices = services.filter((s) =>
-    s.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    s.description.toLowerCase().includes(searchTerm.toLowerCase())
+    (s.title ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (s.description ?? "").toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const getIcon = (iconName: string) => {
-    const IconComp = (LucideIcons as any)[iconName || "Globe"] || Globe;
+  const getIcon = (iconName: string | undefined) => {
+    const IconComp = (LucideIcons as unknown as Record<string, LucideIcon>)[iconName || "Globe"] || Globe;
     return <IconComp size={18} />;
   };
 
@@ -179,8 +179,8 @@ export default function ServicesListPage() {
                             {f}
                           </span>
                         ))}
-                        {service.features?.length > 3 && (
-                          <span className="text-[9px] font-black text-gray-400 px-2.5 py-1 border border-gray-700 bg-[#121212]">+{service.features.length - 3} MORE</span>
+                        {(service.features?.length ?? 0) > 3 && (
+                          <span className="text-[9px] font-black text-gray-400 px-2.5 py-1 border border-gray-700 bg-[#121212]">+{(service.features?.length ?? 0) - 3} MORE</span>
                         )}
                       </div>
                     </td>

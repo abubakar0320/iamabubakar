@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import Message from "@/models/Message";
@@ -19,8 +20,8 @@ export async function PATCH(
     const body = await req.json();
     const message = await Message.findByIdAndUpdate(id, body, { new: true });
     return NextResponse.json(message);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 
@@ -38,7 +39,7 @@ export async function DELETE(
     await connectToDatabase();
     await Message.findByIdAndDelete(id);
     return NextResponse.json({ message: "Message deleted" });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

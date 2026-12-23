@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import { uploadFile } from "@/lib/cloudinary";
 import { getServerSession } from "next-auth/next";
@@ -19,8 +20,8 @@ export async function POST(req: Request) {
 
     const fileUrl = await uploadFile(dataToUpload, folder || "general", resourceType || "auto");
     return NextResponse.json({ url: fileUrl });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
 

@@ -1,4 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 "use client";
+import type { FypHighlight, FypSection, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -8,7 +10,7 @@ import * as LucideIcons from "lucide-react";
 // Variables moved into component.
 
 export function FYPSection() {
-  const [settings, setSettings] = useState<any>(null);
+  const [settings, setSettings] = useState<SiteSettings>({});
 
   useEffect(() => {
     fetch("/api/settings")
@@ -18,7 +20,7 @@ export function FYPSection() {
 
   if (!settings) return null;
 
-  const fyp = settings.fypSection || {
+  const fyp: FypSection = settings.fypSection || {
     title: "AI-Powered Smart Recruitment & HR System",
     description: "An enterprise-grade AI-powered HR platform for smart recruitment and employee management — built as the Final Year Project at Baba Guru Nanak University, Nankana Sahib.",
     techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "AI/ML", "REST API", "JWT Auth", "Tailwind CSS"],
@@ -46,7 +48,7 @@ export function FYPSection() {
           >
             <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest">Final Year Project</div>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#242424] dark:text-white uppercase leading-tight">
-              {fyp.title.split(" ").map((word: string, i: number) => {
+              {(fyp.title ?? "").split(" ").map((word: string, i: number) => {
                 if (word.toLowerCase() === "recruitment" || word.toLowerCase() === "hr") {
                   return <span key={i} className="text-[#2f9be8]"> {word} </span>;
                 }
@@ -59,7 +61,7 @@ export function FYPSection() {
 
             {/* Tech Tags */}
             <div className="flex flex-wrap gap-2 pt-2">
-              {fyp.techStack.map((t: string) => (
+              {fyp.techStack?.map((t: string) => (
                 <span
                   key={t}
                   className="text-[10px] font-black uppercase tracking-widest px-3 py-1.5 bg-[#0b2a4a] text-white"
@@ -74,8 +76,8 @@ export function FYPSection() {
               <div className="text-xs font-black uppercase tracking-widest text-[#2f9be8]">BGNU</div>
               <div className="w-px h-6 bg-gray-300 dark:bg-gray-600" />
               <div>
-                <div className="text-xs font-bold text-[#242424] dark:text-white">{fyp.university.name}</div>
-                <div className="text-[10px] text-[#505050] dark:text-gray-400 uppercase tracking-widest">{fyp.university.location}</div>
+                <div className="text-xs font-bold text-[#242424] dark:text-white">{(fyp.university ?? {}).name}</div>
+                <div className="text-[10px] text-[#505050] dark:text-gray-400 uppercase tracking-widest">{(fyp.university ?? {}).location}</div>
               </div>
             </div>
           </motion.div>
@@ -88,8 +90,8 @@ export function FYPSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="flex-1 grid grid-cols-2 gap-3 sm:gap-5"
           >
-            {fyp.highlights.map((h: any, i: number) => {
-              const IconComp = (LucideIcons as any)[h.icon || "Star"] || LucideIcons.Star;
+            {fyp.highlights?.map((h: FypHighlight, i: number) => {
+              const IconComp = (LucideIcons as unknown as Record<string, LucideIcon>)[h.icon || "Star"] || LucideIcons.Star;
               return (
               <motion.div
                 key={h.label}

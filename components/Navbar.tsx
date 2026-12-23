@@ -74,7 +74,8 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => { setIsOpen(false); }, [pathname]);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) { setPrevPathname(pathname); setIsOpen(false); }
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("portfolio-menu", { detail: isOpen }));
   }, [isOpen]);

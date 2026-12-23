@@ -1,3 +1,4 @@
+import { getErrorMessage } from "@/lib/errors";
 import mongoose from 'mongoose';
 
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -9,11 +10,10 @@ if (!MONGODB_URI) {
 /**
  * Global is used here to maintain a cached connection across hot reloads
  */
-let cached = (global as any).mongoose;
-
-if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
-}
+interface MongooseCache { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null; }
+declare global { var mongooseCache: MongooseCache | undefined; }
+const cached: MongooseCache = global.mongooseCache ?? { conn: null, promise: null };
+global.mongooseCache = cached;
 
 async function connectToDatabase() {
   if (cached.conn) {
@@ -33,8 +33,8 @@ async function connectToDatabase() {
       console.log("✅ MongoDB Connected Successfully");
       return mongoose;
     }).catch((error) => {
-      console.error("❌ MongoDB Connection Error:", error.message);
-      if (error.message.includes('ECONNREFUSED')) {
+      console.error("❌ MongoDB Connection Error:", getErrorMessage(error));
+      if (getErrorMessage(error).includes('ECONNREFUSED')) {
         console.error("👉 TIP: Check if your IP is whitelisted in MongoDB Atlas and try using Google DNS (8.8.8.8).");
       }
       throw error;

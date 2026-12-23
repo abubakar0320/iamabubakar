@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import { Save, Loader2, Plus, Trash2, Layers, Check, Search } from "lucide-react";
@@ -6,10 +7,16 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
+type ServicesPageArrayKey = "whyCards" | "processSteps" | "pricingPlans" | "faqs";
+
 export default function ServicesSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [settings, setSettings] = useState<any>(null);
+  const [settings, setSettings] = useState<SiteSettings>({});
+
+  const updateSettings = <T extends object>(updates: T) => {
+    setSettings((current) => Object.assign({}, current, updates));
+  };
 
   useEffect(() => {
     fetch("/api/settings")
@@ -28,7 +35,7 @@ export default function ServicesSettingsPage() {
       });
   }, []);
 
-  const saveSettings = async (updatedSettings: any) => {
+  const saveSettings = async (updatedSettings: object) => {
     setSaving(true);
     try {
       const res = await fetch("/api/settings", {
@@ -51,28 +58,28 @@ export default function ServicesSettingsPage() {
     await saveSettings(settings);
   };
 
-  const updateArray = (arrayName: string, index: number, field: string, value: any) => {
-    const newList = [...settings.servicesPage[arrayName]];
+  const updateArray = (arrayName: ServicesPageArrayKey, index: number, field: string, value: string | number | boolean | string[] | undefined) => {
+    const newList = [...(settings.servicesPage?.[arrayName] ?? [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, servicesPage: { ...settings.servicesPage, [arrayName]: newList } });
+    updateSettings({ ...settings, servicesPage: { ...settings.servicesPage, [arrayName]: newList } });
   };
 
-  const addItem = (arrayName: string, defaultItem: any) => {
-    setSettings({
+  const addItem = (arrayName: ServicesPageArrayKey, defaultItem: EntityRecord) => {
+    updateSettings({
       ...settings,
       servicesPage: {
         ...settings.servicesPage,
-        [arrayName]: [...settings.servicesPage[arrayName], defaultItem]
+        [arrayName]: [...(settings.servicesPage?.[arrayName] ?? []), defaultItem]
       }
     });
   };
 
-  const removeItem = (arrayName: string, index: number) => {
-    setSettings({
+  const removeItem = (arrayName: ServicesPageArrayKey, index: number) => {
+    updateSettings({
       ...settings,
       servicesPage: {
         ...settings.servicesPage,
-        [arrayName]: settings.servicesPage[arrayName].filter((_: any, i: number) => i !== index)
+        [arrayName]: (settings.servicesPage?.[arrayName] ?? []).filter((_: EntityRecord, i: number) => i !== index)
       }
     });
   };
@@ -113,7 +120,7 @@ export default function ServicesSettingsPage() {
             </button>
           </div>
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {settings.servicesPage.whyCards.map((card: any, idx: number) => (
+            {settings.servicesPage?.whyCards?.map((card: EntityRecord, idx: number) => (
               <div key={idx} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/card">
                 <div className="space-y-3">
                   <input type="text" value={card.icon} onChange={(e) => updateArray("whyCards", idx, "icon", e.target.value)} placeholder="Icon (Lucide)" className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs" />
@@ -135,7 +142,7 @@ export default function ServicesSettingsPage() {
             </button>
           </div>
           <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-            {settings.servicesPage.processSteps.map((step: any, idx: number) => (
+            {settings.servicesPage?.processSteps?.map((step: EntityRecord, idx: number) => (
               <div key={idx} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/step">
                 <div className="space-y-3">
                   <div className="flex gap-3">
@@ -159,7 +166,7 @@ export default function ServicesSettingsPage() {
             </button>
           </div>
           <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {settings.servicesPage.pricingPlans.map((plan: any, idx: number) => (
+            {settings.servicesPage?.pricingPlans?.map((plan: EntityRecord, idx: number) => (
               <div key={idx} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/plan">
                 <div className="space-y-3">
                   <div className="flex gap-3">
@@ -190,7 +197,7 @@ export default function ServicesSettingsPage() {
             </button>
           </div>
           <div className="p-6 space-y-4">
-            {settings.servicesPage.faqs.map((faq: any, idx: number) => (
+            {settings.servicesPage?.faqs?.map((faq: EntityRecord, idx: number) => (
               <div key={idx} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/faq flex flex-col gap-3">
                 <input type="text" value={faq.question} onChange={(e) => updateArray("faqs", idx, "question", e.target.value)} placeholder="Question" className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs font-bold" />
                 <textarea value={faq.answer} onChange={(e) => updateArray("faqs", idx, "answer", e.target.value)} placeholder="Answer" className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs" rows={2} />
