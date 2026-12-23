@@ -112,7 +112,7 @@ export default function ContactPage() {
         <Image src="/section-bg/contact" alt="" fill className="object-cover opacity-35" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d] via-[#0d0d0d]/85 to-transparent" />
         <div className="relative max-w-[1600px] mx-auto">
-          <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest mb-4">Let's Talk</div>
+          <div className="text-xs font-black uppercase text-[#2f9be8] tracking-widest mb-4">Let&apos;s Talk</div>
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-white mb-5">Contact <span className="bg-[#0067b8] bg-clip-text text-transparent">Me</span></h1>
           <p className="text-sm md:text-lg text-gray-300 mb-8 max-w-xl">Have a project in mind? Need a website, mobile app or AI assistant? Message me directly.</p>
           <div className="flex flex-wrap gap-3">

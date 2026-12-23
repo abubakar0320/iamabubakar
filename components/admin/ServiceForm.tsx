@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -15,7 +16,7 @@ interface ServiceFormData {
 }
 
 interface ServiceFormProps {
-  initialData?: any;
+  initialData?: EntityRecord;
   isEdit?: boolean;
 }
 
@@ -55,7 +56,7 @@ export function ServiceForm({ initialData, isEdit }: ServiceFormProps) {
     setLoading(true);
 
     try {
-      const url = isEdit ? `/api/services/${initialData._id}` : "/api/services";
+      const url = isEdit ? `/api/services/${(initialData ?? ({} as EntityRecord))._id}` : "/api/services";
       const method = isEdit ? "PATCH" : "POST";
 
       const res = await fetch(url, {
@@ -195,7 +196,7 @@ export function ServiceForm({ initialData, isEdit }: ServiceFormProps) {
               </div>
               <div className="p-6 space-y-4">
                 <AnimatePresence>
-                  {formData.features.map((feature, index) => (
+                  {formData.features?.map((feature, index) => (
                     <motion.div key={index} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="relative group/input">
                       <input
                         type="text"
@@ -204,7 +205,7 @@ export function ServiceForm({ initialData, isEdit }: ServiceFormProps) {
                         className="w-full pl-5 pr-12 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d4ff] outline-none text-xs font-bold transition-all"
                         placeholder={`Feature node ${index + 1}`}
                       />
-                      {formData.features.length > 1 && (
+                      {formData.features?.length > 1 && (
                         <button type="button" onClick={() => removeArrayItem(index, "features")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 opacity-0 group-hover/input:opacity-100 transition-all hover:drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]">
                           <Trash2 size={16} />
                         </button>
@@ -229,7 +230,7 @@ export function ServiceForm({ initialData, isEdit }: ServiceFormProps) {
               </div>
               <div className="p-6 space-y-4">
                 <AnimatePresence>
-                  {formData.benefits.map((benefit, index) => (
+                  {formData.benefits?.map((benefit, index) => (
                     <motion.div key={index} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="relative group/input">
                       <input
                         type="text"
@@ -238,7 +239,7 @@ export function ServiceForm({ initialData, isEdit }: ServiceFormProps) {
                         className="w-full pl-5 pr-12 py-3 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#00d15e] outline-none text-xs font-bold transition-all"
                         placeholder={`Value output ${index + 1}`}
                       />
-                      {formData.benefits.length > 1 && (
+                      {formData.benefits?.length > 1 && (
                         <button type="button" onClick={() => removeArrayItem(index, "benefits")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 opacity-0 group-hover/input:opacity-100 transition-all hover:drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]">
                           <Trash2 size={16} />
                         </button>

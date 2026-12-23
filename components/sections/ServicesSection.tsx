@@ -83,7 +83,7 @@ export function ServicesSection({ limit }: { limit?: number } = {}) {
               <h3 className="text-xl font-bold mb-3">{s.title}</h3>
               <p className="text-sm leading-relaxed text-[#505050] dark:text-gray-400 font-medium mb-5">{s.desc}</p>
               <ul className="space-y-2 mb-7">
-                {s.points.map((p) => (
+                {s.points?.map((p) => (
                   <li key={p} className="text-sm font-semibold flex gap-2"><span style={{ color: s.color }}>✓</span>{p}</li>
                 ))}
               </ul>

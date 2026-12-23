@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState, useRef } from "react";
 import { 
@@ -25,7 +26,11 @@ export default function AdminAboutPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [cvUploading, setCvUploading] = useState(false);
-  const [settings, setSettings] = useState<any>(null);
+  const [settings, setSettings] = useState<SiteSettings>({});
+
+  const updateSettings = <T extends object>(updates: T) => {
+    setSettings((current) => Object.assign({}, current, updates));
+  };
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cvInputRef = useRef<HTMLInputElement>(null);
@@ -48,7 +53,7 @@ export default function AdminAboutPage() {
       });
   }, []);
 
-  const saveSettings = async (updatedSettings: any) => {
+  const saveSettings = async (updatedSettings: object) => {
     setSaving(true);
     try {
       const res = await fetch("/api/settings", {
@@ -90,7 +95,7 @@ export default function AdminAboutPage() {
         });
         const data = await res.json();
         const updated = { ...settings, about: { ...settings.about, profileImage: data.url } };
-        setSettings(updated);
+        updateSettings(updated);
         await saveSettings(updated);
       } catch (err) {
         console.error(err);
@@ -115,7 +120,7 @@ export default function AdminAboutPage() {
         });
         const data = await res.json();
         const updated = { ...settings, contact: { ...settings.contact, cvUrl: data.url } };
-        setSettings(updated);
+        updateSettings(updated);
         await saveSettings(updated);
         alert("CV Uploaded successfully.");
       } catch (err) {
@@ -127,63 +132,63 @@ export default function AdminAboutPage() {
   };
 
   const addSkill = () => {
-    setSettings({ ...settings, about: { ...settings.about, skills: [...settings.about.skills, { name: "New Skill", level: 80, category: "Frontend" }] } });
+    updateSettings({ ...settings, about: { ...settings.about, skills: [...(settings.about?.skills ?? []), { name: "New Skill", level: 80, category: "Frontend" }] } });
   };
 
-  const updateSkill = (index: number, field: string, value: any) => {
-    const newSkills = [...settings.about.skills];
+  const updateSkill = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newSkills = [...(settings.about?.skills ?? [])];
     newSkills[index] = { ...newSkills[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, skills: newSkills } });
+    updateSettings({ ...settings, about: { ...settings.about, skills: newSkills } });
   };
 
   const addExperience = () => {
-    setSettings({ ...settings, about: { ...settings.about, experience: [...settings.about.experience, { year: "2024", title: "Role", company: "Company", description: "Details" }] } });
+    updateSettings({ ...settings, about: { ...settings.about, experience: [...(settings.about?.experience ?? []), { year: "2024", title: "Role", company: "Company", description: "Details" }] } });
   };
 
-  const updateExperience = (index: number, field: string, value: any) => {
-    const newList = [...settings.about.experience];
+  const updateExperience = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...(settings.about?.experience ?? [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, experience: newList } });
+    updateSettings({ ...settings, about: { ...settings.about, experience: newList } });
   };
 
   const addEducation = () => {
-    setSettings({ ...settings, about: { ...settings.about, education: [...(settings.about.education || []), { year: "2024", degree: "Degree", institution: "Institution", description: "Details" }] } });
+    updateSettings({ ...settings, about: { ...settings.about, education: [...(settings.about?.education || []), { year: "2024", degree: "Degree", institution: "Institution", description: "Details" }] } });
   };
 
-  const updateEducation = (index: number, field: string, value: any) => {
-    const newList = [...settings.about.education];
+  const updateEducation = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...(settings.about?.education ?? [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, education: newList } });
+    updateSettings({ ...settings, about: { ...settings.about, education: newList } });
   };
 
   const addCertification = () => {
-    setSettings({ ...settings, about: { ...settings.about, certifications: [...(settings.about.certifications || []), { title: "Title", issuer: "Issuer", date: "Date", badge: "Badge", skills: [] }] } });
+    updateSettings({ ...settings, about: { ...settings.about, certifications: [...(settings.about?.certifications || []), { title: "Title", issuer: "Issuer", date: "Date", badge: "Badge", skills: [] }] } });
   };
 
-  const updateCertification = (index: number, field: string, value: any) => {
-    const newList = [...(settings.about.certifications || [])];
+  const updateCertification = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...(settings.about?.certifications || [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, certifications: newList } });
+    updateSettings({ ...settings, about: { ...settings.about, certifications: newList } });
   };
 
   const addLanguage = () => {
-    setSettings({ ...settings, about: { ...settings.about, languages: [...(settings.about.languages || []), { lang: "Language", level: "Level", cefr: "CEFR", pct: 50 }] } });
+    updateSettings({ ...settings, about: { ...settings.about, languages: [...(settings.about?.languages || []), { lang: "Language", level: "Level", cefr: "CEFR", pct: 50 }] } });
   };
 
-  const updateLanguage = (index: number, field: string, value: any) => {
-    const newList = [...(settings.about.languages || [])];
+  const updateLanguage = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...(settings.about?.languages || [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, languages: newList } });
+    updateSettings({ ...settings, about: { ...settings.about, languages: newList } });
   };
 
   const addRecommendation = () => {
-    setSettings({ ...settings, about: { ...settings.about, recommendations: [...(settings.about.recommendations || []), { name: "Name", role: "Role", phone: "Phone", initials: "NA" }] } });
+    updateSettings({ ...settings, about: { ...settings.about, recommendations: [...(settings.about?.recommendations || []), { name: "Name", role: "Role", phone: "Phone", initials: "NA" }] } });
   };
 
-  const updateRecommendation = (index: number, field: string, value: any) => {
-    const newList = [...(settings.about.recommendations || [])];
+  const updateRecommendation = (index: number, field: string, value: string | number | string[] | undefined) => {
+    const newList = [...(settings.about?.recommendations || [])];
     newList[index] = { ...newList[index], [field]: value };
-    setSettings({ ...settings, about: { ...settings.about, recommendations: newList } });
+    updateSettings({ ...settings, about: { ...settings.about, recommendations: newList } });
   };
 
   if (loading) {
@@ -245,8 +250,8 @@ export default function AdminAboutPage() {
               <div className="flex flex-col md:flex-row items-start gap-8 mb-8 pb-8 border-b border-gray-100 dark:border-gray-800">
                 <div className="relative group/img">
                   <div className="w-32 h-32 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 overflow-hidden relative group-hover/img:border-[#e10098] transition-colors shadow-[0_0_15px_rgba(225,0,152,0)] group-hover/img:shadow-[0_0_15px_rgba(225,0,152,0.3)]">
-                    {settings.about.profileImage ? (
-                      <img src={settings.about.profileImage} className="w-full h-full object-cover grayscale group-hover/img:grayscale-0 transition-all duration-500" alt="Profile" />
+                    {settings.about?.profileImage ? (
+                      <img src={settings.about?.profileImage} className="w-full h-full object-cover grayscale group-hover/img:grayscale-0 transition-all duration-500" alt="Profile" />
                     ) : (
                       <User size={48} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300" />
                     )}
@@ -278,8 +283,8 @@ export default function AdminAboutPage() {
                 <label className="text-xs font-bold text-[#242424] dark:text-white uppercase tracking-widest">Professional Bio</label>
                 <textarea
                   rows={6}
-                  value={settings.about.bio}
-                  onChange={(e) => setSettings({...settings, about: {...settings.about, bio: e.target.value}})}
+                  value={settings.about?.bio}
+                  onChange={(e) => updateSettings({...settings, about: {...settings.about, bio: e.target.value}})}
                   className="w-full px-5 py-4 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 focus:border-[#e10098] focus:bg-white dark:focus:bg-[#1a1a1a] outline-none transition-all text-sm leading-relaxed"
                   placeholder="Enter your comprehensive biography here..."
                 />
@@ -304,7 +309,7 @@ export default function AdminAboutPage() {
             <div className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                  <AnimatePresence>
-                   {settings.about.skills.map((skill: any, index: number) => (
+                   {settings.about?.skills?.map((skill: EntityRecord, index: number) => (
                      <motion.div key={index} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-5 relative group/skill hover:border-[#00d4ff] transition-colors shadow-[0_0_15px_rgba(0,212,255,0)] hover:shadow-[0_0_15px_rgba(0,212,255,0.1)]">
                         <div className="grid grid-cols-2 gap-4 mb-5">
                            <div className="space-y-1.5">
@@ -340,8 +345,8 @@ export default function AdminAboutPage() {
                         <button 
                           type="button" 
                           onClick={() => {
-                            const updated = settings.about.skills.filter((_: any, i: number) => i !== index);
-                            setSettings({...settings, about: {...settings.about, skills: updated}});
+                            const updated = settings.about?.skills?.filter((_: EntityRecord, i: number) => i !== index);
+                            updateSettings({...settings, about: {...settings.about, skills: updated}});
                           }} 
                           className="absolute -top-3 -right-3 bg-red-500/20 text-red-500 border border-red-500/50 p-1.5 opacity-0 group-hover/skill:opacity-100 transition-all hover:bg-red-500 hover:text-white hover:shadow-[0_0_15px_rgba(239,68,68,0.5)]"
                         >
@@ -350,7 +355,7 @@ export default function AdminAboutPage() {
                      </motion.div>
                    ))}
                  </AnimatePresence>
-                 {settings.about.skills.length === 0 && (
+                 {settings.about?.skills?.length === 0 && (
                    <div className="col-span-2 py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-800">
                      <p className="text-xs text-gray-400 font-black uppercase tracking-widest">No skills configured</p>
                    </div>
@@ -375,7 +380,7 @@ export default function AdminAboutPage() {
             
             <div className="p-6 space-y-5">
                <AnimatePresence>
-                 {settings.about.experience.map((exp: any, index: number) => (
+                 {settings.about?.experience?.map((exp: EntityRecord, index: number) => (
                    <motion.div key={index} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-6 relative group/exp hover:border-[#ff4d4d] transition-colors shadow-[0_0_15px_rgba(255,77,77,0)] hover:shadow-[0_0_15px_rgba(255,77,77,0.1)]">
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-5">
                          <div className="space-y-1.5 md:col-span-1">
@@ -400,8 +405,8 @@ export default function AdminAboutPage() {
                       <button 
                         type="button" 
                         onClick={() => {
-                           const updated = settings.about.experience.filter((_: any, i: number) => i !== index);
-                           setSettings({...settings, about: {...settings.about, experience: updated}});
+                           const updated = settings.about?.experience?.filter((_: EntityRecord, i: number) => i !== index);
+                           updateSettings({...settings, about: {...settings.about, experience: updated}});
                         }} 
                         className="absolute -top-3 -right-3 bg-red-500/20 text-red-500 border border-red-500/50 p-1.5 opacity-0 group-hover/exp:opacity-100 transition-all hover:bg-red-500 hover:text-white hover:shadow-[0_0_15px_rgba(239,68,68,0.5)]"
                       >
@@ -410,7 +415,7 @@ export default function AdminAboutPage() {
                    </motion.div>
                  ))}
                </AnimatePresence>
-               {settings.about.experience.length === 0 && (
+               {settings.about?.experience?.length === 0 && (
                  <div className="py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-800">
                    <p className="text-xs text-gray-400 font-black uppercase tracking-widest">No experience entries</p>
                  </div>
@@ -434,7 +439,7 @@ export default function AdminAboutPage() {
             
             <div className="p-6 space-y-5">
                <AnimatePresence>
-                 {settings.about.education.map((edu: any, index: number) => (
+                 {settings.about?.education?.map((edu: EntityRecord, index: number) => (
                    <motion.div key={index} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-6 relative group/edu hover:border-[#00d15e] transition-colors shadow-[0_0_15px_rgba(0,209,94,0)] hover:shadow-[0_0_15px_rgba(0,209,94,0.1)]">
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-5">
                          <div className="space-y-1.5 md:col-span-1">
@@ -459,8 +464,8 @@ export default function AdminAboutPage() {
                       <button 
                         type="button" 
                         onClick={() => {
-                           const updated = settings.about.education.filter((_: any, i: number) => i !== index);
-                           setSettings({...settings, about: {...settings.about, education: updated}});
+                           const updated = settings.about?.education?.filter((_: EntityRecord, i: number) => i !== index);
+                           updateSettings({...settings, about: {...settings.about, education: updated}});
                         }} 
                         className="absolute -top-3 -right-3 bg-red-500/20 text-red-500 border border-red-500/50 p-1.5 opacity-0 group-hover/edu:opacity-100 transition-all hover:bg-red-500 hover:text-white hover:shadow-[0_0_15px_rgba(239,68,68,0.5)]"
                       >
@@ -469,7 +474,7 @@ export default function AdminAboutPage() {
                    </motion.div>
                  ))}
                </AnimatePresence>
-               {settings.about.education.length === 0 && (
+               {settings.about?.education?.length === 0 && (
                  <div className="py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-800">
                    <p className="text-xs text-gray-400 font-black uppercase tracking-widest">No education entries</p>
                  </div>
@@ -493,7 +498,7 @@ export default function AdminAboutPage() {
             
             <div className="p-6 space-y-5">
                <AnimatePresence>
-                 {(settings.about.certifications || []).map((cert: any, index: number) => (
+                 {(settings.about?.certifications || []).map((cert: EntityRecord, index: number) => (
                    <motion.div key={index} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-6 relative group/cert hover:border-[#00d4ff] transition-colors">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                          <div className="space-y-1.5">
@@ -520,8 +525,8 @@ export default function AdminAboutPage() {
                       <button 
                         type="button" 
                         onClick={() => {
-                           const updated = settings.about.certifications.filter((_: any, i: number) => i !== index);
-                           setSettings({...settings, about: {...settings.about, certifications: updated}});
+                           const updated = settings.about?.certifications?.filter((_: EntityRecord, i: number) => i !== index);
+                           updateSettings({...settings, about: {...settings.about, certifications: updated}});
                         }} 
                         className="absolute -top-3 -right-3 bg-red-500/20 text-red-500 border border-red-500/50 p-1.5 opacity-0 group-hover/cert:opacity-100 transition-all hover:bg-red-500 hover:text-white"
                       >
@@ -552,7 +557,7 @@ export default function AdminAboutPage() {
                      <button type="button" onClick={addLanguage} className="text-[10px] font-black text-[#5c2d91] uppercase tracking-widest flex items-center gap-1"><Plus size={12}/> Add</button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                     {(settings.about.languages || []).map((lang: any, index: number) => (
+                     {(settings.about?.languages || []).map((lang: EntityRecord, index: number) => (
                        <div key={index} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/lang">
                           <div className="grid grid-cols-2 gap-3">
                              <input type="text" placeholder="Language" value={lang.lang} onChange={(e) => updateLanguage(index, "lang", e.target.value)} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
@@ -560,7 +565,7 @@ export default function AdminAboutPage() {
                              <input type="text" placeholder="CEFR" value={lang.cefr} onChange={(e) => updateLanguage(index, "cefr", e.target.value)} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
                              <input type="number" placeholder="%" value={lang.pct} onChange={(e) => updateLanguage(index, "pct", parseInt(e.target.value))} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
                           </div>
-                          <button type="button" onClick={() => setSettings({...settings, about: {...settings.about, languages: settings.about.languages.filter((_: any, i: number) => i !== index)}})} className="absolute -top-2 -right-2 bg-red-500 text-white p-1 opacity-0 group-hover/lang:opacity-100"><Trash2 size={10} /></button>
+                          <button type="button" onClick={() => updateSettings({...settings, about: {...settings.about, languages: settings.about?.languages?.filter((_: EntityRecord, i: number) => i !== index)}})} className="absolute -top-2 -right-2 bg-red-500 text-white p-1 opacity-0 group-hover/lang:opacity-100"><Trash2 size={10} /></button>
                        </div>
                      ))}
                   </div>
@@ -573,7 +578,7 @@ export default function AdminAboutPage() {
                      <button type="button" onClick={addRecommendation} className="text-[10px] font-black text-[#5c2d91] uppercase tracking-widest flex items-center gap-1"><Plus size={12}/> Add</button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                     {(settings.about.recommendations || []).map((rec: any, index: number) => (
+                     {(settings.about?.recommendations || []).map((rec: EntityRecord, index: number) => (
                        <div key={index} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 p-4 relative group/rec">
                           <div className="grid grid-cols-2 gap-3">
                              <input type="text" placeholder="Name" value={rec.name} onChange={(e) => updateRecommendation(index, "name", e.target.value)} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
@@ -581,7 +586,7 @@ export default function AdminAboutPage() {
                              <input type="text" placeholder="Phone" value={rec.phone} onChange={(e) => updateRecommendation(index, "phone", e.target.value)} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
                              <input type="text" placeholder="Initials" value={rec.initials} onChange={(e) => updateRecommendation(index, "initials", e.target.value)} className="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-600 px-3 py-2 text-xs outline-none" />
                           </div>
-                          <button type="button" onClick={() => setSettings({...settings, about: {...settings.about, recommendations: settings.about.recommendations.filter((_: any, i: number) => i !== index)}})} className="absolute -top-2 -right-2 bg-red-500 text-white p-1 opacity-0 group-hover/rec:opacity-100"><Trash2 size={10} /></button>
+                          <button type="button" onClick={() => updateSettings({...settings, about: {...settings.about, recommendations: settings.about?.recommendations?.filter((_: EntityRecord, i: number) => i !== index)}})} className="absolute -top-2 -right-2 bg-red-500 text-white p-1 opacity-0 group-hover/rec:opacity-100"><Trash2 size={10} /></button>
                        </div>
                      ))}
                   </div>
@@ -635,8 +640,8 @@ export default function AdminAboutPage() {
                    <button type="button" onClick={() => cvInputRef.current?.click()} disabled={cvUploading} className="w-full border-2 border-[#00d4ff] text-[#00d4ff] bg-transparent py-2.5 text-[10px] font-black uppercase tracking-[0.2em] hover:bg-[#00d4ff] hover:text-black hover:shadow-[0_0_15px_rgba(0,212,255,0.4)] transition-all disabled:opacity-50">
                       {cvUploading ? "UPLOADING..." : "UPLOAD DOCUMENT"}
                    </button>
-                   {settings.contact.cvUrl && (
-                     <a href={settings.contact.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[9px] font-black text-[#00d4ff] uppercase hover:text-white transition-colors tracking-widest bg-cyan-500/10 border border-cyan-500/20 px-4 py-2">
+                   {settings.contact?.cvUrl && (
+                     <a href={settings.contact?.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-[9px] font-black text-[#00d4ff] uppercase hover:text-white transition-colors tracking-widest bg-cyan-500/10 border border-cyan-500/20 px-4 py-2">
                         <Eye size={10} className="inline mr-1" /> View Current Asset
                      </a>
                    )}
@@ -652,22 +657,22 @@ export default function AdminAboutPage() {
             <div className="space-y-4">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-500 uppercase tracking-wider font-bold text-[9px]">Skills Logged</span>
-                <span className="font-black text-[#00d4ff]">{settings.about.skills.length}</span>
+                <span className="font-black text-[#00d4ff]">{settings.about?.skills?.length}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-500 uppercase tracking-wider font-bold text-[9px]">Career Entries</span>
-                <span className="font-black text-[#ff4d4d]">{settings.about.experience.length}</span>
+                <span className="font-black text-[#ff4d4d]">{settings.about?.experience?.length}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-500 uppercase tracking-wider font-bold text-[9px]">Portrait</span>
-                <span className={cn("font-black uppercase text-[9px]", settings.about.profileImage ? "text-[#00d15e]" : "text-amber-500")}>
-                  {settings.about.profileImage ? "Active" : "Missing"}
+                <span className={cn("font-black uppercase text-[9px]", settings.about?.profileImage ? "text-[#00d15e]" : "text-amber-500")}>
+                  {settings.about?.profileImage ? "Active" : "Missing"}
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-500 uppercase tracking-wider font-bold text-[9px]">CV Document</span>
-                <span className={cn("font-black uppercase text-[9px]", settings.contact.cvUrl ? "text-[#00d15e]" : "text-amber-500")}>
-                  {settings.contact.cvUrl ? "Linked" : "Missing"}
+                <span className={cn("font-black uppercase text-[9px]", settings.contact?.cvUrl ? "text-[#00d15e]" : "text-amber-500")}>
+                  {settings.contact?.cvUrl ? "Linked" : "Missing"}
                 </span>
               </div>
             </div>

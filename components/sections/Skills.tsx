@@ -1,4 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -30,7 +32,7 @@ export function Skills({ skills }: SkillsProps) {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {skills.map((skill, index) => {
-            const IconComponent = (LucideIcons as any)[skill.icon || "Code2"] || LucideIcons.Code2;
+            const IconComponent = (LucideIcons as unknown as Record<string, LucideIcon>)[skill.icon || "Code2"] || LucideIcons.Code2;
             
             return (
               <motion.div

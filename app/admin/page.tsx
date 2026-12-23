@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import {
@@ -62,13 +63,26 @@ const trafficData = [
   { day: "Sun", visitors: 290, views: 710 },
 ];
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+type ChartTooltipEntry = {
+  color?: string;
+  payload?: { fill?: string };
+  name?: string;
+  value?: string | number;
+};
+
+type ChartTooltipProps = {
+  active?: boolean;
+  payload?: ChartTooltipEntry[];
+  label?: string | number;
+};
+
+const CustomTooltip = ({ active, payload, label }: ChartTooltipProps) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-white dark:bg-[#121212] border border-gray-200 dark:border-gray-800 p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] rounded-none">
         <p className="text-[12px] font-bold text-[#242424] dark:text-white mb-2">{label}</p>
-        {payload.map((entry: any, index: number) => (
-          <p key={index} className="text-[11px] font-medium uppercase tracking-wider" style={{ color: entry.color || entry.payload.fill }}>
+        {payload.map((entry, index) => (
+          <p key={index} className="text-[11px] font-medium uppercase tracking-wider" style={{ color: entry.color || (entry.payload ?? {}).fill }}>
             {entry.name}: <span className="font-bold">{entry.name === "revenue" ? `$${entry.value}` : entry.value}</span>
           </p>
         ))}
@@ -88,7 +102,7 @@ export default function AdminDashboard() {
     pendingOrders: 0,
     totalRevenue: 0,
   });
-  const [recentOrders, setRecentOrders] = useState<any[]>([]);
+  const [recentOrders, setRecentOrders] = useState<EntityRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -102,9 +116,9 @@ export default function AdminDashboard() {
         const ordersData = await ordersRes.json();
 
         const revenue = ordersData
-          .filter((o: any) => o.status === "verified")
-          .reduce((acc: number, o: any) => {
-            const price = parseFloat(o.planPrice.replace(/[^0-9.]/g, ""));
+          .filter((o: EntityRecord) => o.status === "verified")
+          .reduce((acc: number, o: EntityRecord) => {
+            const price = parseFloat((o.planPrice ?? "").replace(/[^0-9.]/g, ""));
             return acc + (isNaN(price) ? 0 : price);
           }, 0);
 

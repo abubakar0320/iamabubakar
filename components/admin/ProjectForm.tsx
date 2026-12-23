@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -29,7 +30,7 @@ interface ProjectFormData {
 }
 
 interface ProjectFormProps {
-  initialData?: any;
+  initialData?: EntityRecord;
   isEdit?: boolean;
 }
 
@@ -90,7 +91,7 @@ export function ProjectForm({ initialData, isEdit }: ProjectFormProps) {
     };
 
     try {
-      const url = isEdit ? `/api/projects/${initialData._id}` : "/api/projects";
+      const url = isEdit ? `/api/projects/${(initialData ?? ({} as EntityRecord))._id}` : "/api/projects";
       const method = isEdit ? "PATCH" : "POST";
 
       const res = await fetch(url, {

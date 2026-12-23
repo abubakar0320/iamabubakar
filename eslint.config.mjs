@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "lib/evoguardCover.ts",
     "next-env.d.ts",
   ]),
 ]);

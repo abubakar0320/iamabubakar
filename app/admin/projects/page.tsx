@@ -1,6 +1,9 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
-import React, { useEffect, useState } from "react";
+
+
+  import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { 
   Plus, 
@@ -18,27 +21,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export default function ProjectsListPage() {
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<EntityRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetchProjects();
+    let ignore = false;
+    fetch("/api/projects")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!ignore) setProjects(data);
+      })
+      .catch((err) => console.error(err))
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+    return () => {
+      ignore = true;
+    };
   }, []);
 
-  const fetchProjects = async () => {
-    try {
-      const res = await fetch("/api/projects");
-      const data = await res.json();
-      setProjects(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const deleteProject = async (id: string) => {
+  const deleteProject = async (id: string | undefined) => {
     if (!confirm("Are you sure you want to delete this architectural masterpiece?")) return;
     try {
       const res = await fetch(`/api/projects/${id}`, { method: "DELETE" });
@@ -51,7 +54,7 @@ export default function ProjectsListPage() {
   };
 
   const filteredProjects = projects.filter((p) =>
-    p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (p.title ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
     p.category?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -198,7 +201,7 @@ export default function ProjectsListPage() {
                         </div>
                         <div>
                           <p className="text-[13px] font-bold text-[#242424] dark:text-white uppercase tracking-tight group-hover:text-[#00d4ff] transition-colors">{project.title}</p>
-                          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Ref: {project._id.slice(-6).toUpperCase()}</p>
+                          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Ref: {(project._id ?? "").slice(-6).toUpperCase()}</p>
                         </div>
                       </div>
                     </td>
@@ -217,9 +220,9 @@ export default function ProjectsListPage() {
                             </span>
                           );
                         })}
-                        {project.tech?.length > 4 && (
+                        {(project.tech?.length ?? 0) > 4 && (
                           <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 text-[9px] font-black uppercase tracking-tighter">
-                            +{project.tech.length - 4}
+                            +{(project.tech ?? []).length - 4}
                           </span>
                         )}
                       </div>

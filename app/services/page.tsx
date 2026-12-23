@@ -1,4 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 "use client";
+import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
@@ -56,8 +58,8 @@ const processSteps = [
 ];
 
 export default function ServicesPage() {
-  const [services, setServices] = useState<any[]>([]);
-  const [settings, setSettings] = useState<any>(null);
+  const [services, setServices] = useState<EntityRecord[]>([]);
+  const [settings, setSettings] = useState<SiteSettings>({});
   const [loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -120,8 +122,8 @@ export default function ServicesPage() {
 
   // Categories logic simplified for unified grid
 
-  const dbWhyCards = settings?.servicesPage?.whyCards?.length ? settings.servicesPage.whyCards : whyCards;
-  const dbProcessSteps = settings?.servicesPage?.processSteps?.length ? settings.servicesPage.processSteps : processSteps;
+  const dbWhyCards = settings?.servicesPage?.whyCards?.length ? settings.servicesPage?.whyCards : whyCards;
+  const dbProcessSteps = settings?.servicesPage?.processSteps?.length ? settings.servicesPage?.processSteps : processSteps;
   const dbPricingPlans = [
     {
       name: "Starter Website", price: "$99+", cta: "Start Starter",
@@ -253,7 +255,7 @@ export default function ServicesPage() {
       <div id="services" className="max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 py-16 md:py-24">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-6">
           {services.map((service, index) => {
-            const IconComponent = (LucideIcons as any)[service.icon || "Globe"] || LucideIcons.Globe;
+            const IconComponent = (LucideIcons as unknown as Record<string, LucideIcon>)[service.icon || "Globe"] || LucideIcons.Globe;
             const accentColor = "#0067b8";
             
             return (
@@ -267,13 +269,15 @@ export default function ServicesPage() {
               >
                 {/* Image */}
                 <div className="relative aspect-[4/3] sm:h-44 overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-90"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  />
+                  {service.image && (
+                    <Image
+                      src={service.image}
+                      alt={service.title ?? ""}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-90"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   <div className="absolute bottom-4 left-4">
                     <div
@@ -325,7 +329,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {dbProcessSteps.map((step: any, i: number) => (
+            {dbProcessSteps.map((step: EntityRecord, i: number) => (
               <motion.div
                 key={step.step}
                 initial={{ opacity: 0, y: 16 }}
@@ -364,9 +368,9 @@ export default function ServicesPage() {
             </h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-            {dbWhyCards.map((card: any, i: number) => {
+            {dbWhyCards.map((card, i) => {
               const IconComp = typeof card.icon === "string"
-                ? (LucideIcons as any)[card.icon] || LucideIcons.Star
+                ? (LucideIcons as unknown as Record<string, LucideIcon>)[card.icon] || LucideIcons.Star
                 : card.icon || LucideIcons.Star;
               return (
               <motion.div
@@ -409,7 +413,7 @@ export default function ServicesPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
-            {dbPricingPlans.map((plan: any, index: number) => (
+            {dbPricingPlans.map((plan: EntityRecord, index: number) => (
               <motion.div
                 key={plan.name}
                 initial={{ opacity: 0, y: 10 }}
@@ -431,7 +435,7 @@ export default function ServicesPage() {
                 <div className="p-4 sm:p-8 md:p-10 flex flex-col flex-1">
                   <h3 className="text-sm sm:text-xl font-black uppercase tracking-tight mb-1">{plan.name}</h3>
                   <div className="flex items-baseline gap-1 mt-2 sm:mt-4 mb-3 sm:mb-6 pb-3 sm:pb-6 border-b border-current/10">
-                    <span className="text-xl sm:text-5xl font-black leading-none">{getDisplayPrice(plan.price)}</span>
+                    <span className="text-xl sm:text-5xl font-black leading-none">{getDisplayPrice(plan.price ?? "")}</span>
                     <span className={cn("text-[7px] sm:text-[10px] font-black uppercase tracking-widest", plan.recommended ? "text-pink-100" : "text-gray-400")}>
                       / project
                     </span>
@@ -448,7 +452,7 @@ export default function ServicesPage() {
                     ))}
                   </div>
                   <Link
-                    href={`/checkout?plan=${encodeURIComponent(plan.name)}&price=${encodeURIComponent(plan.price)}`}
+                    href={`/checkout?plan=${encodeURIComponent(plan.name ?? "")}&price=${encodeURIComponent(plan.price ?? "")}`}
                     className={cn(
                       "w-full mt-auto flex items-center justify-center gap-1 sm:gap-2 py-2 sm:py-3.5 font-black uppercase tracking-widest text-[8px] sm:text-xs transition-colors text-center",
                       plan.recommended
@@ -491,7 +495,7 @@ export default function ServicesPage() {
             </div>
             {/* Accordion */}
             <div className="flex-1 divide-y divide-gray-100 dark:divide-gray-800">
-              {dbFaqs.map((faq: any, index: number) => (
+              {dbFaqs.map((faq: EntityRecord, index: number) => (
                 <div key={index}>
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}

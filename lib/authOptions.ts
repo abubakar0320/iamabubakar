@@ -1,3 +1,4 @@
+import type { EntityRecord } from "@/lib/types";
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import connectToDatabase from "@/lib/mongodb";
@@ -49,8 +50,8 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      if (session.user) {
-        (session.user as any).id = token.id;
+      if (session.user && typeof token.id === "string") {
+        (session.user as unknown as EntityRecord).id = token.id;
       }
       return session;
     },

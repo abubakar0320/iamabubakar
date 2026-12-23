@@ -90,7 +90,7 @@ export default function ProjectsPage() {
 
       <section className="py-20 px-4 md:px-12 xl:px-20 bg-[#0b2a4a] text-center text-white">
         <h2 className="text-3xl md:text-4xl font-semibold uppercase tracking-tight mb-4">Have a Project in Mind?</h2>
-        <p className="text-sm md:text-base text-pink-100 max-w-xl mx-auto font-medium mb-8">Let's build a website, mobile app or AI assistant your users will actually love.</p>
+        <p className="text-sm md:text-base text-pink-100 max-w-xl mx-auto font-medium mb-8">Let&apos;s build a website, mobile app or AI assistant your users will actually love.</p>
         <Link href="/contact" className="inline-block bg-white text-[#0b2a4a] font-black text-xs uppercase tracking-widest px-8 py-3.5">Start a Conversation</Link>
       </section>
     </div>

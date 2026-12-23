@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 import React from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase } from "lucide-react";
@@ -6,7 +7,7 @@ import { BrandIcon } from "@/components/BrandIcons";
 import { experience } from "@/lib/portfolio";
 
 const items = [
-  ...experience.map((e) => ({
+  ...experience?.map((e) => ({
     year: e.period, title: e.role, org: e.company, description: e.description, tech: e.tech, icon: Briefcase, badge: "Experience",
   })),
   {
@@ -18,7 +19,7 @@ const items = [
   },
 ];
 
-export function Timeline(_props?: any) {
+export function Timeline(_props?: EntityRecord) {
   return (
     <section className="py-24 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
       <div className="max-w-[1200px] mx-auto px-4 md:px-12">

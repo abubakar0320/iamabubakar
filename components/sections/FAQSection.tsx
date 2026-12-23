@@ -50,7 +50,7 @@ export function FAQSection() {
                 Frequently <span className="text-[#2f9be8]">Asked</span>
               </h2>
               <p className="text-sm md:text-base text-[#505050] dark:text-gray-400 font-medium leading-relaxed">
-                Everything you need to know before working together. Can't find your answer? Contact me directly.
+                Everything you need to know before working together. Can&apos;t find your answer? Contact me directly.
               </p>
               <a
                 href="/contact"

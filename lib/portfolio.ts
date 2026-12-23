@@ -117,7 +117,7 @@ export const experience = [
   },
 ];
 
-const verify = (id: string) =>
+const verify = (id: string | undefined) =>
   `https://www.coursera.org/account/accomplishments/verify/${id}`;
 
 export const certificates = [

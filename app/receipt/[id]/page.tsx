@@ -1,4 +1,5 @@
 "use client";
+import type { EntityRecord } from "@/lib/types";
 
 import React, { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
@@ -11,7 +12,7 @@ import { cn } from "@/lib/utils";
 export default function ReceiptPage() {
   const params = useParams();
   const id = params?.id;
-  const [order, setOrder] = useState<any>(null);
+  const [order, setOrder] = useState<EntityRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const receiptRef = useRef<HTMLDivElement>(null);
 
@@ -146,7 +147,7 @@ export default function ReceiptPage() {
                      {isPaid ? <CheckCircle size={10} /> : <Clock size={10} />}
                      {isPaid ? "Successful" : "Verification Pending"}
                   </div>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">Hash ID: {order._id.slice(-12).toUpperCase()}</p>
+                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-2">Hash ID: {(order._id ?? "").slice(-12).toUpperCase()}</p>
                </div>
             </div>
 
@@ -169,7 +170,7 @@ export default function ReceiptPage() {
                      </div>
                      <div>
                         <span className="block text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Date Issued</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200">{new Date(order.createdAt).toLocaleDateString()}</span>
+                        <span className="font-bold text-slate-800 dark:text-slate-200">{(order.createdAt instanceof Date ? order.createdAt : new Date(order.createdAt ?? "")).toLocaleDateString()}</span>
                      </div>
                      <div className="col-span-2">
                         <span className="block text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Verified Hash (TID)</span>
@@ -196,7 +197,7 @@ export default function ReceiptPage() {
                              {selectedPlan?.description || "Technical project architecture and engineering resource."}
                           </p>
                           <div className="mt-4 flex flex-wrap gap-1.5">
-                             {selectedPlan?.features.slice(0, 5).map(f => (
+                             {selectedPlan?.features?.slice(0, 5).map(f => (
                                <span key={f} className="text-[7.5px] font-black uppercase tracking-widest px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 rounded-sm">
                                   {f}
                                </span>

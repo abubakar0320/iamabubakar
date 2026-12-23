@@ -99,7 +99,7 @@ export default async function BlogPostPage({
         {post.body?.map((section) => (
           <section key={section.heading} className="mb-10">
             <h2 className="mb-4 text-2xl font-bold leading-snug md:text-3xl">{section.heading}</h2>
-            {section.paragraphs.map((paragraph, i) => (
+            {section.paragraphs?.map((paragraph, i) => (
               <p key={i} className="mb-4 text-base font-medium leading-[1.85] text-[#3d3d3d] dark:text-gray-300">
                 {paragraph}
               </p>
