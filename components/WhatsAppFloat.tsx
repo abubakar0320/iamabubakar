@@ -26,7 +26,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with Abu Bakar Siddique on WhatsApp ${contact.phoneDisplay}`}
-      className="group fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#128c4a] text-white shadow-[0_8px_24px_rgba(18,140,74,0.4)] transition-all duration-300 hover:bg-[#0e753d] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#128c4a]/40 sm:bottom-5 sm:right-5"
+      className="group fixed bottom-3 right-3 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-[#128c4a] text-white shadow-[0_6px_18px_rgba(18,140,74,0.35)] transition-all duration-300 hover:bg-[#0e753d] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#128c4a]/40 sm:bottom-5 sm:right-5 sm:h-11 sm:w-11"
     >
       <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white">
         <BrandIcon name="WhatsApp" size={18} />
