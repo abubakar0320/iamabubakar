@@ -71,7 +71,7 @@ function CheckoutProcess() {
           {["Identity", "Payment", "Confirm"].map((label, idx) => {
             const stepNum = idx + 1;
             const isActive = step >= stepNum;
-            const isCurrent = step === stepNum;
+            
             return (
               <div key={label} className="flex flex-col items-center bg-white dark:bg-[#121212] px-4">
                 <div 

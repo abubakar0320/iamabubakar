@@ -1,3 +1,5 @@
+"use client";
+
 import type { LucideIcon } from "lucide-react";
 import type { EntityRecord, SiteSettings } from "@/lib/types";
 
@@ -7,9 +9,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check, ChevronRight,  ShieldCheck,
-  Globe, Code2, Zap, Clock, MessageSquare,
-   Server, Search, Mail, Brain,
-  Network, Palette, GraduationCap, Star, Plus, Minus
+  Globe, Zap, Clock, MessageSquare,
+   Star, Plus, Minus
 } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -22,31 +23,11 @@ const whyCards = [
   { icon: MessageSquare, title: "Simple Communication", desc: "Direct WhatsApp updates in simple language, no jargon." },
   { icon: Zap,           title: "Fast Performance",     desc: "Optimized images and builds so pages open quickly on mobile." },
   { icon: Globe,         title: "Remote Worldwide",     desc: "Based in Pakistan, working with clients anywhere in the world." },
-  { icon: Star,          title: "Real Live Proof",      desc: "Seven live projects and 13 verified certificates you can open yourself." },
+  { icon: Star, Plus,          title: "Real Live Proof",      desc: "Seven live projects and 13 verified certificates you can open yourself." },
 ];
 
 // ─── Service category icon map ───────────────────────────────────────────────
-const categoryMeta: Record<string, { icon: React.ElementType; color: string }> = {
-  "WEB DEVELOPMENT SERVICES":   { icon: Code2,         color: "#0067b8" },
-  "DEPLOYMENT & HOSTING SERVICES": { icon: Server,     color: "#2f9be8" },
-  "SEO & ANALYTICS SERVICES":   { icon: Search,        color: "#0b2a4a" },
-  "EMAIL & CONTACT SERVICES":   { icon: Mail,          color: "#0b2a4a" },
-  "AI SERVICES":                { icon: Brain,         color: "#0078d4" },
-  "NETWORKING SERVICES":        { icon: Network,       color: "#004b50" },
-  "GRAPHICS & VIDEO SERVICES":  { icon: Palette,       color: "#881798" },
-  "STUDENT/FYP SERVICES":       { icon: GraduationCap, color: "#c19c00" },
-};
 
-const allCategories = [
-  "WEB DEVELOPMENT SERVICES",
-  "DEPLOYMENT & HOSTING SERVICES",
-  "SEO & ANALYTICS SERVICES",
-  "EMAIL & CONTACT SERVICES",
-  "AI SERVICES",
-  "NETWORKING SERVICES",
-  "GRAPHICS & VIDEO SERVICES",
-  "STUDENT/FYP SERVICES",
-];
 
 // ─── Process steps ────────────────────────────────────────────────────────────
 const processSteps = [
@@ -59,10 +40,9 @@ const processSteps = [
 export default function ServicesPage() {
   const [services, setServices] = useState<EntityRecord[]>([]);
   const [settings, setSettings] = useState<SiteSettings>({});
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [currency, setCurrency] = useState<string>("USD");
+  const [_currency, setCurrency] = useState<string>("USD");
   const [currencySymbol, setCurrencySymbol] = useState<string>("$");
   const [exchangeRate, setExchangeRate] = useState<number>(1);
 
@@ -117,7 +97,6 @@ export default function ServicesPage() {
     fetchData();
   }, []);
 
-  const showStaticServices = !loading && services.length === 0;
 
   // Categories logic simplified for unified grid
 

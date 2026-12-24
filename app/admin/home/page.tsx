@@ -1,3 +1,5 @@
+"use client";
+
 import type {  SiteSettings } from "@/lib/types";
 import type { FypHighlight } from "@/lib/types";
 

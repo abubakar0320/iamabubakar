@@ -1,3 +1,5 @@
+"use client";
+
 import type { EntityRecord } from "@/lib/types";
 import React from "react";
 import { motion } from "framer-motion";
@@ -18,7 +20,7 @@ const items = [
   },
 ];
 
-export function Timeline(_props?: EntityRecord) {
+export function Timeline(__props?: EntityRecord) {
   return (
     <section className="py-24 bg-[#f2f2f2] dark:bg-[#0d0d0d] border-t border-gray-200 dark:border-gray-800">
       <div className="max-w-[1200px] mx-auto px-4 md:px-12">

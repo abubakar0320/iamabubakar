@@ -1,3 +1,5 @@
+"use client";
+
 import type { LucideIcon } from "lucide-react";
 import type { EntityRecord } from "@/lib/types";
 
@@ -13,17 +15,7 @@ export default function ServicesListPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const fetchServices = async () => {
-    try {
-      const res = await fetch("/api/services");
-      const data = await res.json();
-      setServices(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  
 
   useEffect(() => { let ignore=false; fetch("/api/services").then(r=>r.json()).then(d=>{if(!ignore)setServices(d)}).catch(e=>console.error(e)).finally(()=>{if(!ignore)setLoading(false)}); return ()=>{ignore=true}; }, []);
 
