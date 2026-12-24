@@ -1,10 +1,11 @@
-import type { LucideIcon } from "lucide-react";
 "use client";
+
+import type { LucideIcon } from "lucide-react";
 import type { FypHighlight, FypSection, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+
 import * as LucideIcons from "lucide-react";
 
 // Variables moved into component.

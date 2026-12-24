@@ -1,9 +1,10 @@
 "use client";
+
 import type { EntityRecord } from "@/lib/types";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Loader2, Plus, Trash2, Briefcase, Zap, Info, Sparkles, TrendingUp, Save, Layers } from "lucide-react";
+import { ArrowLeft, Loader2,  Trash2, Briefcase, Zap, Info, Sparkles, TrendingUp, Save, Layers } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 

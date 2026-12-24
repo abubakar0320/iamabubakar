@@ -1,4 +1,5 @@
 "use client";
+
 import type { EntityRecord } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import {
   MessageSquare,
   Clock,
   DollarSign,
-  ChevronRight,
+  
   Plus,
   Settings,
   ArrowUpRight,
@@ -17,7 +18,7 @@ import {
   AlertCircle,
   Activity,
   BarChart3,
-  PieChart as PieChartIcon,
+  
   Globe,
   UserCircle,
   LayoutTemplate,
@@ -36,9 +37,9 @@ import {
   CartesianGrid,
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
+  
+  
+  
   BarChart,
   Bar,
 } from "recharts";

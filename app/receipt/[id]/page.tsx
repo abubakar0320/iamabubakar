@@ -1,9 +1,10 @@
 "use client";
+
 import type { EntityRecord } from "@/lib/types";
 
 import React, { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
-import { CheckCircle, ShieldCheck, MapPin, Mail, Phone, Globe, Printer, Loader2, ArrowLeft, Clock, XCircle, ChevronRight, Package, CreditCard, Hash, User } from "lucide-react";
+import { CheckCircle, ShieldCheck,     Printer, Loader2, ArrowLeft, Clock, XCircle,    } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { pricingPlans } from "@/lib/data";
 import Link from "next/link";

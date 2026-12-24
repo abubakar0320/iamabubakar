@@ -61,7 +61,7 @@ export function Footer() {
       </div>
       <div className="relative max-w-[1600px] mx-auto px-4 md:px-12 xl:px-20 pt-6 pb-24 sm:pb-8 border-t border-[#222] flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-black uppercase tracking-widest text-gray-500">
         <span className="flex items-center gap-2"><Globe size={14} /> Mananwala, Pakistan · Remote worldwide</span>
-        <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-[#107c10]" /> © Abu Bakar Siddique {new Date().getFullYear()}</span>
+        <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-[#107c10]" /> © Abu Bakar Siddique {' '} {new Date().getFullYear()}</span>
       </div>
     </footer>
   );

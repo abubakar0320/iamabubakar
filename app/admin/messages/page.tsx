@@ -1,4 +1,5 @@
 "use client";
+
 import type { EntityRecord } from "@/lib/types";
 
 
@@ -10,15 +11,15 @@ import {
   Trash2, 
   Mail, 
   Clock, 
-  CheckCircle, 
-  Loader2, 
+   
+   
   User, 
-  Filter, 
-  ArrowRight, 
-  Zap, 
-  TrendingUp,
+   
+   
+   
+  
   Activity,
-  Globe,
+  
   Bell
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

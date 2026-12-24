@@ -1,11 +1,12 @@
 "use client";
+
 import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
-import { Save, Loader2, Plus, Trash2, Layers, Check, Search } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { Save, Loader2, Plus, Trash2, Layers, } from "lucide-react";
+
+
+
 
 type ServicesPageArrayKey = "whyCards" | "processSteps" | "pricingPlans" | "faqs";
 

@@ -1,10 +1,11 @@
-import type { LucideIcon } from "lucide-react";
 "use client";
+
+import type { LucideIcon } from "lucide-react";
 import type { EntityRecord } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Edit, Trash2, Loader2, Search, Briefcase, Globe, Shield, Layout, Database, Smartphone, Server, Zap, ArrowUpRight, ChevronRight, Layers } from "lucide-react";
+import { Plus, Edit, Trash2,  Search, Briefcase, Globe,      Zap,   Layers } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -14,17 +15,7 @@ export default function ServicesListPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const fetchServices = async () => {
-    try {
-      const res = await fetch("/api/services");
-      const data = await res.json();
-      setServices(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+  
 
   useEffect(() => { let ignore=false; fetch("/api/services").then(r=>r.json()).then(d=>{if(!ignore)setServices(d)}).catch(e=>console.error(e)).finally(()=>{if(!ignore)setLoading(false)}); return ()=>{ignore=true}; }, []);
 

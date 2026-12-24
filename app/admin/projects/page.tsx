@@ -1,4 +1,5 @@
 "use client";
+
 import type { EntityRecord } from "@/lib/types";
 
 
@@ -179,7 +180,7 @@ export default function ProjectsListPage() {
             </thead>
             <tbody className="divide-y divide-gray-100 dark:border-gray-800 dark:divide-gray-800">
               <AnimatePresence>
-                {filteredProjects.map((project, idx) => (
+                {filteredProjects.map((project, _idx) => (
                   <motion.tr 
                     key={project._id}
                     layout

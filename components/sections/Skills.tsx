@@ -1,6 +1,7 @@
-import type { LucideIcon } from "lucide-react";
 "use client";
-import type { EntityRecord } from "@/lib/types";
+
+import type { LucideIcon } from "lucide-react";
+
 
 import React from "react";
 import { motion } from "framer-motion";

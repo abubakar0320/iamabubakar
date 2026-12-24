@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, Loader2, AlertCircle, ShieldCheck, ChevronRight } from "lucide-react";
+import { Mail, Lock, Loader2, AlertCircle,  ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function LoginPage() {
@@ -32,7 +32,7 @@ export default function LoginPage() {
         router.push("/admin");
         router.refresh();
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred. Please try again.");
       setLoading(false);
     }

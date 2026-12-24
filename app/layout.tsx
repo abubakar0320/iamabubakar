@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://iamabubakar.site";
-const SITE_NAME = "Abu Bakar Siddique";
+
 const SITE_DESCRIPTION =
   "Abu Bakar Siddique is a Full Stack Developer from Mananwala, Pakistan building web, mobile and AI products with React, Next.js, React Native, Node.js and MongoDB. Creator of jamiashererabbani.com with an Urdu AI chatbot and roll number slips search. Websites from $99, mobile apps from $199, AI chatbots from $79.";
 
