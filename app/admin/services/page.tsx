@@ -1,10 +1,9 @@
 import type { LucideIcon } from "lucide-react";
-"use client";
 import type { EntityRecord } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Plus, Edit, Trash2, Loader2, Search, Briefcase, Globe, Shield, Layout, Database, Smartphone, Server, Zap, ArrowUpRight, ChevronRight, Layers } from "lucide-react";
+import { Plus, Edit, Trash2,  Search, Briefcase, Globe,      Zap,   Layers } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";

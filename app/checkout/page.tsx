@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, Suspense, useRef, useEffect } from "react";
+import React, { useState, Suspense, } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Link from "next/link";
+
 import { motion, AnimatePresence } from "framer-motion";
-import { CreditCard, Building, Smartphone, CheckCircle, ChevronRight, ChevronLeft, Download, Printer, ShieldCheck, MapPin, Mail, Phone, Globe, Loader2, Info } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import {  Building, Smartphone, CheckCircle, ChevronRight, ChevronLeft,   ShieldCheck,     Loader2, Info } from "lucide-react";
+
 
 // The actual checkout flow
 function CheckoutProcess() {

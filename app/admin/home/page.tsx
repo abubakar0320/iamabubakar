@@ -1,12 +1,11 @@
-"use client";
-import type { EntityRecord, SiteSettings } from "@/lib/types";
+import type {  SiteSettings } from "@/lib/types";
 import type { FypHighlight } from "@/lib/types";
 
 import React, { useEffect, useState } from "react";
-import { Save, Loader2, Home, Layout, Zap, TrendingUp, Sparkles, Info, Eye, ChevronRight, Plus, Trash2, Brain } from "lucide-react";
+import { Save, Loader2,  Layout, Zap,  Sparkles, Info, Eye,  Plus, Trash2, Brain } from "lucide-react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+
+
 
 export default function AdminHomePage() {
   const [loading, setLoading] = useState(true);

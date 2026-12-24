@@ -1,4 +1,3 @@
-"use client";
 import type { EntityRecord } from "@/lib/types";
 
 
@@ -7,7 +6,7 @@ import type { EntityRecord } from "@/lib/types";
 import { 
   ShoppingBag, 
   Search, 
-  Loader2, 
+   
   CheckCircle, 
   XCircle, 
   Clock, 

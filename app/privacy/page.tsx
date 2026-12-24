@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Shield, Lock, Eye, Cookie, FileText, ChevronRight, CheckCircle } from "lucide-react";
+import { Shield, Lock,  Cookie,  ChevronRight, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function PrivacyPage() {

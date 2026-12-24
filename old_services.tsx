@@ -1,11 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import type { EntityRecord, SiteSettings } from "@/lib/types";
-"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Plus, Minus, ChevronRight, Loader2, Briefcase, ShieldCheck } from "lucide-react";
+import { Check, Plus, Minus, ChevronRight, Loader2,  ShieldCheck } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { pricingPlans, faqs } from "@/lib/data";
 import { cn } from "@/lib/utils";

@@ -1,4 +1,4 @@
-import type { SiteSettings as SiteSettingsData } from "@/lib/types";
+
 import { getErrorMessage } from "@/lib/errors";
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";

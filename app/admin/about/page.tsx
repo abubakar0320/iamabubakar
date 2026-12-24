@@ -1,4 +1,3 @@
-"use client";
 import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useEffect, useState, useRef } from "react";
@@ -6,7 +5,7 @@ import {
   Save, 
   Loader2, 
   User, 
-  Info, 
+   
   Plus, 
   Trash2, 
   Camera, 

@@ -1,5 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-"use client";
 import type { EntityRecord, SiteSettings } from "@/lib/types";
 
 import React, { useState, useEffect } from "react";
@@ -7,9 +6,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Check, ChevronRight, Loader2, ShieldCheck,
+  Check, ChevronRight,  ShieldCheck,
   Globe, Code2, Zap, Clock, MessageSquare,
-  Monitor, Server, Search, Mail, Brain,
+   Server, Search, Mail, Brain,
   Network, Palette, GraduationCap, Star, Plus, Minus
 } from "lucide-react";
 import * as LucideIcons from "lucide-react";
