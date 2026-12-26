@@ -7,6 +7,7 @@ import { MicrosoftQuickLinks } from "@/components/sections/MicrosoftQuickLinks";
 import { MicrosoftCardGrid } from "@/components/sections/MicrosoftCardGrid";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CertificationsSection } from "@/components/sections/CertificationsSection";
+import { GitHubProjectsSection } from "@/components/sections/GitHubProjectsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { BrandIcon } from "@/components/BrandIcons";
 import { projects, article, contact } from "@/lib/portfolio";
@@ -95,6 +96,8 @@ export default function Home() {
             cta: "View details",
           }))} />
         </div>
+
+        <GitHubProjectsSection />
 
         <section className="mt-20 border border-gray-200 dark:border-gray-800 bg-[#f7f7f7] dark:bg-[#1a1a1a] p-8 md:p-12 flex flex-col md:flex-row gap-8 items-start">
           <span className="bg-white border border-gray-200 shadow-sm w-16 h-16 flex items-center justify-center shrink-0">
