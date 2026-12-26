@@ -39,12 +39,15 @@ Open http://localhost:3000 in your browser.
 | `npm run start` | Start production server |
 | `npm run lint` | Run ESLint |
 
-Environment variables for the database, authentication, Cloudinary and email services are required for the full feature set and are not included in this repository.
+Environment variables for the database, authentication, Cloudinary and email services are required for full functionality.
 
+## Contributing
+
+Contributions, issues and feature requests are welcome. Feel free to open an issue or submit a pull request with a clear description of the change.
 
 ## Author
 
-**Abu Bakar Siddique** — Full Stack Developer (Freelance) and IT & System Administrator at Jamia Sher-e-Rabbani, Mananwala, Pakistan.
+**Abu Bakar Siddique** — Full Stack Developer (Freelance) and IT & System Administrator at Jamia Sher Shah Suri, Lahore.
 
 - GitHub: [@abubakar0320](https://github.com/abubakar0320)
 - LinkedIn: [linkedin.com/in/abubakar0320](https://www.linkedin.com/in/abubakar0320)
